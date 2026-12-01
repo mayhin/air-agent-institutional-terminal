@@ -695,7 +695,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               <div className="flex justify-between items-start">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Zoning Lot:</span>
                 <span className="font-mono text-right text-slate-300 text-[11px] max-w-[180px]">
-                  {activeCase.zoningLot}
+                  {isCase3Active && !isCase3Revealed
+                    ? "Zoning Lot 12 (Tax Lots 11, 12, 13 - Pending)"
+                    : activeCase.zoningLot}
                 </span>
               </div>
               <p className="text-[10px] text-amber-400/90 font-medium italic pt-1 border-t border-slate-800/80">
@@ -718,13 +720,17 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Source Citation</span>
-                <span className="text-[10px] font-mono text-emerald-400 font-semibold">{activeCase.evidenceDate}</span>
+                <span className="text-[10px] font-mono text-emerald-400 font-semibold">
+                  {isCase3Active && !isCase3Revealed ? "Adopted Feb 2026" : (isCase3Active ? "Recorded Dec 1988" : activeCase.evidenceDate)}
+                </span>
               </div>
               <p className="font-semibold text-slate-200 text-[11px] leading-tight">
-                {activeCase.evidenceDoc}
+                {isCase3Active && !isCase3Revealed
+                  ? "Adopted Zoning Text Amendment (C6-4M Historic District Boundary)"
+                  : (isCase3Active ? "1988 ZLDA, Liber 1988-P-0442 (Fictional agreement - demo only)" : activeCase.evidenceDoc)}
               </p>
               <div className="text-[9px] text-slate-500 font-mono">
-                Version: {activeCase.evidenceVersion}
+                Version: {isCase3Active && !isCase3Revealed ? "NYC DCP Certified Text Amendment" : activeCase.evidenceVersion}
               </div>
 
               <div className="p-3 bg-blue-950/30 border border-blue-500/20 rounded-lg text-slate-300 text-[11px] leading-relaxed relative">
@@ -732,11 +738,13 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                   Source Passage
                 </div>
                 <p className="italic pt-2">
-                  &ldquo;{activeCase.evidencePassage}&rdquo;
+                  &ldquo;{isCase3Active && !isCase3Revealed
+                    ? "Adopted text amendment in C6-4M Historic District Boundary permits qualifying floor area transfers for eligible receiving sites subject to clean title and unencumbered zoning lot status."
+                    : activeCase.evidencePassage}&rdquo;
                 </p>
               </div>
 
-              {isCase3Active && (
+              {isCase3Active && isCase3Revealed && (
                 <div className="p-2 bg-amber-500/10 border border-amber-500/20 rounded text-[10px] text-amber-300">
                   <span className="font-bold block uppercase">Fictional agreement - demo only:</span>
                   Do not attach a fictional restriction to an identifiable real property as if it were factual.
@@ -751,7 +759,20 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 Scope: {activeCase.searchScope}
               </p>
               <ul className="space-y-1">
-                {activeCase.missingRecordsChecklist.map((item, i) => (
+                {(isCase3Active && !isCase3Revealed
+                  ? [
+                      "Prior agreement search: not yet run",
+                      "ACRIS pre-1990 microfilm index: Pending",
+                      "Title Insurance Exceptions Schedule B: Pending",
+                    ]
+                  : isCase3Active && isCase3Revealed
+                  ? [
+                      "PRIOR RESTRICTION DISCOVERED: 1988 ZLDA, Liber 1988-P-0442",
+                      "Unresolved zoning-lot boundary and cross-lot light & air easements",
+                      "Chain of title shows 1988 conveyance was never extinguished or subordinated",
+                    ]
+                  : activeCase.missingRecordsChecklist
+                ).map((item, i) => (
                   <li key={i} className="flex items-start gap-1.5 text-[10px] text-slate-300">
                     <CheckCircle2 className="h-3 w-3 text-blue-400 mt-0.5 shrink-0" />
                     <span>{item}</span>
@@ -784,14 +805,31 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Lot Boundary Analysis</span>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                {activeCase.relationshipsSummary}
+                {isCase3Active && !isCase3Revealed
+                  ? "Prior agreement search: not yet run. Contiguous lot boundaries pending ACRIS verification."
+                  : isCase3Active && isCase3Revealed
+                  ? "Prior transfer and restrictive covenant overlap (1988 ZLDA, Liber 1988-P-0442) prevents clean conveyance."
+                  : activeCase.relationshipsSummary}
               </p>
             </div>
 
             <div className="space-y-2">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Contiguous Assemblage Chain</span>
               <div className="space-y-2">
-                {activeCase.adjacentLots.map((lot, idx) => (
+                {(isCase3Active && !isCase3Revealed
+                  ? [
+                      { lot: "Tax Lot 12 (Subject)", status: "Pending", covenant: "Prior agreement search: not yet run" },
+                      { lot: "Tax Lot 11 (South)", status: "Contiguous Parcel", covenant: "Pending" },
+                      { lot: "Tax Lot 13 (North)", status: "Landmark Frontage", covenant: "Pending" },
+                    ]
+                  : isCase3Active && isCase3Revealed
+                  ? [
+                      { lot: "Tax Lot 12 (Subject)", status: "Encumbered by 1988 ZLDA", covenant: "1988 ZLDA, Liber 1988-P-0442" },
+                      { lot: "Tax Lot 11 (South)", status: "Beneficiary Parcel", covenant: "Holds exclusive floor area rights" },
+                      { lot: "Tax Lot 13 (North)", status: "Landmark Frontage", covenant: "Restricted light/air easement" },
+                    ]
+                  : activeCase.adjacentLots
+                ).map((lot, idx) => (
                   <div key={idx} className="p-2.5 rounded bg-slate-950/60 border border-slate-800 flex flex-col gap-1">
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-white text-[11px]">{lot.lot}</span>
@@ -810,7 +848,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             <div className="p-3 bg-slate-950/80 rounded-lg border border-slate-800 space-y-2">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Legal &amp; Regulatory Finding</span>
               <p className="text-[11px] text-slate-300 leading-relaxed font-medium">
-                {activeCase.relationshipsDetail}
+                {isCase3Active && !isCase3Revealed
+                  ? "Pending: Pre-1990 zoning lot consolidation and prior agreement search not yet completed."
+                  : isCase3Active && isCase3Revealed
+                  ? "Unresolved boundary encumbrance under 1988 ZLDA, Liber 1988-P-0442. Excess floor area cannot be severed without all parties to the original ZLDA executing a cancellation agreement."
+                  : activeCase.relationshipsDetail}
               </p>
             </div>
 
@@ -916,7 +958,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                   Interactive Class Trigger
                 </span>
                 <p className="text-[11px] text-slate-300">
-                  Click to simulate uncovering the archived 1988 ZLDA restriction:
+                  {isCase3Revealed
+                    ? "1988 ZLDA, Liber 1988-P-0442 uncovered in ACRIS archive:"
+                    : "Click to run prior agreement search in ACRIS archive:"}
                 </p>
                 <Button
                   onClick={() => setIsCase3Revealed(!isCase3Revealed)}
@@ -961,7 +1005,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       <span className="text-slate-500">[10:14:48]</span> Specialist checked: {activeCase.specialistCheck}
                     </li>
                     <li className="text-white font-semibold">
-                      <span className="text-slate-500">[10:15:10]</span> Specialist decided: {isCase3Active ? "Provisional - awaiting ZLDA search" : activeCase.specialistDecision}
+                      <span className="text-slate-500">[10:15:10]</span> Specialist decided: {isCase3Active ? "Provisional - awaiting prior agreement search" : activeCase.specialistDecision}
                     </li>
                   </>
                 )}
@@ -988,7 +1032,14 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 Next Required Actions Checklist
               </span>
               <ul className="space-y-1.5">
-                {activeCase.nextActions.map((action, i) => (
+                {(isCase3Active && !isCase3Revealed
+                  ? [
+                      { text: "Run prior agreement search in ACRIS pre-1990 archive", done: false },
+                      { text: "Confirm receiving-site structural and light/air boundary constraints", done: false },
+                      { text: "Order commercial title search and comprehensive survey inspection", done: false },
+                    ]
+                  : activeCase.nextActions
+                ).map((action, i) => (
                   <li key={i} className="flex items-start gap-2 text-[10px] text-slate-300">
                     <input 
                       type="checkbox" 
@@ -1234,11 +1285,19 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               <div className="grid grid-cols-2 gap-2 text-[10px]">
                 <div className="p-2 rounded bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 font-bold block uppercase">1. Evidence</span>
-                  <span className="text-slate-200">BBL 1-00850-0012 • 1988 ZLDA</span>
+                  <span className="text-slate-200">
+                    {isCase3Revealed
+                      ? "BBL 1-00850-0012 • 1988 ZLDA, Liber 1988-P-0442"
+                      : "BBL 1-00850-0012 • Prior agreement search: not yet run"}
+                  </span>
                 </div>
                 <div className="p-2 rounded bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 font-bold block uppercase">2. Relationships</span>
-                  <span className="text-slate-200">Unresolved boundary covenant</span>
+                  <span className="text-slate-200">
+                    {isCase3Revealed
+                      ? "1988 ZLDA, Liber 1988-P-0442 (Unresolved)"
+                      : "Pending"}
+                  </span>
                 </div>
                 <div className="p-2 rounded bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 font-bold block uppercase">3. Decision</span>
