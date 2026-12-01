@@ -10,7 +10,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1414 >>
+<< /Length 1431 >>
 stream
 BT
 /F1 18 Tf
@@ -42,18 +42,18 @@ BT
 (judgement, counterparties, and a permissioned history of reviewed outcomes.) Tj
 0 -26 Td
 /F1 11 Tf
-(2. ZONING & DENSITY PARAMETERS (FEB 2026 SNAPSHOT)) Tj
+(2. ZONING & DENSITY PARAMETERS \(FEB 2026 SNAPSHOT\)) Tj
 0 -16 Td
 /F2 10 Tf
 (- Current Zoning / FAR:        C6-4 / 5.0 Base FAR) Tj
 0 -14 Td
-(- Proposed Rezoning / FAR:     C6-5 / 8.0 Proposed FAR (+3.0 FAR Delta)) Tj
+(- Proposed Rezoning / FAR:     C6-5 / 8.0 Proposed FAR \(+3.0 FAR Delta\)) Tj
 0 -14 Td
-(- Identified Air Rights Sq Ft: ~32,010 sq ft (Block 100 Corridor)) Tj
+(- Identified Air Rights Sq Ft: ~32,010 sq ft \(Block 100 Corridor\)) Tj
 0 -14 Td
-(- Est. Acquisition Basis:       / BSF | Exit Forecast:  / BSF) Tj
+(- Est. Acquisition Basis:      $285 / BSF | Exit Forecast: $450 / BSF) Tj
 0 -14 Td
-(- Projected Value Unlock:      +.0M) Tj
+(- Projected Value Unlock:      +$12.0M) Tj
 0 -30 Td
 /F2 8.5 Tf
 (Reviewed by: Specialist - Group 38 | NYU Stern TECH-UB 01 | Page 1 of 2) Tj
@@ -64,7 +64,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
 endobj
 6 0 obj
-<< /Length 1197 >>
+<< /Length 1199 >>
 stream
 BT
 /F1 14 Tf
@@ -78,7 +78,7 @@ BT
 (3. SPECIALIST REVIEW & EVIDENCE CHECKLIST) Tj
 0 -16 Td
 /F2 10 Tf
-(- Source Filing: NYC City Record Filing 2024-LIC-01 (Feb 2026 Snapshot)) Tj
+(- Source Filing: NYC City Record Filing 2024-LIC-01 \(Feb 2026 Snapshot\)) Tj
 0 -14 Td
 (- BBL / Tax Lot Separation: Tax lot identifiers verified separately from zoning lot status.) Tj
 0 -14 Td
@@ -118,12 +118,12 @@ xref
 0000000064 00000 n 
 0000000127 00000 n 
 0000000263 00000 n 
-0000001729 00000 n 
-0000001865 00000 n 
-0000003114 00000 n 
-0000003189 00000 n 
+0000001746 00000 n 
+0000001882 00000 n 
+0000003133 00000 n 
+0000003208 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-3259
+3278
 %%EOF
