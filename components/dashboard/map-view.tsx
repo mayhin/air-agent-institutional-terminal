@@ -367,28 +367,49 @@ export function MapView({
         </div>
       )}
 
-      {/* ================= 10-SECOND FALLBACK MESSAGE ================= */}
+      {/* ================= 10-SECOND FALLBACK MESSAGE + PARCEL GRID ================= */}
       {API_KEY && !isTilesLoaded && loadTimedOut && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/95 text-center p-6">
-          <div className="h-12 w-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-3">
-            <AlertTriangle className="h-6 w-6" />
-          </div>
-          <h3 className="text-sm font-bold text-white uppercase">
-            Map tiles did not load. Use the list view below.
-          </h3>
-          <p className="text-xs text-slate-400 mt-1 max-w-md">
-            Network latency or API credentials prevented tile rendering. All parcel and signal data remain active in the terminal below.
-          </p>
-          <div className="mt-4 flex gap-2">
-            <button
-              onClick={() => {
-                setLoadTimedOut(false)
-                setIsTilesLoaded(true)
-              }}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-bold"
-            >
-              Force Render Pins
-            </button>
+        <div className="absolute inset-0 z-10 flex flex-col bg-slate-950/95 p-6 pt-20 overflow-y-auto">
+          <div className="max-w-5xl mx-auto w-full space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-950/30 p-4">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />
+                <div>
+                  <h3 className="text-sm font-bold text-white uppercase">
+                    Map tiles did not load. Using parcel grid fallback.
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    All {filteredPins.length} NYC parcels remain interactive below.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setLoadTimedOut(false)
+                  setIsTilesLoaded(true)
+                }}
+                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-bold shrink-0"
+              >
+                Retry Map View
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {filteredPins.map((pin) => (
+                <div
+                  key={pin.id}
+                  onClick={() => setSelectedPin(pin)}
+                  className="rounded-lg border border-slate-800 bg-slate-900/90 p-3.5 cursor-pointer hover:border-blue-500/60"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-xs font-bold text-white">{pin.label}</span>
+                    <span className="text-xs font-black text-emerald-400 font-mono">{pin.impact}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1">{pin.address} • BBL {pin.bbl}</p>
+                  <p className="text-[11px] text-slate-300 mt-1">{pin.rights}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -428,18 +449,23 @@ export function MapView({
                 onCloseClick={() => setSelectedPin(null)}
               >
                 <div className="p-0.5 min-w-[260px] text-slate-900 font-sans">
-                  <div className="w-full h-32 mb-2.5 overflow-hidden rounded-sm bg-slate-100 border-b border-slate-100 relative">
-                    <img 
-                      src={`https://maps.googleapis.com/maps/api/streetview?size=400x300&location=${selectedPin.position.lat},${selectedPin.position.lng}&key=${API_KEY}`} 
-                      className="w-full h-full object-cover"
-                      alt={selectedPin.label}
-                      onError={(e) => {
-                        (e.target as HTMLElement).style.display = 'none';
-                      }}
-                    />
-                    <div className="absolute top-2 left-2 bg-slate-900/80 backdrop-blur-sm text-white px-2 py-0.5 rounded text-[9px] font-mono font-bold">
-                      BBL: {selectedPin.bbl}
+                  <div className="w-full mb-2.5 rounded-sm bg-slate-900 border border-slate-700 px-3 py-3 text-slate-100">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-blue-400">
+                        Parcel Diagram
+                      </span>
+                      <span className="text-[9px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded">
+                        BBL: {selectedPin.bbl}
+                      </span>
                     </div>
+                    <p className="text-[11px] font-semibold text-white leading-snug">
+                      {selectedPin.id === "y1"
+                        ? "Parcel diagram - Block 100 Corridor, Long Island City"
+                        : `Parcel diagram - ${selectedPin.label}, ${selectedPin.neighborhood}`}
+                    </p>
+                    <p className="text-[10px] text-slate-400 mt-0.5 font-mono">
+                      {selectedPin.address} • {selectedPin.rights}
+                    </p>
                   </div>
                   
                   <div className="px-2 pb-2">

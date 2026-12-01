@@ -26,9 +26,13 @@ const navItems = [
 interface SidebarProps {
   currentView: string
   onViewChange: (viewId: string) => void
+  classroomMode?: boolean
 }
 
-export function Sidebar({ currentView, onViewChange }: SidebarProps) {
+export function Sidebar({ currentView, onViewChange, classroomMode = false }: SidebarProps) {
+  const visibleNavItems = classroomMode
+    ? navItems.filter((item) => item.id !== "settings")
+    : navItems
   return (
     <aside className="flex h-full w-[276px] shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none">
       <div className="flex items-start gap-2.5 px-4 py-4 border-b border-sidebar-border/60">
@@ -47,7 +51,7 @@ export function Sidebar({ currentView, onViewChange }: SidebarProps) {
 
       <nav className="mt-2 flex flex-1 flex-col px-3 overflow-y-auto">
         <ul className="flex flex-col gap-1" role="list">
-          {navItems.map((item) => (
+          {visibleNavItems.map((item) => (
             <li key={item.id}>
               <button
                 onClick={() => onViewChange(item.id)}
