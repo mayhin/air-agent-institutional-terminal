@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  Scale,
   LayoutDashboard,
   Map,
   Radio,
@@ -13,6 +14,7 @@ import {
 import { cn } from "@/lib/utils"
 
 const navItems = [
+  { id: "decision-desk", icon: Scale, label: "Decision Desk" },
   { id: "dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { id: "zoning-map", icon: Map, label: "Zoning Map" },
   { id: "signals", icon: Radio, label: "Signal Feed" },
@@ -28,45 +30,62 @@ interface SidebarProps {
 
 export function Sidebar({ currentView, onViewChange }: SidebarProps) {
   return (
-    <aside className="flex h-full w-[220px] flex-col bg-sidebar border-r border-sidebar-border">
-      <div className="flex items-center gap-2.5 px-5 py-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
-          <Building2 className="h-4.5 w-4.5 text-primary" />
+    <aside className="flex h-full w-[276px] shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none">
+      <div className="flex items-start gap-2.5 px-4 py-4 border-b border-sidebar-border/60">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 mt-0.5">
+          <Building2 className="h-5 w-5 text-primary" />
         </div>
-        <div className="flex flex-col">
-          <span className="text-sm font-semibold tracking-tight text-foreground">Air-Agent</span>
-          <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Intelligence</span>
+        <div className="flex flex-col min-w-0">
+          <span className="text-[12.5px] font-black tracking-tight text-foreground leading-snug">
+            Cushman &amp; Wakefield - Air Rights Decision Desk
+          </span>
+          <span className="text-[10px] font-semibold text-muted-foreground tracking-tight mt-0.5 leading-snug">
+            NYC Development-Site Practice - Group 38
+          </span>
         </div>
       </div>
 
-      <nav className="mt-2 flex flex-1 flex-col px-3">
-        <ul className="flex flex-col gap-0.5" role="list">
+      <nav className="mt-2 flex flex-1 flex-col px-3 overflow-y-auto">
+        <ul className="flex flex-col gap-1" role="list">
           {navItems.map((item) => (
             <li key={item.id}>
               <button
                 onClick={() => onViewChange(item.id)}
                 className={cn(
-                  "group flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
+                  "group flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-semibold transition-colors",
                   currentView === item.id
-                    ? "bg-primary/10 text-primary"
+                    ? "bg-primary/15 text-primary shadow-sm"
                     : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 )}
               >
                 <item.icon className="h-4 w-4 shrink-0" />
                 <span className="truncate">{item.label}</span>
-                {currentView === item.id && <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-60" />}
+                {item.id === "decision-desk" && (
+                  <span className="ml-auto text-[9px] bg-primary/20 text-primary px-1.5 py-0.2 rounded font-black tracking-widest uppercase">
+                    Core
+                  </span>
+                )}
+                {currentView === item.id && item.id !== "decision-desk" && (
+                  <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-60" />
+                )}
               </button>
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="border-t border-sidebar-border px-4 py-3.5">
+      <div className="border-t border-sidebar-border px-3.5 py-3 bg-sidebar-accent/10">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">JS</div>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+            CW
+          </div>
           <div className="flex min-w-0 flex-col">
-            <span className="truncate text-[13px] font-medium text-foreground">J. Stern</span>
-            <span className="truncate text-[11px] text-muted-foreground">Acme Dev Co.</span>
+            <span className="text-[11px] font-bold text-foreground leading-tight">
+              Cushman &amp; Wakefield
+            </span>
+            <span className="text-[9.5px] text-muted-foreground leading-tight mt-0.5">
+              NYC Development-Site Practice - Group 38 - Demo
+            </span>
           </div>
         </div>
       </div>

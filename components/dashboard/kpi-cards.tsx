@@ -8,44 +8,50 @@ import {
 
 const kpis = [
   {
-    label: "Active Signals Today",
+    label: "Active Signals (Feb 2026)",
     value: "14",
-    change: "+3 from yesterday",
+    change: "+3 in snapshot window",
     changeType: "positive" as const,
     icon: Radio,
+    targetView: "signals",
   },
   {
     label: "Identified Air Rights Sq Ft",
     value: "1.2M",
     unit: "sq ft",
-    change: "+85K this week",
+    change: "+85K snapshot delta",
     changeType: "positive" as const,
     icon: Maximize2,
+    targetView: "zoning-map",
   },
   {
     label: "Est. Market Value",
     value: "$345M",
-    change: "+$12M MTD",
+    change: "+$12M snapshot value",
     changeType: "positive" as const,
     icon: DollarSign,
+    targetView: "decision-desk",
   },
   {
     label: "Watchlist Alerts",
     value: "3",
     unit: "Critical",
-    change: "Requires attention",
+    change: "Requires review",
     changeType: "warning" as const,
     icon: AlertTriangle,
+    targetView: "portfolio",
   },
 ]
 
-export function KpiCards() {
+export function KpiCards({ onCardClick }: { onCardClick?: (viewId: string) => void }) {
   return (
-    <div className="grid grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {kpis.map((kpi) => (
-        <div
+        <button
+          type="button"
           key={kpi.label}
-          className="group relative overflow-hidden rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/30"
+          onClick={() => onCardClick?.(kpi.targetView)}
+          className="group relative overflow-hidden rounded-lg border border-border bg-card p-4 text-left transition-all hover:border-primary/50 hover:bg-card/80 hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <div className="flex items-start justify-between">
             <div className="flex flex-col gap-1">
@@ -83,7 +89,7 @@ export function KpiCards() {
               {kpi.change}
             </span>
           </div>
-        </div>
+        </button>
       ))}
     </div>
   )

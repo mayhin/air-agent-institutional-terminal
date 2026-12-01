@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Air-Agent | NYC Air Rights Intelligence Platform',
-  description: 'Institutional-grade intelligence platform for NYC real estate development rights. Track zoning changes, air rights transfers, and ULURP filings in real-time.',
+  title: 'Cushman Air Rights Decision Desk | NYC Development-Site Practice',
+  description: 'Cushman & Wakefield Air Rights Decision Desk for NYC development-site practice. Reviewed advisory platform tracking zoning changes, TDR transfers, and regulatory determinations.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -76,7 +76,7 @@ export function WatchlistView() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter">Portfolio Watchlist</h2>
-          <p className="text-[13px] text-slate-400 mt-1 font-medium tracking-tight uppercase">Exploiting the Information Gap: Institutional Signals</p>
+          <p className="text-[13px] text-slate-400 mt-1 font-medium tracking-tight uppercase">Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History</p>
         </div>
         <Badge className="bg-emerald-600/10 text-emerald-400 border border-emerald-600/20 px-4 py-1.5 font-bold uppercase tracking-widest text-[10px]">
           {watchlistItems.length} Tracking Nodes Active
@@ -116,7 +116,7 @@ export function WatchlistView() {
             <div className="flex items-center gap-2 text-blue-500 mb-2 text-[10px] font-bold uppercase tracking-widest">
               <Zap className="h-4 w-4" /> Signal Integrity
             </div>
-            <div className="text-3xl font-black text-white uppercase tracking-tighter">Live Terminal</div>
+            <div className="text-2xl font-black text-white uppercase tracking-tight">Demo Snapshot (Feb 2026)</div>
           </CardContent>
         </Card>
       </div>
