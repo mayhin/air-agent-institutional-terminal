@@ -25,9 +25,9 @@ const kpis = [
     targetView: "zoning-map",
   },
   {
-    label: "Est. Market Value",
+    label: "Portfolio Est. Value (All Parcels)",
     value: "$345M",
-    change: "+$12M snapshot value",
+    change: "+$12M portfolio snapshot",
     changeType: "positive" as const,
     icon: DollarSign,
     targetView: "decision-desk",

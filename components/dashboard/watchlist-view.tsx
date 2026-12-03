@@ -22,7 +22,7 @@ const PINS_DATA = [
   { id: "r8", label: "East Midtown", area: "Midtown East", permits: 9, status: "Monitoring", marketComp: 480, breakdown: { nb: 1, alt1: 2, alt2: 6 }, note: "Special Midtown District height variance approved for 3rd Ave." },
 
   // TRANSFER INVENTORY (GOLD)
-  { id: "y1", label: "LIC Air Rights", area: "Long Island City", permits: 2, status: "Monitoring", marketComp: 185, breakdown: { nb: 0, alt1: 0, alt2: 2 }, note: "32,000 sq ft TDR inventory identified on Block 100." },
+  { id: "y1", label: "LIC Air Rights", area: "Long Island City", permits: 2, status: "Monitoring", marketComp: 185, breakdown: { nb: 0, alt1: 0, alt2: 2 }, note: "32,010 sq ft transfer inventory identified on Block 100 (Transfer value: +$12.0M)." },
   { id: "y2", label: "Grand Central Terminal", area: "Midtown East", permits: 42, status: "High Volatility", marketComp: 587, breakdown: { nb: 5, alt1: 12, alt2: 25 }, note: "Massive landmark transfer; highest TDR value-unlock in Manhattan." },
   { id: "y3", label: "Court Square TDR", area: "Long Island City", permits: 4, status: "Monitoring", marketComp: 210, breakdown: { nb: 1, alt1: 1, alt2: 2 }, note: "High-density M.1-5/R9 assemblage; excess FAR available." },
   { id: "y4", label: "UES Development Site", area: "Upper East Side", permits: 1, status: "Monitoring", marketComp: 320, breakdown: { nb: 0, alt1: 0, alt2: 1 }, note: "E 72nd St unused FAR confirmed; 18.5k sq ft available." },
@@ -31,8 +31,8 @@ const PINS_DATA = [
   { id: "y7", label: "Meatpacking TDR", area: "West Village", permits: 4, status: "Monitoring", marketComp: 410, breakdown: { nb: 0, alt1: 2, alt2: 2 }, note: "Special West Chelsea District commercial air rights inventory." },
   { id: "y8", label: "Downtown BK Alpha", area: "Brooklyn", permits: 8, status: "High Volatility", marketComp: 260, breakdown: { nb: 2, alt1: 2, alt2: 4 }, note: "Albee Square West excess tower capacity; C6-4 validation." },
 
-  // APPROVED UNLOCKS (GREEN)
-  { id: "g1", label: "Flatiron District Unlock", area: "Flatiron", permits: 4, status: "Monitoring", marketComp: 380, breakdown: { nb: 0, alt1: 1, alt2: 3 }, note: "175 5th Ave historic variance validated; C6-4M preservation bonus." },
+  // APPROVED UNLOCKS & AMBER REVIEW
+  { id: "g1", label: "Flatiron District - Needs a human", area: "Flatiron", permits: 4, status: "Amber - Withheld", marketComp: 0, breakdown: { nb: 0, alt1: 1, alt2: 3 }, note: "BBL 1-00850-0012 • Amber: Prior agreement review pending. Withheld - pending evidence." },
   { id: "g2", label: "Civic Center Validation", area: "Financial District", permits: 2, status: "Monitoring", marketComp: 275, breakdown: { nb: 0, alt1: 0, alt2: 2 }, note: "Realized financial upside from C6-4 commercial validation." },
   { id: "g3", label: "Lincoln Center North", area: "Upper West Side", permits: 6, status: "High Volatility", marketComp: 440, breakdown: { nb: 1, alt1: 2, alt2: 3 }, note: "Broadway Transit Bonus confirmed; +25k sq ft validated." },
   { id: "g4", label: "Brooklyn Heights Upside", area: "Brooklyn", permits: 3, status: "Monitoring", marketComp: 310, breakdown: { nb: 0, alt1: 1, alt2: 2 }, note: "Landmarks Variance height increase confirmed for residential use." },
@@ -79,7 +79,7 @@ export function WatchlistView() {
           <p className="text-[13px] text-slate-400 mt-1 font-medium tracking-tight uppercase">Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History</p>
         </div>
         <Badge className="bg-emerald-600/10 text-emerald-400 border border-emerald-600/20 px-4 py-1.5 font-bold uppercase tracking-widest text-[10px]">
-          {watchlistItems.length} Tracking Nodes Active
+          {watchlistItems.length} {watchlistItems.length === 1 ? "Tracking Node" : "Tracking Nodes"} Active
         </Badge>
       </div>
 

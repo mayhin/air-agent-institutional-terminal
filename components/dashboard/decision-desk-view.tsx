@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useMemo } from "react"
+import React, { useState, useMemo, useEffect, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -384,10 +384,14 @@ function runDeterministicExtraction(
   )
 
   const durationMs = Math.max(1, Math.round((performance.now() - start) * 10) / 10)
-  logs.push(`Extraction complete in ${durationMs} ms. ${extractedCount} fields extracted, ${missingCount} fields not stated.`)
+  const extractedWord = extractedCount === 1 ? "field" : "fields"
+  const missingWord = missingCount === 1 ? "field" : "fields"
+  logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, ${missingCount} ${missingWord} not stated.`)
+
+  const timedLogs = logs.map((line, i) => `[${(i * 0.3).toFixed(1)}s] ${line}`)
 
   return {
-    logs,
+    logs: timedLogs,
     durationMs,
     fields,
     extractedCount,
@@ -441,6 +445,48 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   const [isCase3Revealed, setIsCase3Revealed] = useState<boolean>(false)
   const [showDocText, setShowDocText] = useState<boolean>(false)
   const [extractionByKey, setExtractionByKey] = useState<Record<string, ExtractionResult>>({})
+  const [visibleLogsByKey, setVisibleLogsByKey] = useState<Record<string, number>>({})
+  const [hasHydrated, setHasHydrated] = useState<boolean>(false)
+  const timerIdsRef = useRef<ReturnType<typeof setTimeout>[]>([])
+
+  // Restore Decision Desk state from localStorage on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("cw-decision-desk-state")
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        if (parsed.selectedCaseId) setSelectedCaseId(parsed.selectedCaseId)
+        if (typeof parsed.isCase3Revealed === "boolean") setIsCase3Revealed(parsed.isCase3Revealed)
+        if (parsed.extractionByKey && typeof parsed.extractionByKey === "object") {
+          setExtractionByKey(parsed.extractionByKey)
+          const restoredCounts: Record<string, number> = {}
+          for (const [k, v] of Object.entries(parsed.extractionByKey)) {
+            restoredCounts[k] = (v as ExtractionResult).logs.length
+          }
+          setVisibleLogsByKey(restoredCounts)
+        }
+      }
+    } catch {
+      // Ignore invalid JSON
+    }
+    setHasHydrated(true)
+    return () => {
+      timerIdsRef.current.forEach(clearTimeout)
+    }
+  }, [])
+
+  // Persist Decision Desk state to localStorage whenever it changes
+  useEffect(() => {
+    if (!hasHydrated) return
+    try {
+      localStorage.setItem(
+        "cw-decision-desk-state",
+        JSON.stringify({ selectedCaseId, isCase3Revealed, extractionByKey })
+      )
+    } catch {
+      // Ignore storage errors
+    }
+  }, [hasHydrated, selectedCaseId, isCase3Revealed, extractionByKey])
 
   const activeCase = CASES[selectedCaseId]
   const isCase3Active = selectedCaseId === "case-3"
@@ -455,6 +501,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
 
   const extractionKey = `${selectedCaseId}-${isCase3Active && isCase3Revealed ? "revealed" : "initial"}`
   const currentExtraction = extractionByKey[extractionKey]
+  const visibleLogCount = visibleLogsByKey[extractionKey] ?? (currentExtraction ? currentExtraction.logs.length : 0)
+  const isExtractionComplete = Boolean(currentExtraction && visibleLogCount >= currentExtraction.logs.length)
 
   // Case 3 dynamic state: before reveal it looks provisional-green, after reveal it turns amber
   const currentStatus = isCase3Active
@@ -463,18 +511,27 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
 
   const handleCaseChange = (caseId: CaseId) => {
     setSelectedCaseId(caseId)
-    if (caseId !== "case-3") {
-      setIsCase3Revealed(false)
-    }
   }
 
   const handleRunLiveExtraction = () => {
+    timerIdsRef.current.forEach(clearTimeout)
+    timerIdsRef.current = []
+
     const result = runDeterministicExtraction(activeDocumentText, {
       isCase3Revealed,
       caseId: selectedCaseId,
     })
     setExtractionByKey((prev) => ({ ...prev, [extractionKey]: result }))
+    setVisibleLogsByKey((prev) => ({ ...prev, [extractionKey]: 1 }))
     setShowDocText(true)
+
+    result.logs.forEach((_, idx) => {
+      if (idx === 0) return
+      const tid = setTimeout(() => {
+        setVisibleLogsByKey((prev) => ({ ...prev, [extractionKey]: idx + 1 }))
+      }, idx * 300)
+      timerIdsRef.current.push(tid)
+    })
   }
 
   const highlightSpans = useMemo(() => {
@@ -503,7 +560,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
       )}
 
       {/* Top Header & Context Framing */}
-      <div className="px-6 py-5 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md shrink-0">
+      <div className="px-6 pt-6 pb-5 border-b border-slate-800 bg-slate-950 print:hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
@@ -589,7 +646,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
       </div>
 
       {/* 4-PANEL LAYOUT (Evidence, Relationships, Decision, Visualization) */}
-      <div className="p-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="p-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 print:hidden">
         
         {/* ================= PANEL 1: EVIDENCE ================= */}
         <Card className="bg-slate-900/90 border-slate-800 flex flex-col shadow-xl">
@@ -646,40 +703,45 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               {currentExtraction && (
                 <div className="space-y-2 pt-1">
                   <div className="p-2.5 bg-slate-950 border border-slate-800 rounded font-mono text-[10px] space-y-1 text-emerald-300">
-                    {currentExtraction.logs.map((line, i) => (
+                    {currentExtraction.logs.slice(0, visibleLogCount).map((line, i) => (
                       <div key={i} className="leading-snug">&gt; {line}</div>
                     ))}
+                    {!isExtractionComplete && (
+                      <div className="text-blue-400 animate-pulse">&gt; Running parser...</div>
+                    )}
                   </div>
 
                   {/* 3-Column Extracted Fields Table */}
-                  <div className="overflow-x-auto border border-slate-800 rounded bg-slate-950">
-                    <table className="w-full text-left border-collapse text-[10px]">
-                      <thead>
-                        <tr className="border-b border-slate-800 bg-slate-900/80 text-slate-400 uppercase">
-                          <th className="p-1.5 font-bold">Field</th>
-                          <th className="p-1.5 font-bold">Extracted Value</th>
-                          <th className="p-1.5 font-bold">Source Passage</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {currentExtraction.fields.map((f, idx) => (
-                          <tr key={idx} className="border-b border-slate-800/60 last:border-0">
-                            <td className="p-1.5 font-semibold text-slate-300 align-top">{f.field}</td>
-                            <td className={`p-1.5 align-top font-mono ${f.value ? "text-white" : "text-red-400 font-bold"}`}>
-                              {f.value ?? "Not stated in this document"}
-                            </td>
-                            <td className="p-1.5 align-top text-slate-400 italic">
-                              {f.passage ? (
-                                <mark className="bg-amber-400/20 text-amber-200 px-1 rounded">{f.passage}</mark>
-                              ) : (
-                                <span className="text-red-400">Not stated in this document</span>
-                              )}
-                            </td>
+                  {isExtractionComplete && (
+                    <div className="overflow-x-auto border border-slate-800 rounded bg-slate-950">
+                      <table className="w-full text-left border-collapse text-[10px]">
+                        <thead>
+                          <tr className="border-b border-slate-800 bg-slate-900/80 text-slate-400 uppercase">
+                            <th className="p-1.5 font-bold">Field</th>
+                            <th className="p-1.5 font-bold">Extracted Value</th>
+                            <th className="p-1.5 font-bold">Source Passage</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                        </thead>
+                        <tbody>
+                          {currentExtraction.fields.map((f, idx) => (
+                            <tr key={idx} className="border-b border-slate-800/60 last:border-0">
+                              <td className="p-1.5 font-semibold text-slate-300 align-top">{f.field}</td>
+                              <td className={`p-1.5 align-top font-mono ${f.value ? "text-white" : "text-red-400 font-bold"}`}>
+                                {f.value ?? "Not stated in this document"}
+                              </td>
+                              <td className="p-1.5 align-top text-slate-400 italic">
+                                {f.passage ? (
+                                  <mark className="bg-amber-400/20 text-amber-200 px-1 rounded">{f.passage}</mark>
+                                ) : (
+                                  <span className="text-red-400">Not stated in this document</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -998,6 +1060,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     <li className="text-amber-400 font-bold">
                       <span className="text-slate-500">[10:15:10]</span> Specialist decided: Amber, get specific additional evidence
                     </li>
+                    <li className="text-slate-400 italic">
+                      Internal provisional estimate: $38.0M, not released, not a valuation, pending evidence.
+                    </li>
                   </>
                 ) : (
                   <>
@@ -1128,11 +1193,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 )}
                 {currentStatus === "provisional-green" && (
                   <div className="text-center space-y-1">
-                    <span className="text-xs font-black text-slate-300 uppercase tracking-tight block">
+                    <span className="text-xs font-black text-slate-400 uppercase tracking-tight block">
                       PROVISIONAL - NO DOLLAR UNLOCK RELEASED
-                    </span>
-                    <span className="text-[10px] text-slate-500 block">
-                      Internal provisional estimate: $45M, not released, not a valuation, pending evidence.
                     </span>
                   </div>
                 )}
@@ -1204,10 +1266,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               size="sm"
               variant="outline"
               onClick={() => window.print()}
-              className="border-slate-700 text-slate-200 hover:bg-slate-800 text-xs font-bold gap-1.5 shrink-0"
+              className="border-slate-700 text-slate-200 hover:bg-slate-800 text-xs font-bold gap-1.5 shrink-0 print:hidden"
             >
               <Printer className="h-3.5 w-3.5" />
-              Download stills (Print / PDF)
+              Download stills (Print to PDF)
             </Button>
           </div>
 

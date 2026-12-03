@@ -34,7 +34,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
     ? navItems.filter((item) => item.id !== "settings")
     : navItems
   return (
-    <aside className="flex h-full w-[276px] shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none">
+    <aside className="flex h-full w-[276px] shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none print:hidden">
       <div className="flex items-start gap-2.5 px-4 py-4 border-b border-sidebar-border/60">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 mt-0.5">
           <Building2 className="h-5 w-5 text-primary" />
@@ -78,7 +78,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
         </ul>
       </nav>
 
-      <div className="border-t border-sidebar-border px-3.5 py-3 bg-sidebar-accent/10">
+      <div className="border-t border-sidebar-border px-3.5 pt-3 pb-10 bg-sidebar-accent/10">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
             CW

@@ -29,11 +29,11 @@ const SAVED_REPORTS = [
     title: "Alpha One-Pager: LIC Core Underwriting", 
     date: "Feb 2026 - Demo snapshot", 
     status: "Final", 
-    impact: "+$22.5M",
+    impact: "Net profit: +$22.5M",
     numericImpact: 22.5,
     path: "/downloads/alpha-one-pager.pdf",
     downloadFilename: "alpha-one-pager.pdf",
-    summary: "Executive underwriting one-pager for Long Island City Block 100 (C6-4 to C6-5). Models $315/BSF transfer basis, $850/BSF development cost, 4.75% exit cap, and 50/50 JV split yielding $67.5M gross value, $22.5M net profit, 68.4% ROI, and 34.1% IRR.",
+    summary: "Executive underwriting one-pager for Long Island City Block 100 (Total site value: $109M; Transfer value: +$12.0M; Simulator delta: $114.00M). Models $315/BSF transfer basis, $850/BSF development cost, 4.75% exit cap, and 50/50 JV split yielding $67.5M gross value, $22.5M net profit, 68.4% ROI, and 34.1% IRR.",
     stats: { "Transfer Price": "$315/BSF", "Net Profit": "$22.5M", "Project IRR": "34.1%" }
   },
   { 
@@ -41,43 +41,43 @@ const SAVED_REPORTS = [
     title: "Long Island City Core Analysis", 
     date: "Feb 2026 - Demo snapshot", 
     status: "Final", 
-    impact: "+$12.0M",
+    impact: "Transfer value: +$12.0M",
     numericImpact: 12.0,
     path: "/downloads/REP-001.pdf",
     downloadFilename: "REP-001_Analysis.pdf",
-    summary: "Algorithmic detection of a proposed C6-4 to C6-5 rezoning in the Court Square sub-district. Positioned for a 32,010 sq ft density expansion (+3.0 FAR delta). Cushman reviewed advisory advantage validates counterparty clearance.",
-    stats: { "FAR Delta": "+3.0", "Acquisition": "$285/BSF", "Exit Forecast": "$450/BSF" }
+    summary: "Proposed C6-4 to C6-5 rezoning in Court Square (Block 100, Total site value: $109M). Transfer calculation: 32,010 sq ft x $375 / BSF spread = +$12.0M transfer value ($285/BSF acquisition, $660/BSF exit forecast).",
+    stats: { "FAR Delta": "+3.0", "Spread": "$375/BSF", "Transfer Value": "+$12.0M" }
   },
   { 
     id: "REP-002", 
     title: "West Chelsea Block 695 Transfer", 
     date: "Feb 2026 - Demo snapshot", 
     status: "Draft", 
-    impact: "+$8.2M",
-    numericImpact: 8.2,
+    impact: "Capital gain: +$1.78M",
+    numericImpact: 1.78,
     path: "/downloads/REP-002.pdf",
     downloadFilename: "REP-002_Analysis.pdf",
-    summary: "Active regulatory arbitrage leveraging Special West Chelsea District provisions. Facilitates an 18,500 sq ft TDR injection to pivot from light industrial to luxury residential.",
-    stats: { "Transfer Vol": "18.5k BSF", "Avg Comp": "$392/BSF", "Type": "TDR" }
+    summary: "Special West Chelsea District 18,500 sq ft TDR transfer. Resale value: $8,252,000 (~$446/BSF) minus $6,475,000 acquisition ($350/BSF) = Total Capital Gain (Unlock): $1,777,000.",
+    stats: { "Resale Value": "$8.25M", "Acquisition": "$6.48M", "Capital Gain": "$1.78M" }
   },
   { 
     id: "REP-003", 
     title: "Midtown East Zoning Pivot", 
     date: "Feb 2026 - Demo snapshot", 
     status: "Final", 
-    impact: "+$15.5M",
+    impact: "Transfer unlock: +$15.5M",
     numericImpact: 15.5,
     path: "/downloads/REP-003.pdf",
     downloadFilename: "REP-003_Analysis.pdf",
-    summary: "Institutional-scale play centered on a scheduled CB6 hearing for C5-3 to C5-5 upgrade. Unlocks a landmark height variance for 140,000 sq ft of scarce TDR volume.",
-    stats: { "TDR Cap": "140k BSF", "Base Value": "$345M", "Target FAR": "18.0+" }
+    summary: "Institutional-scale play centered on a scheduled CB6 hearing for C5-3 to C5-5 upgrade at 650 3rd Ave (Single-site base value: $186.0M). Unlocks a landmark height variance for 140,000 sq ft of scarce TDR volume.",
+    stats: { "TDR Cap": "140k BSF", "Site Base Value": "$186.0M", "Target FAR": "18.0+" }
   },
 ]
 
 const REPORT_CHART_DATA = [
-  { name: "LIC Core", value: 12.0, label: "+$12.0M", fill: "#3b82f6" },
-  { name: "West Chelsea", value: 8.2, label: "+$8.2M", fill: "#10b981" },
-  { name: "Midtown East", value: 15.5, label: "+$15.5M", fill: "#8b5cf6" },
+  { name: "LIC Core (Transfer)", value: 12.0, label: "Transfer value: +$12.0M", fill: "#3b82f6" },
+  { name: "West Chelsea (Gain)", value: 1.78, label: "Capital gain: +$1.78M", fill: "#10b981" },
+  { name: "Midtown East (Unlock)", value: 15.5, label: "Transfer unlock: +$15.5M", fill: "#8b5cf6" },
 ]
 
 export function ReportsView() {
@@ -133,7 +133,7 @@ export function ReportsView() {
               </h3>
             </div>
             <span className="text-[10px] font-mono text-slate-400">
-              Cumulative Snapshot Alpha: <span className="font-bold text-emerald-400 font-mono">+$35.7M</span>
+              Cumulative Report Unlock: <span className="font-bold text-emerald-400 font-mono">+$29.28M</span>
             </span>
           </div>
 

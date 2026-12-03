@@ -41,7 +41,7 @@ export default function DashboardPage() {
 
       <main className="flex flex-1 flex-col overflow-hidden min-w-0">
         {/* MANDATORY DEMO SNAPSHOT BADGE BANNER ACROSS ALL PAGES */}
-        <div className="bg-slate-950 border-b border-slate-800 px-4 py-1.5 flex items-center justify-between shrink-0 z-40 select-none gap-2">
+        <div className="bg-slate-950 border-b border-slate-800 px-4 py-1.5 flex items-center justify-between shrink-0 z-40 select-none gap-2 print:hidden">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
