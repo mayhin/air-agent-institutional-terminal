@@ -449,6 +449,20 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   const [hasHydrated, setHasHydrated] = useState<boolean>(false)
   const timerIdsRef = useRef<ReturnType<typeof setTimeout>[]>([])
 
+  // Case 1 Interactive FAR Calculator state
+  const [calcLotArea, setCalcLotArea] = useState<number>(15000)
+  const [calcFar, setCalcFar] = useState<number>(12.0)
+  const [calcBuilt, setCalcBuilt] = useState<number>(132000)
+
+  const allowedSqFt = Math.round(calcLotArea * calcFar)
+  const transferableSqFt = Math.max(0, allowedSqFt - calcBuilt)
+
+  const handleResetFarCalc = () => {
+    setCalcLotArea(15000)
+    setCalcFar(12.0)
+    setCalcBuilt(132000)
+  }
+
   // Restore Decision Desk state from localStorage on mount
   useEffect(() => {
     try {
@@ -768,11 +782,108 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </div>
 
             {/* Arithmetic Formula with Mandatory Warning Note */}
-            <div className="p-3 bg-slate-950/80 rounded-lg border border-slate-800 space-y-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Coded Starting Calculation</span>
-              <div className="font-mono text-slate-200 text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
-                {activeCase.lotArea} × {activeCase.baseFar} FAR = <span className="font-bold text-blue-400">{activeCase.sqFt}</span>
+            <div
+              className="p-3 bg-slate-950/80 rounded-lg border border-slate-800 space-y-2.5"
+              onKeyDown={(e) => {
+                if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+                  e.stopPropagation()
+                }
+              }}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  {selectedCaseId === "case-1" ? "FAR Calculator (Starting Calculation)" : "Coded Starting Calculation"}
+                </span>
+                {selectedCaseId === "case-1" && (
+                  <button
+                    type="button"
+                    onClick={handleResetFarCalc}
+                    className="text-[10px] font-bold text-blue-400 hover:text-blue-300 underline cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                )}
               </div>
+
+              {selectedCaseId === "case-1" ? (
+                <div className="space-y-2.5">
+                  <div className="grid grid-cols-3 gap-2 text-[10px]">
+                    <div>
+                      <label htmlFor="far-lot-area" className="text-slate-400 block mb-0.5 font-semibold">Lot Area</label>
+                      <input
+                        id="far-lot-area"
+                        type="number"
+                        min={0}
+                        step={500}
+                        value={calcLotArea}
+                        onChange={(e) => setCalcLotArea(Math.max(0, Number(e.target.value) || 0))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-[11px]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="far-input" className="text-slate-400 block mb-0.5 font-semibold">FAR</label>
+                      <input
+                        id="far-input"
+                        type="number"
+                        min={0}
+                        max={24}
+                        step={0.5}
+                        value={calcFar}
+                        onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-[11px]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="far-built" className="text-slate-400 block mb-0.5 font-semibold">Built Sq Ft</label>
+                      <input
+                        id="far-built"
+                        type="number"
+                        min={0}
+                        step={1000}
+                        value={calcBuilt}
+                        onChange={(e) => setCalcBuilt(Math.max(0, Number(e.target.value) || 0))}
+                        className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-mono text-[11px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <input
+                      aria-label="FAR Slider"
+                      type="range"
+                      min={0}
+                      max={24}
+                      step={0.5}
+                      value={calcFar}
+                      onChange={(e) => setCalcFar(Number(e.target.value))}
+                      className="w-full accent-blue-500 cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[9px] text-slate-500 font-mono">
+                      <span>FAR 0.0</span>
+                      <span>Current: {calcFar.toFixed(1)}</span>
+                      <span>FAR 24.0</span>
+                    </div>
+                  </div>
+
+                  <div className="font-mono text-slate-200 text-[11px] bg-slate-900 p-2 rounded border border-slate-800 leading-relaxed">
+                    {calcLotArea.toLocaleString()} × {calcFar.toFixed(1)} ={" "}
+                    <span className="font-bold text-blue-400">{allowedSqFt.toLocaleString()} allowed</span>, minus{" "}
+                    {calcBuilt.toLocaleString()} built ={" "}
+                    <span className="font-bold text-emerald-400">{transferableSqFt.toLocaleString()} sq ft transferable</span>
+                  </div>
+
+                  {calcFar === 0 && (
+                    <div className="p-2 rounded bg-amber-950/40 border border-amber-500/30 text-[10px] text-amber-300 leading-snug">
+                      At FAR 0.0, maximum allowed zoning floor area is 0 sq ft — no transferable development rights exist under zero FAR (existing built area exceeds 0 allowed).
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="font-mono text-slate-200 text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
+                  {activeCase.lotArea} × {activeCase.baseFar} FAR = <span className="font-bold text-blue-400">{activeCase.sqFt}</span>
+                </div>
+              )}
+
               <p className="text-[10px] text-slate-400 italic font-medium leading-relaxed">
                 *{activeCase.calcNote}
               </p>
