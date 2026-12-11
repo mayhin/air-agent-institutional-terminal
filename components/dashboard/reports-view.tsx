@@ -101,18 +101,18 @@ export function ReportsView() {
   return (
     <div className="p-6 space-y-5 max-w-6xl mx-auto font-sans text-slate-900">
       {/* Header: Title on one line, Search + Export Materials aligned on right */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#A7F3D0] pb-4">
         <h1 className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">
           Reports / Exportable desk materials
         </h1>
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#065F46]" strokeWidth={1.75} />
             <Input
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="Search reports..."
-              className="pl-9 h-9 w-56 bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 text-xs focus-visible:ring-emerald-500"
+              className="pl-9 h-9 w-56 bg-[#F0FDF4] border-[#A7F3D0] text-slate-900 placeholder:text-[#065F46]/60 text-xs focus-visible:ring-emerald-500"
             />
           </div>
           <a href="/downloads/REP-001.pdf" download="Cushman_Desk_Materials_REP001.pdf">
@@ -124,19 +124,19 @@ export function ReportsView() {
       </div>
 
       {/* Chart: COMBINED VALUE ACROSS CASES ($M) with value labels on bars */}
-      <Card className="bg-white border-slate-200 shadow-xs">
-        <CardContent className="p-5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
-              <h2 className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
-                COMBINED VALUE ACROSS CASES ($M)
-              </h2>
-            </div>
-            <span className="text-xs text-slate-500">
-              Feb 2026 Demo Snapshot • Single-site &amp; transfer metrics shown separately
-            </span>
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <div className="px-5 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <BarChart3 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+            <h2 className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
+              COMBINED VALUE ACROSS CASES ($M)
+            </h2>
           </div>
+          <span className="text-xs text-[#065F46]/80">
+            Feb 2026 Demo Snapshot • Single-site &amp; transfer metrics shown separately
+          </span>
+        </div>
+        <CardContent className="p-5 space-y-3">
 
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -174,40 +174,38 @@ export function ReportsView() {
         {filteredReports.map((report) => (
           <Card
             key={report.id}
-            className="h-full bg-white border-slate-200 hover:border-emerald-400 transition-colors flex flex-col shadow-xs"
+            className="h-full bg-[#F8FFFC] border-[#A7F3D0] hover:border-[#059669] transition-colors flex flex-col shadow-xs overflow-hidden"
           >
-            <CardContent className="p-5 flex-1 flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 min-w-0">
-                    <div className="h-10 w-10 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
-                      <FileText className="h-5 w-5 text-emerald-600" strokeWidth={1.75} />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
-                        {report.title}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                        <Badge variant="outline" className="text-[10px] border-slate-200 bg-slate-50 text-slate-700 font-mono">
-                          {report.pill}
-                        </Badge>
-                        <span className="text-xs text-slate-500 flex items-center gap-1 whitespace-nowrap">
-                          <Calendar className="h-3 w-3" strokeWidth={1.75} /> {report.date}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] shrink-0">
-                    {report.status}
-                  </Badge>
+            <div className="px-5 py-3.5 bg-[#ECFDF5] border-b border-[#A7F3D0] flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="h-10 w-10 rounded-md bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-center shrink-0 mt-0.5">
+                  <FileText className="h-5 w-5 text-[#065F46]" strokeWidth={1.75} />
                 </div>
-
-                <p className="text-xs text-slate-600 leading-relaxed">{report.summary}</p>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+                    {report.title}
+                  </h3>
+                  <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                    <Badge variant="outline" className="text-[10px] border-[#A7F3D0] bg-white text-[#065F46] font-mono">
+                      {report.pill}
+                    </Badge>
+                    <span className="text-xs text-[#065F46]/80 flex items-center gap-1 whitespace-nowrap">
+                      <Calendar className="h-3 w-3" strokeWidth={1.75} /> {report.date}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span className="text-xs font-semibold text-emerald-700 whitespace-nowrap">
+              <Badge className="bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] text-[10px] shrink-0">
+                {report.status}
+              </Badge>
+            </div>
+
+            <CardContent className="p-5 flex-1 flex flex-col justify-between gap-4">
+              <p className="text-xs text-slate-700 leading-relaxed">{report.summary}</p>
+
+              <div className="pt-3 border-t border-[#A7F3D0]/60 flex items-center justify-between gap-3">
+                <span className="text-xs font-semibold text-[#065F46] whitespace-nowrap">
                   {report.impact}
                 </span>
 
@@ -216,7 +214,7 @@ export function ReportsView() {
                     variant="outline"
                     size="sm"
                     onClick={() => setSelectedReport(report)}
-                    className="h-8 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 gap-1.5 text-xs font-semibold cursor-pointer"
+                    className="h-8 border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] gap-1.5 text-xs font-semibold cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" strokeWidth={1.75} /> View
                   </Button>
@@ -224,7 +222,7 @@ export function ReportsView() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-8 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 gap-1.5 text-xs font-semibold cursor-pointer"
+                      className="h-8 border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] gap-1.5 text-xs font-semibold cursor-pointer"
                     >
                       <Download className="h-3.5 w-3.5" strokeWidth={1.75} /> Download
                     </Button>

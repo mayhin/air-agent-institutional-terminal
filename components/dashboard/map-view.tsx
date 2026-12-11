@@ -243,11 +243,11 @@ export function MapView({
   const Toolbar = (
     <div
       ref={headerBarRef}
-      className="px-4 py-2.5 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0 z-20"
+      className="px-4 py-2.5 border-b border-[#A7F3D0] bg-[#ECFDF5] flex flex-wrap items-center justify-between gap-3 shrink-0 z-20"
     >
       <div className="relative flex-1 min-w-[240px]">
         <div className="relative flex items-center">
-          <Search className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none" strokeWidth={1.75} />
+          <Search className="absolute left-3 h-4 w-4 text-[#065F46] pointer-events-none" strokeWidth={1.75} />
           <Input
             value={searchQuery}
             onChange={(e) => {
@@ -256,7 +256,7 @@ export function MapView({
             }}
             onFocus={() => setIsSearchOpen(true)}
             placeholder="Search by address, BBL, or site name"
-            className="h-9 w-full pl-9 pr-8 bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 rounded-md text-xs focus-visible:ring-emerald-500"
+            className="h-9 w-full pl-9 pr-8 bg-[#F0FDF4] border-[#A7F3D0] text-slate-900 placeholder:text-[#065F46]/60 rounded-md text-xs focus-visible:ring-emerald-500"
           />
           {searchQuery && (
             <button
@@ -307,7 +307,7 @@ export function MapView({
           setActiveFilter(e.target.value as FilterType)
           setIsSearchOpen(false)
         }}
-        className="h-9 px-3 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+        className="h-9 px-3 rounded-md bg-[#F0FDF4] border border-[#A7F3D0] text-xs font-semibold text-[#065F46] focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
       >
         <option value="all">Filtered to 3 sites • All ({pins.length})</option>
         <option value="transfer">Transfer Inventory</option>
@@ -332,15 +332,15 @@ export function MapView({
   )
 
   const MapOrFallbackCanvas = !API_KEY ? (
-    <div className="flex-1 overflow-y-auto p-4 bg-slate-50 space-y-3">
-      <div className="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-md px-3.5 py-2 shadow-xs">
+    <div className="flex-1 overflow-y-auto p-4 bg-[#F0FDF4] space-y-3">
+      <div className="flex items-center justify-between gap-2 bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3.5 py-2 shadow-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <MapPinIcon className="h-4 w-4 text-emerald-600 shrink-0" strokeWidth={1.75} />
-          <span className="text-xs font-medium text-slate-700 leading-snug">
+          <MapPinIcon className="h-4 w-4 text-[#059669] shrink-0" strokeWidth={1.75} />
+          <span className="text-xs font-medium text-[#065F46] leading-snug">
             Map tiles unavailable locally. Using parcel grid fallback. Live site uses Google Maps.
           </span>
         </div>
-        <Badge variant="outline" className="border-slate-200 bg-slate-50 text-slate-700 text-[10px] font-mono shrink-0">
+        <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-mono shrink-0">
           {filteredPins.length} of {pins.length}
         </Badge>
       </div>
@@ -356,8 +356,8 @@ export function MapView({
             key={pin.id}
             onClick={() => handleSelectPin(pin)}
             className={cn(
-              "rounded-lg border p-3 cursor-pointer transition-colors bg-white hover:border-emerald-400 flex flex-col justify-between gap-2 shadow-xs",
-              selectedPin?.id === pin.id ? "border-emerald-600 ring-1 ring-emerald-500/30 bg-emerald-50/20" : "border-slate-200"
+              "rounded-lg border p-3 cursor-pointer transition-colors bg-[#F8FFFC] hover:border-[#059669] flex flex-col justify-between gap-2 shadow-xs",
+              selectedPin?.id === pin.id ? "border-[#059669] ring-1 ring-emerald-500/30 bg-[#D1FAE5]/40" : "border-[#A7F3D0]"
             )}
           >
             <div>
@@ -388,8 +388,8 @@ export function MapView({
                 className={cn(
                   "flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold cursor-pointer whitespace-nowrap shrink-0",
                   watchlist.includes(pin.id)
-                    ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                    : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    ? "bg-[#D1FAE5] border-[#059669] text-[#065F46]"
+                    : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5]"
                 )}
               >
                 {watchlist.includes(pin.id) ? (
@@ -429,7 +429,7 @@ export function MapView({
       <APIProvider apiKey={API_KEY}>
         <Map
           defaultCenter={{ lat: 40.745, lng: -73.98 }}
-          defaultZoom={isFullScreen ? 13 : 12}
+          defaultZoom={13}
           mapId="light-map-explorer"
           disableDefaultUI={true}
           gestureHandling={isFullScreen ? "greedy" : "auto"}
@@ -515,20 +515,20 @@ export function MapView({
 
   // Full-Screen Zoning Map: Toolbar above + Left Data Panel + Map Canvas
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden bg-slate-50">
+    <div className="flex flex-col h-full w-full overflow-hidden bg-[#F0FDF4]">
       {Toolbar}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Data Panel */}
-        <aside className="w-[340px] shrink-0 border-r border-slate-200 bg-white flex-col overflow-hidden hidden md:flex">
-          <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-800">
+        <aside className="w-[340px] shrink-0 border-r border-[#A7F3D0] bg-[#F8FFFC] flex-col overflow-hidden hidden md:flex">
+          <div className="p-3.5 border-b border-[#A7F3D0] flex items-center justify-between bg-[#ECFDF5]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#065F46]">
               Site Index ({filteredPins.length})
             </span>
           </div>
 
           {/* Selected Site Details */}
           {selectedPin && (
-            <div className="p-3.5 border-b border-slate-200 bg-slate-50 space-y-2.5">
+            <div className="p-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h4 className="text-xs font-bold text-slate-900 truncate">{selectedPin.label}</h4>
                 <button
@@ -578,8 +578,8 @@ export function MapView({
                 className={cn(
                   "w-full text-left p-2.5 rounded-md border transition-colors cursor-pointer",
                   selectedPin?.id === pin.id
-                    ? "bg-emerald-50 border-emerald-500 text-slate-900"
-                    : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-slate-50"
+                    ? "bg-[#D1FAE5] border-[#059669] text-[#065F46]"
+                    : "bg-[#F0FDF4]/60 border-[#A7F3D0] text-slate-800 hover:border-[#059669] hover:bg-[#ECFDF5]"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">

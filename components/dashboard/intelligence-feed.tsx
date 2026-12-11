@@ -323,15 +323,15 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   // Compact Dashboard Mode
   if (!isFullPage) {
     return (
-      <div className="flex flex-col h-full w-full min-h-0 bg-white font-sans">
-        <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between shrink-0 bg-slate-50/70">
+      <div className="flex flex-col h-full w-full min-h-0 bg-[#F8FFFC] font-sans">
+        <div className="px-4 py-3 border-b border-[#A7F3D0] flex items-center justify-between shrink-0 bg-[#ECFDF5]">
           <div className="flex items-center gap-2">
-            <Radio className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
-            <h2 className="text-xs font-semibold tracking-wider uppercase text-slate-900">
+            <Radio className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-[#065F46]">
               Demo Signals - Feb 2026
             </h2>
           </div>
-          <Badge variant="outline" className="border-slate-200 bg-white text-slate-600 text-[10px] font-medium">
+          <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-medium">
             {signals.length} Signals
           </Badge>
         </div>
@@ -341,7 +341,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             <div
               key={signal.id}
               onClick={() => (onCardClick ? onCardClick(signal) : onSeeMore?.())}
-              className="rounded-lg border border-slate-200 bg-white p-3.5 hover:border-emerald-500 hover:bg-emerald-50/30 transition-colors cursor-pointer space-y-2 shadow-xs"
+              className="rounded-lg border border-[#A7F3D0] bg-[#F0FDF4] p-3.5 hover:border-[#059669] hover:bg-[#ECFDF5] transition-colors cursor-pointer space-y-2 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-900">{signal.location}</span>
@@ -364,7 +364,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           {onSeeMore && (
             <Button
               variant="outline"
-              className="w-full text-xs font-semibold border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 cursor-pointer"
+              className="w-full text-xs font-semibold border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] cursor-pointer"
               onClick={onSeeMore}
             >
               See More on Signal Feed
@@ -378,9 +378,9 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
 
   // Full-Page Signal Feed: Side-by-Side Feed (left) + Analysis Panel (right)
   return (
-    <div className="flex flex-col w-full bg-slate-50/60 font-sans overflow-x-hidden">
+    <div className="flex flex-col w-full bg-[#F0FDF4] font-sans overflow-x-hidden">
       {/* Filter Bar */}
-      <div className="px-6 py-3.5 border-b border-slate-200 bg-white flex items-center gap-2.5 flex-wrap shrink-0">
+      <div className="px-6 py-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] flex items-center gap-2.5 flex-wrap shrink-0">
         {FILTER_PILLS.map((pill) => {
           const isActive = selectedFilter === pill.key
           return (
@@ -391,10 +391,10 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
               onClick={() => setSelectedFilter(isActive ? "ALL" : pill.key)}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
                 pill.disabled
-                  ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed opacity-70"
+                  ? "bg-white/60 border-gray-200 text-gray-400 cursor-not-allowed opacity-70"
                   : isActive
-                  ? "bg-emerald-600 border-emerald-600 text-white cursor-pointer shadow-xs"
-                  : "bg-white border-slate-200 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800 cursor-pointer"
+                  ? "bg-[#059669] border-[#059669] text-white cursor-pointer shadow-xs"
+                  : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5] cursor-pointer"
               }`}
             >
               {pill.label}
@@ -413,10 +413,10 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
               <Card
                 key={signal.id}
                 onClick={() => setSelectedSignalId(signal.id)}
-                className={`bg-white border transition-all cursor-pointer shadow-xs ${
+                className={`bg-[#F8FFFC] border transition-all cursor-pointer shadow-xs ${
                   isSelected
-                    ? "border-emerald-600 ring-1 ring-emerald-500/30 bg-emerald-50/20"
-                    : "border-slate-200 hover:border-emerald-300"
+                    ? "border-[#059669] ring-1 ring-emerald-500/30 bg-[#D1FAE5]/30"
+                    : "border-[#A7F3D0] hover:border-[#059669]"
                 }`}
               >
                 <CardContent className="p-4 flex flex-col gap-2.5">
@@ -439,8 +439,8 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                         }}
                         className={`h-7 px-2.5 text-xs font-medium cursor-pointer ${
                           isSelected
-                            ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                            ? "border-[#059669] bg-[#059669] text-white hover:bg-emerald-700 hover:text-white"
+                            : "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5]"
                         }`}
                       >
                         Read Analysis
@@ -452,7 +452,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                           e.stopPropagation()
                           onCardClick?.(signal)
                         }}
-                        className="h-7 px-2.5 text-xs font-medium border-slate-200 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-200 gap-1 cursor-pointer"
+                        className="h-7 px-2.5 text-xs font-medium border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] gap-1 cursor-pointer"
                       >
                         <MapPin className="h-3 w-3" strokeWidth={1.75} />
                         View on Zoning Map
@@ -470,8 +470,8 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
 
         {/* Right: Analysis Panel (Visible on first glance, sticky on desktop) */}
         <div className="lg:col-span-7 min-w-0 lg:sticky lg:top-4">
-          <Card className="bg-white border-slate-200 shadow-xs">
-            <CardHeader className="pb-3.5 border-b border-slate-200 bg-slate-50/60">
+          <Card className="bg-[#F0FDF4] border-[#A7F3D0] shadow-xs overflow-hidden">
+            <CardHeader className="pb-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <Zap className="h-4 w-4 text-emerald-600 shrink-0" strokeWidth={1.75} />
@@ -492,7 +492,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
 
             <CardContent className="p-5 space-y-5 text-xs">
               {/* Key Metrics Grid - labels on one line */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg">
+              <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg">
                 {[
                   { label: "CURRENT FAR", val: activeSignal.currentFar },
                   { label: "PROPOSED FAR", val: activeSignal.proposedFar },

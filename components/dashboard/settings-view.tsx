@@ -65,37 +65,37 @@ export function SettingsView() {
 
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto font-sans text-slate-900">
-      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-slate-200 pb-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-[#A7F3D0] pb-4">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">Platform Settings</h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#065F46] mt-0.5">
             Manage your Cushman Decision Desk profile, Group 38 roster, and demo-data toggles.
           </p>
         </div>
         {savedNotice && (
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#D1FAE5] border border-[#A7F3D0] text-[#065F46] text-xs font-semibold">
+            <CheckCircle2 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
             Preferences saved
           </div>
         )}
       </div>
 
       {/* Professional Profile (Label/Value Table) */}
-      <Card className="bg-white border-slate-200 shadow-xs">
-        <CardHeader className="pb-3 border-b border-slate-200 bg-slate-50/70">
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-[#A7F3D0] bg-[#ECFDF5]">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
-            <CardTitle className="text-slate-900 text-sm uppercase tracking-wider">Professional Profile</CardTitle>
+            <User className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+            <CardTitle className="text-[#065F46] text-sm uppercase tracking-wider">Professional Profile</CardTitle>
           </div>
-          <CardDescription className="text-slate-500 text-xs">
+          <CardDescription className="text-[#065F46]/80 text-xs">
             Institutional desk identity and practice assignment.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
             <TableBody>
-              <TableRow className="border-slate-200 hover:bg-transparent">
-                <TableCell className="w-48 font-semibold text-slate-600 text-xs px-6 py-3">
+              <TableRow className="border-[#A7F3D0]/60 hover:bg-transparent">
+                <TableCell className="w-48 font-semibold text-[#065F46] text-xs px-6 py-3">
                   <Label htmlFor="name">Reviewer Name</Label>
                 </TableCell>
                 <TableCell className="px-6 py-3">
@@ -103,12 +103,12 @@ export function SettingsView() {
                     id="name"
                     value={settings.name}
                     onChange={(e) => setSettings((s) => ({ ...s, name: e.target.value }))}
-                    className="bg-white border-slate-300 text-slate-900 text-xs max-w-sm focus-visible:ring-emerald-500"
+                    className="bg-[#F0FDF4] border-[#A7F3D0] text-slate-900 text-xs max-w-sm focus-visible:ring-emerald-500"
                   />
                 </TableCell>
               </TableRow>
-              <TableRow className="border-slate-200 hover:bg-transparent">
-                <TableCell className="w-48 font-semibold text-slate-600 text-xs px-6 py-3">
+              <TableRow className="border-[#A7F3D0]/60 hover:bg-transparent">
+                <TableCell className="w-48 font-semibold text-[#065F46] text-xs px-6 py-3">
                   <Label htmlFor="org">Organization</Label>
                 </TableCell>
                 <TableCell className="px-6 py-3">
@@ -116,7 +116,7 @@ export function SettingsView() {
                     id="org"
                     value={settings.org}
                     onChange={(e) => setSettings((s) => ({ ...s, org: e.target.value }))}
-                    className="bg-white border-slate-300 text-slate-900 text-xs max-w-sm focus-visible:ring-emerald-500"
+                    className="bg-[#F0FDF4] border-[#A7F3D0] text-slate-900 text-xs max-w-sm focus-visible:ring-emerald-500"
                   />
                 </TableCell>
               </TableRow>
@@ -126,13 +126,13 @@ export function SettingsView() {
       </Card>
 
       {/* Group 38 Member List Card */}
-      <Card className="bg-white border-slate-200 shadow-xs">
-        <CardHeader className="pb-3 border-b border-slate-200 bg-slate-50/70">
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-[#A7F3D0] bg-[#ECFDF5]">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
-            <CardTitle className="text-slate-900 text-sm uppercase tracking-wider">Group 38</CardTitle>
+            <Users className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+            <CardTitle className="text-[#065F46] text-sm uppercase tracking-wider">Group 38</CardTitle>
           </div>
-          <CardDescription className="text-slate-500 text-xs">
+          <CardDescription className="text-[#065F46]/80 text-xs">
             Project team — Cushman &amp; Wakefield NYC Development-Site Practice Demo.
           </CardDescription>
         </CardHeader>
@@ -140,9 +140,9 @@ export function SettingsView() {
           <Table>
             <TableBody>
               {GROUP_38_MEMBERS.map((member) => (
-                <TableRow key={member.name} className="border-slate-100 hover:bg-emerald-50/30">
+                <TableRow key={member.name} className="border-[#A7F3D0]/60 even:bg-[#F0FDF4] hover:bg-[#ECFDF5]">
                   <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">{member.name}</TableCell>
-                  <TableCell className="px-6 py-2.5 text-xs text-slate-500 text-right">{member.role}</TableCell>
+                  <TableCell className="px-6 py-2.5 text-xs text-[#065F46] text-right">{member.role}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -151,13 +151,13 @@ export function SettingsView() {
       </Card>
 
       {/* Demo-Data Toggles Card */}
-      <Card className="bg-white border-slate-200 shadow-xs">
-        <CardHeader className="pb-3 border-b border-slate-200 bg-slate-50/70">
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-[#A7F3D0] bg-[#ECFDF5]">
           <div className="flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
-            <CardTitle className="text-slate-900 text-sm uppercase tracking-wider">Demo-Data Toggles</CardTitle>
+            <Sliders className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+            <CardTitle className="text-[#065F46] text-sm uppercase tracking-wider">Demo-Data Toggles</CardTitle>
           </div>
-          <CardDescription className="text-slate-500 text-xs">
+          <CardDescription className="text-[#065F46]/80 text-xs">
             Configure signal triggers and specialist review gates.
           </CardDescription>
         </CardHeader>
@@ -207,18 +207,18 @@ export function SettingsView() {
             </TableBody>
           </Table>
 
-          <div className="p-4 border-t border-slate-200 bg-slate-50/50 flex items-center justify-end gap-3">
-            {savedNotice && <span className="text-xs font-semibold text-emerald-700 mr-auto">Preferences saved</span>}
+          <div className="p-4 border-t border-[#A7F3D0] bg-[#ECFDF5] flex items-center justify-end gap-3">
+            {savedNotice && <span className="text-xs font-semibold text-[#065F46] mr-auto">Preferences saved</span>}
             <Button
               variant="outline"
               onClick={handleCancel}
-              className="border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs cursor-pointer"
+              className="border-[#A7F3D0] bg-white text-[#065F46] hover:bg-[#D1FAE5] text-xs cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSave}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+              className="bg-[#059669] hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
             >
               Save Preferences
             </Button>

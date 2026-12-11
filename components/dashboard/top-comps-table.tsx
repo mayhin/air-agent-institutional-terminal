@@ -66,23 +66,23 @@ export function TopCompsTable() {
   })
 
   return (
-    <Card className="h-full bg-white border-gray-200 flex flex-col shadow-none">
-      <CardHeader className="pb-2 pt-3.5 px-4 border-b border-gray-200 flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-xs font-semibold uppercase tracking-wider text-gray-800 flex items-center gap-2">
-          <Building2 className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.75} />
+    <Card className="h-full bg-white border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+      <CardHeader className="pb-2 pt-3.5 px-4 bg-[#ECFDF5] border-b border-[#A7F3D0] flex flex-row items-center justify-between space-y-0">
+        <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[#065F46] flex items-center gap-2">
+          <Building2 className="h-3.5 w-3.5 text-[#059669]" strokeWidth={1.75} />
           Top Comps
         </CardTitle>
-        <span className="text-[11px] font-mono text-gray-500">$/BSF Basis</span>
+        <span className="text-[11px] font-mono text-[#065F46]">$/BSF Basis</span>
       </CardHeader>
       <CardContent className="p-0 flex-1">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-gray-200 bg-slate-50 hover:bg-slate-50">
+              <TableRow key={headerGroup.id} className="border-[#A7F3D0] bg-[#ECFDF5]/80 hover:bg-[#ECFDF5]/80">
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    className="h-8 px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-500 whitespace-nowrap"
+                    className="h-8 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#065F46] whitespace-nowrap"
                   >
                     {header.isPlaceholder
                       ? null
@@ -94,7 +94,7 @@ export function TopCompsTable() {
           </TableHeader>
           <TableBody>
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="border-gray-200 hover:bg-slate-50">
+              <TableRow key={row.id} className="border-[#A7F3D0]/60 even:bg-[#F0FDF4] hover:bg-[#ECFDF5]">
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className="py-2 px-3 text-xs whitespace-normal">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -540,11 +540,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   }
 
   return (
-    <div className={`flex flex-col h-full w-full bg-slate-50 text-gray-900 overflow-y-auto font-sans ${classroomMode ? "text-[15px]" : ""}`}>
+    <div className={`flex flex-col h-full w-full bg-[#F0FDF4] text-gray-900 overflow-y-auto font-sans ${classroomMode ? "text-[15px]" : ""}`}>
       {/* Classroom Mode Checklist */}
       {classroomMode && (
-        <div className="px-6 py-2.5 bg-emerald-50 border-b border-emerald-200 text-emerald-900 flex flex-wrap items-center gap-3 text-xs shrink-0 print:hidden">
-          <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-emerald-800">
+        <div className="px-6 py-2.5 bg-[#D1FAE5] border-b border-[#A7F3D0] text-[#065F46] flex flex-wrap items-center gap-3 text-xs shrink-0 print:hidden">
+          <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#065F46]">
             <ClipboardList className="h-4 w-4" strokeWidth={1.75} /> Classroom Checklist:
           </span>
           <span className="font-medium">
@@ -554,43 +554,43 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
       )}
 
       {/* Top Header & Context Framing */}
-      <div className="px-6 pt-5 pb-4 border-b border-gray-200 bg-white print:hidden">
+      <div className="px-6 pt-5 pb-4 border-b border-[#A7F3D0] bg-[#ECFDF5] print:hidden">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+            <div className="h-10 w-10 rounded-lg bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-center text-[#065F46] shrink-0">
               <Scale className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div>
               <h1 className={`${classroomMode ? "text-2xl" : "text-xl"} font-bold text-gray-900 tracking-tight uppercase whitespace-nowrap`}>
                 AIR RIGHTS DECISION DESK
               </h1>
-              <p className="text-xs font-semibold tracking-wider text-gray-500 uppercase mt-0.5 whitespace-nowrap">
+              <p className="text-xs font-semibold tracking-wider text-[#065F46] uppercase mt-0.5 whitespace-nowrap">
                 NYC DEVELOPMENT-SITE PRACTICE
               </p>
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-gray-200 rounded-lg px-4 py-2.5 max-w-xl text-xs text-gray-700 leading-snug">
-            <span className="font-semibold text-emerald-700 uppercase tracking-wider block text-[10px] mb-0.5">Strategic Framing</span>
+          <div className="bg-[#D1FAE5]/70 border border-[#A7F3D0] rounded-lg px-4 py-2.5 max-w-xl text-xs text-gray-900 leading-snug">
+            <span className="font-semibold text-[#065F46] uppercase tracking-wider block text-[10px] mb-0.5">Strategic Framing</span>
             &ldquo;Cushman is growing today, but AI threatens the information advantage supporting parts of its advisory business. We propose a reviewed Air Rights Decision Desk to preserve its value as basic research becomes cheaper.&rdquo;
           </div>
         </div>
 
         {/* Case Selector + 5-Step Stepper */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-200">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#A7F3D0]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">Select Case:</span>
+            <span className="text-xs font-semibold text-[#065F46] uppercase tracking-wider mr-1">Select Case:</span>
 
             <button
               type="button"
               onClick={() => handleCaseChange("case-1")}
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-1"
-                  ? "bg-emerald-50 border-emerald-500 text-emerald-800"
-                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
+                  ? "bg-[#D1FAE5] border-[#059669] text-[#065F46]"
+                  : "bg-[#F8FFFC] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5]/60"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Case 1: Clean Unlock (Green)
             </button>
 
@@ -600,7 +600,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-2"
                   ? "bg-red-50 border-red-500 text-red-800"
-                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
+                  : "bg-[#F8FFFC] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5]/60"
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-red-600" />
@@ -613,7 +613,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-3"
                   ? "bg-amber-50 border-amber-500 text-amber-900"
-                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
+                  : "bg-[#F8FFFC] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5]/60"
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-amber-500" />
@@ -642,33 +642,33 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
           {/* ================= LEFT COLUMN: PANEL 1 (EVIDENCE) + PANEL 2 (RELATIONSHIPS) ================= */}
           <div className="flex flex-col gap-5">
             {/* PANEL 1: EVIDENCE EXTRACTION */}
-            <Card className="bg-white border-gray-200 flex flex-col shadow-none">
-              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+              <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                     EVIDENCE EXTRACTION
                   </CardTitle>
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
                     Panel 1
                   </Badge>
                 </div>
-                <CardDescription className="text-xs text-gray-500">
+                <CardDescription className="text-xs text-[#065F46]/80">
                   Tax Lot vs. Zoning Lot • Runtime parser &amp; verifiable citations
                 </CardDescription>
               </CardHeader>
 
               <CardContent className="p-5 space-y-4 text-xs">
                 {/* LIVE EXTRACTION CONTROLS */}
-                <div className="p-4 bg-slate-50 border border-gray-200 rounded-lg space-y-3">
-                  <p className="text-xs text-gray-700 leading-relaxed">
+                <div className="p-4 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg space-y-3">
+                  <p className="text-xs text-gray-800 leading-relaxed">
                     Live extraction, run in your browser. Deterministic parser, no LLM call, no live API. It reads the document text shown here and extracts fields from it at runtime.
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <Button
                       size="sm"
                       onClick={handleRunLiveExtraction}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs gap-1.5 h-8 cursor-pointer"
+                      className="bg-[#059669] hover:bg-emerald-700 text-white font-semibold text-xs gap-1.5 h-8 cursor-pointer"
                     >
                       <Play className="h-3 w-3 fill-current" strokeWidth={1.75} />
                       Run Live Extraction
@@ -677,7 +677,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       size="sm"
                       variant="outline"
                       onClick={() => setShowDocText(!showDocText)}
-                      className="border-gray-300 bg-white text-gray-700 hover:bg-slate-50 text-xs font-medium gap-1.5 h-8 cursor-pointer"
+                      className="border-[#A7F3D0] bg-white text-[#065F46] hover:bg-[#D1FAE5] text-xs font-medium gap-1.5 h-8 cursor-pointer"
                     >
                       {showDocText ? <EyeOff className="h-3.5 w-3.5" strokeWidth={1.75} /> : <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />}
                       {showDocText ? "Hide document text" : "Show document text"}
@@ -705,10 +705,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       </div>
 
                       {isExtractionComplete && (
-                        <div className="overflow-x-auto border border-gray-200 rounded bg-white">
+                        <div className="overflow-x-auto border border-[#A7F3D0] rounded bg-white">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                              <tr className="border-b border-gray-200 bg-slate-50 text-gray-600 uppercase text-[11px]">
+                              <tr className="border-b border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] uppercase text-[11px]">
                                 <th className="p-2 font-semibold">Field</th>
                                 <th className="p-2 font-semibold">Extracted Value</th>
                                 <th className="p-2 font-semibold">Source Passage</th>
@@ -739,11 +739,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 </div>
 
                 {/* Two-Column Label/Value Table for BBL & Zoning Lot */}
-                <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-2.5">
+                <div className="p-3.5 bg-[#ECFDF5] rounded-lg border border-[#A7F3D0] space-y-2.5">
                   <table className="w-full text-left border-collapse text-xs">
                     <tbody>
-                      <tr className="border-b border-gray-200">
-                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-gray-500 w-32 align-top">
+                      <tr className="border-b border-[#A7F3D0]">
+                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-[#065F46] w-32 align-top">
                           SUBJECT BBL
                         </th>
                         <td className="py-1.5 font-mono font-semibold text-gray-900 align-top whitespace-nowrap">
@@ -751,7 +751,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                         </td>
                       </tr>
                       <tr>
-                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-gray-500 w-32 align-top">
+                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-[#065F46] w-32 align-top">
                           ZONING LOT
                         </th>
                         <td className="py-1.5 font-mono text-gray-800 align-top">
@@ -792,8 +792,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       </p>
                     </div>
                   ) : (
-                    <div className="p-3.5 bg-slate-50 border border-gray-200 rounded-lg text-gray-800 text-xs leading-relaxed">
-                      <div className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider mb-1">
+                    <div className="p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg text-gray-900 text-xs leading-relaxed">
+                      <div className="text-[10px] font-semibold text-[#065F46] uppercase tracking-wider mb-1">
                         Source Passage
                       </div>
                       <p>&ldquo;{activeCase.evidencePassage}&rdquo;</p>
@@ -809,8 +809,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 </div>
 
                 {/* Search Scope & Checklist */}
-                <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-2">
-                  <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+                <div className="p-3.5 bg-[#ECFDF5] rounded-lg border border-[#A7F3D0] space-y-2">
+                  <span className="text-[11px] font-semibold text-[#065F46] uppercase tracking-wider block">
                     Search Scope &amp; Records Checklist
                   </span>
                   <p className="text-xs text-gray-600">
@@ -844,18 +844,18 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </Card>
 
             {/* PANEL 2: RELATIONSHIPS & LOTS */}
-            <Card className="flex-1 bg-white border-gray-200 flex flex-col shadow-none">
-              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+            <Card className="flex-1 bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+              <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <Layers className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                     RELATIONSHIPS &amp; LOTS
                   </CardTitle>
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
                     Panel 2
                   </Badge>
                 </div>
-                <CardDescription className="text-xs text-gray-500">
+                <CardDescription className="text-xs text-[#065F46]/80">
                   Boundary graph, covenants, and counterparty continuity
                 </CardDescription>
               </CardHeader>
@@ -919,9 +919,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                   </>
                 ) : (
                   <>
-                    <div className="p-3.5 rounded-lg bg-slate-50 border border-gray-200">
-                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">Lot Boundary Analysis</span>
-                      <p className="text-gray-800 text-xs leading-relaxed">
+                    <div className="p-3.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0]">
+                      <span className="text-[11px] font-semibold text-[#065F46] uppercase tracking-wider block mb-1">Lot Boundary Analysis</span>
+                      <p className="text-gray-900 text-xs leading-relaxed">
                         {isCase3Active && isCase3Revealed
                           ? "Prior transfer and restrictive covenant overlap (1988 ZLDA, Liber 1988-P-0442) prevents clean conveyance."
                           : activeCase.relationshipsSummary}
@@ -929,15 +929,15 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     </div>
 
                     <div className="space-y-2.5 flex-1 flex flex-col">
-                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">Contiguous Assemblage Chain</span>
+                      <span className="text-[11px] font-semibold text-[#065F46] uppercase tracking-wider block">Contiguous Assemblage Chain</span>
                       <div className="space-y-2.5 flex-1 flex flex-col">
                         {activeCase.adjacentLots.map((lot, idx) => (
-                          <div key={idx} className="flex-1 p-3.5 rounded-lg bg-slate-50 border border-gray-200 flex flex-col justify-between gap-2">
+                          <div key={idx} className="flex-1 p-3.5 rounded-lg bg-[#F0FDF4] border border-[#A7F3D0] flex flex-col justify-between gap-2">
                             <div className="flex items-center justify-between gap-3">
                               <span className="font-mono font-semibold text-gray-900 text-xs">{lot.lot}</span>
                               <Badge
                                 variant="outline"
-                                className="min-w-[210px] justify-center text-center px-2.5 py-0.5 text-[10px] font-semibold border-gray-300 bg-white text-gray-800 uppercase shrink-0 whitespace-nowrap"
+                                className="min-w-[210px] justify-center text-center px-2.5 py-0.5 text-[10px] font-semibold border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] uppercase shrink-0 whitespace-nowrap"
                               >
                                 {lot.status}
                               </Badge>
@@ -950,8 +950,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       </div>
                     </div>
 
-                    <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-1">
-                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">Legal &amp; Regulatory Finding</span>
+                    <div className="p-3.5 bg-[#ECFDF5] rounded-lg border border-[#A7F3D0] space-y-1">
+                      <span className="text-[11px] font-semibold text-[#065F46] uppercase tracking-wider block">Legal &amp; Regulatory Finding</span>
                       <p className="text-xs text-gray-800 leading-relaxed">
                         {isCase3Active && isCase3Revealed
                           ? "Unresolved boundary encumbrance under 1988 ZLDA, Liber 1988-P-0442. Excess floor area cannot be severed without all parties to the original ZLDA executing a cancellation agreement."
@@ -976,14 +976,14 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
           {/* ================= RIGHT COLUMN: FAR CALCULATOR + PANEL 3 (SPECIALIST REVIEW) ================= */}
           <div className="flex flex-col gap-5">
             {/* FAR CALCULATOR (OR CODED STARTING CALCULATION) */}
-            <Card className="bg-white border-gray-200 flex flex-col shadow-none">
-              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+              <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                    <Calculator className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <Calculator className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                     {selectedCaseId === "case-1" ? "FAR CALCULATOR (STARTING CALCULATION)" : "CODED STARTING CALCULATION"}
                   </CardTitle>
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
                     Coded Math
                   </Badge>
                 </div>
@@ -1010,7 +1010,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           inputMode="numeric"
                           value={formatNumInput(calcLotArea)}
                           onChange={(e) => setCalcLotArea(Math.max(0, parseNumInput(e.target.value)))}
-                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
                       <div className="col-span-3">
@@ -1025,7 +1025,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           step={0.5}
                           value={calcFar}
                           onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
-                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
                       <div className="col-span-3">
@@ -1038,7 +1038,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           inputMode="numeric"
                           value={formatNumInput(calcBuilt)}
                           onChange={(e) => setCalcBuilt(Math.max(0, parseNumInput(e.target.value)))}
-                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
                       <div className="col-span-2">
@@ -1047,7 +1047,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           size="sm"
                           variant="outline"
                           onClick={handleResetFarCalc}
-                          className="w-full h-[34px] border-gray-300 bg-white text-gray-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
+                          className="w-full h-[34px] border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-xs font-semibold cursor-pointer"
                         >
                           Reset
                         </Button>
@@ -1097,7 +1097,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     )}
                   </div>
                 ) : (
-                  <div className="font-mono text-gray-900 text-sm bg-slate-50 p-3 rounded-md border border-gray-200">
+                  <div className="font-mono text-gray-900 text-sm bg-[#ECFDF5] p-3 rounded-md border border-[#A7F3D0]">
                     {activeCase.lotArea} × {activeCase.baseFar} FAR = {activeCase.sqFt}
                   </div>
                 )}
@@ -1109,18 +1109,18 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </Card>
 
             {/* PANEL 3: SPECIALIST REVIEW */}
-            <Card className="flex-1 bg-white border-gray-200 flex flex-col shadow-none">
-              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+            <Card className="flex-1 bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+              <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                     SPECIALIST REVIEW
                   </CardTitle>
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
                     Panel 3
                   </Badge>
                 </div>
-                <CardDescription className="text-xs text-gray-500">
+                <CardDescription className="text-xs text-[#065F46]/80">
                   Provisional gate ➔ Specialist review ➔ Versioned packet
                 </CardDescription>
               </CardHeader>
@@ -1216,11 +1216,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 )}
 
                 {/* AI vs Specialist Audit Trail (Single Reviewed by line) */}
-                <div className="p-4 bg-slate-50 rounded-lg border border-gray-200 space-y-2.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
+                <div className="p-4 bg-[#ECFDF5] rounded-lg border border-[#A7F3D0] space-y-2.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#065F46] uppercase tracking-wider">
                     <Clock className="h-3.5 w-3.5" strokeWidth={1.75} /> AI vs. Specialist Audit Trail
                   </div>
-                  <p className="text-xs text-gray-600 border-b border-gray-200 pb-2">
+                  <p className="text-xs text-gray-700 border-b border-[#A7F3D0] pb-2">
                     AI suggests, specialist decides. No Green is released without specialist review.
                   </p>
                   <ol className="space-y-2 text-xs leading-relaxed">
@@ -1262,8 +1262,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 </div>
 
                 {/* Tight 2-Item Next Required Actions Checklist */}
-                <div className="p-4 bg-slate-50 rounded-lg border border-gray-200 space-y-2 mt-auto">
-                  <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+                <div className="p-4 bg-[#ECFDF5] rounded-lg border border-[#A7F3D0] space-y-2 mt-auto">
+                  <span className="text-[11px] font-semibold text-[#065F46] uppercase tracking-wider block">
                     NEXT REQUIRED ACTIONS CHECKLIST
                   </span>
                   <ul className="space-y-1.5">
@@ -1294,25 +1294,25 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
         </div>
 
         {/* ================= PANEL 4: FULL-WIDTH 3D MASSING & COMPS ================= */}
-        <Card className="bg-white border-gray-200 shadow-none print:hidden">
-          <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+        <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-none print:hidden overflow-hidden">
+          <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+              <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                 3D MASSING &amp; COMPS
               </CardTitle>
-              <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+              <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
                 Panel 4
               </Badge>
             </div>
-            <CardDescription className="text-xs text-gray-500">
+            <CardDescription className="text-xs text-[#065F46]/80">
               Conditional illustration &amp; cross-case valuation comparison
             </CardDescription>
           </CardHeader>
 
           <CardContent className="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {/* Left: Massing Diagram + Callout */}
-            <div className="rounded-lg border border-gray-200 bg-slate-50 p-5 flex flex-col items-center justify-between gap-4">
+            <div className="rounded-lg border border-[#A7F3D0] bg-[#ECFDF5]/60 p-5 flex flex-col items-center justify-between gap-4">
               <span className="text-xs font-medium text-gray-600 self-start">
                 Conditional illustration - not an approved design
               </span>
@@ -1401,7 +1401,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </div>
 
             {/* Right: Valuation Comparison Chart */}
-            <div className="p-5 bg-slate-50 rounded-lg border border-gray-200 space-y-3 flex flex-col">
+            <div className="p-5 bg-[#ECFDF5]/60 rounded-lg border border-[#A7F3D0] space-y-3 flex flex-col">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
                   Valuation Comparison ($M)
@@ -1440,13 +1440,13 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
         </Card>
 
         {/* ================= BACKUP STILLS SECTION (OFFLINE CLASSROOM BACKUP) ================= */}
-        <div className="rounded-lg border border-gray-200 bg-white p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
+        <div className="rounded-lg border border-[#A7F3D0] bg-[#F8FFFC] p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#A7F3D0] pb-3">
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-gray-900">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-[#065F46]">
                 Backup Stills (Offline Classroom Fallback)
               </h2>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-gray-600 mt-0.5">
                 Self-contained 4-panel snapshots of all 3 cases if classroom Wi-Fi fails.
               </p>
             </div>
@@ -1454,7 +1454,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               size="sm"
               variant="outline"
               onClick={() => window.print()}
-              className="border-gray-300 bg-white text-gray-800 hover:bg-slate-50 text-xs font-semibold gap-1.5 shrink-0 print:hidden cursor-pointer"
+              className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-xs font-semibold gap-1.5 shrink-0 print:hidden cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
               Download stills (Print to PDF)

@@ -155,10 +155,15 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
   if (watchlistItems.length === 0) {
     return (
       <div className="h-full w-full flex items-center justify-center p-8 font-sans">
-        <Card className="max-w-md w-full bg-white border-slate-200 shadow-xs">
+        <Card className="max-w-md w-full bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+          <div className="px-6 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0] text-center">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
+              Portfolio Watchlist
+            </span>
+          </div>
           <CardContent className="p-8 flex flex-col items-center text-center space-y-4">
-            <div className="h-12 w-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-              <Bookmark className="h-6 w-6 text-emerald-600" strokeWidth={1.75} />
+            <div className="h-12 w-12 rounded-full bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-center">
+              <Bookmark className="h-6 w-6 text-[#065F46]" strokeWidth={1.75} />
             </div>
             <div className="space-y-1">
               <h2 className="text-base font-bold text-slate-900">No saved sites yet</h2>
@@ -181,22 +186,22 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
 
   return (
     <div className="p-6 space-y-6 max-w-6xl mx-auto font-sans text-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#A7F3D0] pb-4">
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">Portfolio Watchlist</h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#065F46] mt-0.5">
             Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-1 font-semibold text-xs">
+          <Badge variant="outline" className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] px-3 py-1 font-semibold text-xs">
             {watchlistItems.length} {watchlistItems.length === 1 ? "Tracking Node" : "Tracking Nodes"} Active
           </Badge>
           {onAddSite && (
             <Button
               size="sm"
               onClick={onAddSite}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+              className="bg-[#059669] hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
             >
               <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
               Add a site
@@ -205,13 +210,13 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
         </div>
       </div>
 
-      <Card className="bg-white border-slate-200 overflow-hidden shadow-xs">
+      <Card className="bg-white border-[#A7F3D0] overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (
-              <TableRow key={hg.id} className="border-slate-200 bg-slate-50/70 hover:bg-slate-50/70">
+              <TableRow key={hg.id} className="border-[#A7F3D0] bg-[#ECFDF5] hover:bg-[#ECFDF5]">
                 {hg.headers.map((header) => (
-                  <TableHead key={header.id} className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <TableHead key={header.id} className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
@@ -220,7 +225,7 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
           </TableHeader>
           <TableBody>
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="border-slate-100 hover:bg-emerald-50/30">
+              <TableRow key={row.id} className="border-[#A7F3D0]/60 even:bg-[#F0FDF4] hover:bg-[#ECFDF5]">
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className="px-4 py-3 text-xs">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

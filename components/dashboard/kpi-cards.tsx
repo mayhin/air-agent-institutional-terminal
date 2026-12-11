@@ -45,18 +45,18 @@ export function KpiCards({ onCardClick }: { onCardClick?: (viewId: string) => vo
           onClick={() => onCardClick?.(kpi.targetView)}
           className="text-left h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-md"
         >
-          <Card className="h-full bg-white border-gray-200 hover:border-emerald-400 transition-colors shadow-none">
+          <Card className="h-full bg-[#F8FFFC] border-[#A7F3D0] border-l-4 border-l-[#059669] hover:bg-[#ECFDF5] hover:border-[#059669] transition-colors shadow-none">
             <CardContent className="p-4 flex items-center justify-between gap-3 h-full">
               <div className="flex flex-col justify-between gap-1.5 min-w-0">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 whitespace-nowrap">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#065F46] whitespace-nowrap">
                   {kpi.label}
                 </span>
-                <span className="text-2xl font-bold font-mono tracking-tight text-gray-900 leading-none whitespace-nowrap">
+                <span className="text-2xl font-bold font-mono tracking-tight text-[#065F46] leading-none whitespace-nowrap">
                   {kpi.value}
                 </span>
               </div>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-emerald-50 border border-emerald-200">
-                <kpi.icon className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#D1FAE5] border border-[#A7F3D0]">
+                <kpi.icon className="h-4 w-4 text-[#065F46]" strokeWidth={1.75} />
               </div>
             </CardContent>
           </Card>
