@@ -275,7 +275,7 @@ export function SettingsView() {
           <div><strong className="font-mono text-[#065F46]">ULURP</strong>: Uniform Land Use Review Procedure (NYC rezoning).</div>
           <div><strong className="font-mono text-[#065F46]">CORE</strong>: Main decision view in the navigation sidebar.</div>
           <div><strong className="font-mono text-[#065F46]">CLASSROOM MODE</strong>: Enlarges text and hides Settings for projector demos.</div>
-          <div><strong className="font-mono text-[#065F46]">Provisional Green 82%</strong>: Prior unreviewed model score held for specialist review.</div>
+          <div><strong className="font-mono text-[#065F46]">Provisional Amber</strong>: Prior agreement not yet reviewed; no dollar figure released.</div>
         </CardContent>
       </Card>
     </div>

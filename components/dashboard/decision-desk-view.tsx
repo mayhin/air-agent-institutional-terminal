@@ -104,7 +104,10 @@ const CASES: Record<CaseId, CaseData> = {
     evidenceDate: "Adopted Feb 2026 (Author: Group 38, demo data)",
     evidenceVersion: "v2.4 (Certified by City Planning Commission)",
     evidencePassage: "In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Planning Commission may grant special permits allowing the transfer of qualifying landmark development rights up to a maximum FAR of 12.0 for qualifying commercial receiving sites meeting transit improvement criteria.",
-    sourceDocumentText: `NYC DCP / CPC Resolution N 170186(A) ZRM | Adopted Feb 2026 | 200 Park Avenue, New York, NY 10166 | Subject Parcel BBL: 1-01280-0014 | Zoning District: C5-3 | Lot Area: 15,000 sq ft | Built Floor Area: 132,000 sq ft | Zoning Max FAR: 12.0.
+    sourceDocumentText: `CITY PLANNING COMMISSION RESOLUTION N 170186(A) ZRM
+Adopted Feb 2026 — 200 Park Avenue, New York, NY 10166 (BBL 1-01280-0014, District C5-3)
+Lot Area: 15,000 sq ft | Built: 132,000 sq ft | Zoning Max FAR: 12.0
+
 In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Planning Commission may grant special permits allowing the transfer of qualifying landmark development rights up to a maximum FAR of 12.0 for qualifying commercial receiving sites meeting transit improvement criteria.`,
     searchScope: "ACRIS, NYC DCP, DOB NOW, BSA filings through Feb 2026",
     missingRecordsChecklist: [
@@ -122,9 +125,9 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     statusColor: "green",
     decisionNote: "Green means pursue preliminary discussions, not approved transfer.",
     reviewer: "Reviewed by: Senior Zoning Specialist (Group 38, Feb 2026 demo data)",
-    aiSuggestion: "Provisional Green (Subject to specialist review)",
-    specialistCheck: "Verified CPC Resolution N 170186(A) ZRM passage, BBL 1-01280-0014 tax/zoning lot separation, and prior agreement search",
-    specialistDecision: "Green - Pursue preliminary discussions",
+    aiSuggestion: "Provisional Green (CPC Resolution N 170186(A) ZRM — 48,000 sq ft TDR @ $938/BSF)",
+    specialistCheck: "Verified CPC Resolution N 170186(A) ZRM, BBL 1-01280-0014, 48,000 sq ft transferable, $45.0M",
+    specialistDecision: "Green - Pursue preliminary discussions ($45.0M)",
     nextActions: [
       { text: "Initiate preliminary counterparty outreach to landmark holder", done: false },
       { text: "Commission receiving-site massing and daylight evaluation study", done: false },
@@ -139,16 +142,18 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     bbl: "1-00073-0001",
     zoningLot: "Zoning Lot 1 (Tax Lot 1)",
     zoning: "C4-6 / Special District",
-    lotArea: "Not applicable",
-    baseFar: "N/A",
+    lotArea: "Not stated",
+    baseFar: "Not stated",
     sqFt: "0 sq ft",
     potentialUnlock: "$0",
     evidenceDoc: "DOB Alteration Type 1 Filing #12398402 (Façade & Interior Renovations)",
     evidenceDate: "Filed Feb 2026 (Author: Group 38, demo data)",
     evidenceVersion: "v1.1 (DOB NOW Pending Examiner Review)",
-    evidencePassage: "Proposed interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure. No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.",
-    sourceDocumentText: `DOB Alt-1 Filing #12398402 | Filed Feb 2026 | Subject Parcel BBL: 1-00073-0001 | Zoning District: C4-6.
-Proposed interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure. No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.`,
+    evidencePassage: "Proposed Work: interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure. No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.",
+    sourceDocumentText: `NYC DOB ALT-1 FILING #12398402 (Filed Feb 2026)
+Location: Long Island City • BBL 1-00073-0001 • Zoning: C4-6
+Proposed Work: interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure.
+No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.`,
     searchScope: "DOB NOW, NYC CPC Land Use Application Portal, ACRIS",
     missingRecordsChecklist: [
       "No CPC Special Permit application filed",
@@ -166,8 +171,8 @@ Proposed interior reconfiguration of second-story commercial footprint and build
     decisionNote: "Red means stop this route, not this property can never develop.",
     reviewer: "Reviewed by: Senior Zoning Specialist (Group 38, Feb 2026 demo data)",
     aiSuggestion: "Provisional Flag - Alteration Filing Detected",
-    specialistCheck: "Checked DOB Alt-1 Filing #12398402 text, BBL 1-00073-0001, and confirmed no adjacent lot or TDR instrument",
-    specialistDecision: "Red - Stop this route",
+    specialistCheck: "Checked DOB Alt-1 Filing #12398402, 'No enlargement or addition to zoning floor area', $0",
+    specialistDecision: "Red - Stop this route ($0)",
     nextActions: [
       { text: "Notify client of non-viability ($0 because no adjacent lot and no documented TDR were found)", done: false },
       { text: "Archive review packet; do not commit senior advisory resources", done: false }
@@ -180,19 +185,22 @@ Proposed interior reconfiguration of second-story commercial footprint and build
     title: "West Chelsea — Prior Agreement Discovery",
     subtitle: "Promising zoning bonus invalidated by a discovered 1988 restrictive covenant",
     bbl: "1-00376-0011/0013",
-    zoningLot: "1988 Consolidated Zoning Lot (Tax Lots 11, 13)",
+    zoningLot: "Zoning Lot 12 (Tax Lots 11, 12, 13 - Pending)",
     zoning: "C6-4M / Historic District Boundary",
     lotArea: "Not stated",
     baseFar: "Not stated",
     sqFt: "Not stated",
     potentialUnlock: "WITHHELD - Pending Evidence",
     evidenceDoc: "Adopted Zoning Text Amendment vs. Fictional ZLDA Liber 1988-P-0442",
-    evidenceDate: "Adopted Feb 2026 / Recorded Dec 1988 (Author: Group 38, demo data)",
+    evidenceDate: "Adopted Nov 2025 / Recorded Dec 1988 (Author: Group 38, demo data)",
     evidenceVersion: "ACRIS Reel 1422 Page 0881 (Fictional agreement - demo only)",
     evidencePassage: "Grantor covenants for itself and successors that all unutilized development rights and floor area allowances appurtenant to Lot 11/13 are irrevocably dedicated to the southern contiguous parcel in perpetuity, precluding subsequent severances without joint consent.",
-    sourceDocumentText: `Adopted Zoning Text Amendment | Adopted Feb 2026 | Subject Parcel BBL: 1-00376-0011/0013 | Zoning District: C6-4M.
-Adopted text amendment in West Chelsea / C6-4M Historic District Boundary permits qualifying floor area transfers for eligible receiving sites subject to clean title and unencumbered zoning lot status.`,
-    revealedDocumentText: `Zoning Lot Development Agreement (ZLDA) Liber 1988-P-0442 | Recorded Dec 1988 (Fictional agreement - demo only) | Subject Parcel BBL: 1-00376-0011/0013 | Zoning District: C6-4M.
+    sourceDocumentText: `ADOPTED ZONING TEXT AMENDMENT — WEST CHELSEA / C6-4M HISTORIC DISTRICT BOUNDARY
+Adopted Nov 2025 • BBL 1-00376-0011/0013 • District: C6-4M
+This amendment permits qualifying floor area transfers for eligible receiving sites subject to clean title and unencumbered zoning lot status.
+Prior agreement search not yet run. A 1988 Zoning Lot Development Agreement, Liber 1988-P-0442, is referenced in the file index, but the agreement itself was not in the document provided.`,
+    revealedDocumentText: `ZONING LOT DEVELOPMENT AGREEMENT (ZLDA) Liber 1988-P-0442 | Recorded Dec 1988 (Fictional agreement - demo only)
+Subject Parcel BBL 1-00376-0011/0013 • District: C6-4M
 Grantor covenants for itself and successors that all unutilized development rights and floor area allowances appurtenant to Lot 11/13 are irrevocably dedicated to the southern contiguous parcel in perpetuity, precluding subsequent severances without joint consent.`,
     searchScope: "ACRIS Pre-1990 Microfilm Index, Title Insurance Exceptions Schedule B",
     missingRecordsChecklist: [
@@ -210,9 +218,9 @@ Grantor covenants for itself and successors that all unutilized development righ
     statusColor: "amber",
     decisionNote: "Amber means obtain specific additional evidence and route to specialist. Dollar unlock is withheld pending review.",
     reviewer: "Reviewed by: Senior Zoning Specialist (Group 38, Feb 2026 demo data)",
-    aiSuggestion: "Provisional Green (82% prior model score — held pending review)",
-    specialistCheck: "Source passage, BBL 1-00376-0011/0013 match, ACRIS pre-1990 microfilm prior agreement search",
-    specialistDecision: "Amber, get specific additional evidence",
+    aiSuggestion: "Provisional Amber - Prior Agreement Not Found",
+    specialistCheck: "1988 ZLDA Liber 1988-P-0442 referenced in file index, agreement not in document provided, no figure released",
+    specialistDecision: "Amber, get specific additional evidence (Withheld)",
     nextActions: [
       { text: "Obtain certified copy of 1988 ZLDA Liber 1988-P-0442 from ACRIS archive", done: false },
       { text: "Route to Cushman legal specialist for formal encumbrance opinion", done: false }
@@ -241,11 +249,12 @@ function runDeterministicExtraction(
   if (bblMatch) {
     const fullBbl = bblMatch[0]
     const pos = bblMatch.index
+    const bblLine = docText.split("\n").find((l) => l.includes(fullBbl))?.trim() || fullBbl
     logs.push(`Searching for BBL pattern... found ${fullBbl} at character ${pos}`)
     fields.push({
       field: "BBL",
       value: `${fullBbl}\n(Borough ${bblMatch[1]}, Block ${bblMatch[2]}, Lot ${bblMatch[3]})`,
-      passage: `Subject Parcel BBL: ${fullBbl}`,
+      passage: bblLine,
       startIndex: pos,
       endIndex: pos + fullBbl.length,
     })
@@ -256,11 +265,12 @@ function runDeterministicExtraction(
 
   const zoningMatch = /\b(C[1-8]-[1-9][A-Z0-9.]*|R[1-9][0-9]?[A-Z]?|M[1-3]-[1-9][A-Z]?)\b/.exec(docText)
   if (zoningMatch) {
+    const zLine = docText.split("\n").find((l) => l.includes(zoningMatch[0]))?.trim() || zoningMatch[0]
     logs.push(`Searching for zoning district... found ${zoningMatch[0]}`)
     fields.push({
       field: "Zoning District",
       value: zoningMatch[0],
-      passage: `Zoning District: ${zoningMatch[0]}`,
+      passage: zLine,
       startIndex: zoningMatch.index,
       endIndex: zoningMatch.index + zoningMatch[0].length,
     })
@@ -270,7 +280,7 @@ function runDeterministicExtraction(
   }
 
   const lotAreaMatch = /Lot\s+Area:\s*(\d{1,3}(?:,\d{3})+)\s*sq\s*ft/i.exec(docText)
-  const builtAreaMatch = /Built\s+Floor\s+Area:\s*(\d{1,3}(?:,\d{3})+)\s*sq\s*ft/i.exec(docText)
+  const builtAreaMatch = /Built:\s*(\d{1,3}(?:,\d{3})+)\s*sq\s*ft/i.exec(docText)
   const farMatch = /(?:Zoning\s+Max\s+FAR|Base\s+FAR|maximum\s+FAR\s+of|FAR)[:\s]+(\d+(?:\.\d+)?)/i.exec(docText)
 
   if (lotAreaMatch && farMatch) {
@@ -286,7 +296,11 @@ function runDeterministicExtraction(
   fields.push({
     field: "Lot Area",
     value: lotAreaMatch ? `${lotAreaMatch[1]} sq ft` : null,
-    passage: lotAreaMatch ? lotAreaMatch[0] : null,
+    passage: lotAreaMatch
+      ? "Lot Area: 15,000 sq ft | Built: 132,000 sq ft"
+      : options.caseId === "case-2"
+      ? "No passage in this document for this field — Alt-1 renovation filing omits lot area."
+      : "No passage in this document for this field — text amendment covers district rules, not lot area.",
     startIndex: lotAreaMatch ? lotAreaMatch.index : -1,
     endIndex: lotAreaMatch ? lotAreaMatch.index + lotAreaMatch[0].length : -1,
   })
@@ -295,7 +309,7 @@ function runDeterministicExtraction(
     fields.push({
       field: "Built Sq Ft",
       value: builtAreaMatch ? `${builtAreaMatch[1]} sq ft` : null,
-      passage: builtAreaMatch ? builtAreaMatch[0] : null,
+      passage: builtAreaMatch ? "Built: 132,000 sq ft | Zoning Max FAR: 12.0" : null,
       startIndex: builtAreaMatch ? builtAreaMatch.index : -1,
       endIndex: builtAreaMatch ? builtAreaMatch.index + builtAreaMatch[0].length : -1,
     })
@@ -304,62 +318,92 @@ function runDeterministicExtraction(
   fields.push({
     field: "FAR",
     value: farMatch ? farMatch[1] : null,
-    passage: farMatch ? farMatch[0] : null,
+    passage: farMatch
+      ? "allowing the transfer of qualifying landmark development rights up to a maximum FAR of 12.0"
+      : options.caseId === "case-2"
+      ? "No passage in this document for this field — Alt-1 renovation filing omits FAR."
+      : "No passage in this document for this field — text amendment omits parcel Max FAR.",
     startIndex: farMatch ? farMatch.index : -1,
     endIndex: farMatch ? farMatch.index + farMatch[0].length : -1,
   })
 
-  const docTypeMatch = /(CPC Resolution[^\n|]*|DOB Alt-1 Filing[^\n|]*|Zoning Lot Development Agreement \(ZLDA\)[^\n|]*|Adopted Zoning Text Amendment)/i.exec(docText)
+  const docTypeMatch = /(CITY PLANNING COMMISSION RESOLUTION N 170186\(A\) ZRM|NYC DOB ALT-1 FILING #12398402|ZONING LOT DEVELOPMENT AGREEMENT \(ZLDA\) Liber 1988-P-0442|ADOPTED ZONING TEXT AMENDMENT[^\n]*)/i.exec(docText)
   fields.push({
     field: "Document Type",
-    value: docTypeMatch ? docTypeMatch[0].trim() : null,
+    value: docTypeMatch
+      ? (options.caseId === "case-1"
+          ? "CPC Resolution N 170186(A) ZRM"
+          : options.caseId === "case-2"
+          ? "DOB Alt-1 Filing #12398402"
+          : docTypeMatch[0].includes("ZLDA")
+          ? "Zoning Lot Development Agreement (ZLDA)"
+          : "Adopted Zoning Text Amendment")
+      : null,
     passage: docTypeMatch ? docTypeMatch[0].trim() : null,
     startIndex: docTypeMatch ? docTypeMatch.index : -1,
     endIndex: docTypeMatch ? docTypeMatch.index + docTypeMatch[0].length : -1,
   })
 
   const dateMatch = /(?:Adopted|Filed|Recorded)\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}/i.exec(docText)
+  const dateLine = dateMatch ? docText.split("\n").find((l) => l.includes(dateMatch[0]))?.trim() || dateMatch[0] : null
   fields.push({
     field: "Document Date",
     value: dateMatch ? dateMatch[0] : null,
-    passage: dateMatch ? dateMatch[0] : null,
+    passage: dateLine,
     startIndex: dateMatch ? dateMatch.index : -1,
     endIndex: dateMatch ? dateMatch.index + dateMatch[0].length : -1,
   })
 
-  const noIncreaseMatch = /No enlargement or addition to zoning floor area/i.exec(docText)
+  const noIncreaseMatch = /No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing\./i.exec(docText)
   const devIncreaseMatch = !noIncreaseMatch
-    ? /(transfer of qualifying landmark development rights up to a maximum FAR of \d+(?:\.\d+)?|permits qualifying floor area transfers)/i.exec(docText)
+    ? /(allowing the transfer of qualifying landmark development rights up to a maximum FAR of \d+(?:\.\d+)?|permits qualifying floor area transfers for eligible receiving sites subject to clean title and unencumbered zoning lot status\.)/i.exec(docText)
     : null
   fields.push({
     field: "Development-Rights Increase",
-    value: devIncreaseMatch ? devIncreaseMatch[0] : null,
+    value: devIncreaseMatch
+      ? (options.caseId === "case-1"
+          ? "Transfer of qualifying landmark development rights up to FAR 12.0"
+          : "Qualifying floor area transfers permitted (subject to clean title)")
+      : null,
     passage: devIncreaseMatch ? devIncreaseMatch[0] : (noIncreaseMatch ? noIncreaseMatch[0] : null),
-    startIndex: devIncreaseMatch ? devIncreaseMatch.index : -1,
-    endIndex: devIncreaseMatch ? devIncreaseMatch.index + devIncreaseMatch[0].length : -1,
+    startIndex: devIncreaseMatch ? devIncreaseMatch.index : (noIncreaseMatch ? noIncreaseMatch.index : -1),
+    endIndex: devIncreaseMatch
+      ? devIncreaseMatch.index + devIncreaseMatch[0].length
+      : (noIncreaseMatch ? noIncreaseMatch.index + noIncreaseMatch[0].length : -1),
   })
 
-  const priorAgreementMatch = /(Zoning Lot Development Agreement \(ZLDA\)[^\n|]*|irrevocably dedicated to the southern contiguous parcel|1988\s+ZLDA)/i.exec(docText)
+  const priorIndexRefMatch = /Prior agreement search not yet run\. A 1988 Zoning Lot Development Agreement, Liber 1988-P-0442, is referenced in the file index, but the agreement itself was not in the document provided\./i.exec(docText)
+  const priorRevealedMatch = /irrevocably dedicated to the southern contiguous parcel in perpetuity/i.exec(docText)
   let priorAgreementStatus = "not found"
-  if (priorAgreementMatch) {
+  if (priorRevealedMatch) {
     priorAgreementStatus = "found, 1988 ZLDA"
-    logs.push(`Checking for prior agreement keywords... found, 1988 ZLDA`)
+    logs.push(`Checking for prior agreement keywords... found, 1988 ZLDA (Liber 1988-P-0442)`)
     fields.push({
       field: "Prior Agreement",
-      value: "Found: 1988 ZLDA",
-      passage: priorAgreementMatch[0],
-      startIndex: priorAgreementMatch.index,
-      endIndex: priorAgreementMatch.index + priorAgreementMatch[0].length,
+      value: "Found: 1988 ZLDA (Liber 1988-P-0442)",
+      passage: priorRevealedMatch[0],
+      startIndex: priorRevealedMatch.index,
+      endIndex: priorRevealedMatch.index + priorRevealedMatch[0].length,
     })
-  } else {
-    if (options.caseId === "case-3" && !options.isCase3Revealed) {
-      priorAgreementStatus = "not found in the first document"
-    }
-    logs.push(`Checking for prior agreement keywords... ${priorAgreementStatus}`)
+  } else if (priorIndexRefMatch) {
+    priorAgreementStatus = "referenced in index, agreement not in document"
+    logs.push(`Checking for prior agreement keywords... 1988 ZLDA Liber 1988-P-0442 referenced in index, agreement not in document`)
     fields.push({
       field: "Prior Agreement",
       value: null,
-      passage: null,
+      passage: priorIndexRefMatch[0],
+      startIndex: priorIndexRefMatch.index,
+      endIndex: priorIndexRefMatch.index + priorIndexRefMatch[0].length,
+    })
+  } else {
+    logs.push(`Checking for prior agreement keywords... not found`)
+    fields.push({
+      field: "Prior Agreement",
+      value: null,
+      passage:
+        options.caseId === "case-1"
+          ? "No passage in this document for this field — the CPC Resolution records no prior encumbrance."
+          : "No passage in this document for this field — DOB Alt-1 filings do not record ZLDAs.",
       startIndex: -1,
       endIndex: -1,
     })
@@ -729,21 +773,60 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                               </tr>
                             </thead>
                             <tbody>
-                              {currentExtraction.fields.map((f, idx) => (
-                                <tr key={idx} className="border-b border-gray-100 last:border-0">
-                                  <td className="p-2 font-medium text-gray-700 align-top whitespace-nowrap">{f.field}</td>
-                                  <td className={`p-2 align-top font-mono whitespace-pre-line ${f.value ? "text-gray-900" : "text-red-600 font-semibold"}`}>
-                                    {f.value ?? "Not stated in this document"}
-                                  </td>
-                                  <td className="p-2 align-top text-gray-600">
-                                    {f.passage ? (
-                                      <mark className="bg-emerald-100 text-emerald-900 px-1 rounded">{f.passage}</mark>
-                                    ) : (
-                                      <span className="text-gray-500 italic">No passage in source document</span>
-                                    )}
-                                  </td>
-                                </tr>
-                              ))}
+                              {currentExtraction.fields.map((f, idx) => {
+                                const isCase3PriorMissing = isCase3Active && f.field === "Prior Agreement" && !f.value
+                                const missingLabel =
+                                  f.field === "Prior Agreement" && selectedCaseId === "case-1"
+                                    ? "Not stated in this document. No prior agreement was found in the CPC Resolution, and none is required for this clean transfer."
+                                    : f.field === "Prior Agreement" && selectedCaseId === "case-2"
+                                    ? "Not stated in this document. No prior agreement was in the Alt-1 filing, and none is needed, the filing itself blocks a transfer."
+                                    : isCase3PriorMissing
+                                    ? "NOT FOUND IN THIS DOCUMENT. Next step: obtain the 1988 ZLDA before any figure can be released."
+                                    : "Not stated in this document"
+                                return (
+                                  <tr
+                                    key={idx}
+                                    className={`border-b border-gray-100 last:border-0 ${
+                                      isCase3PriorMissing ? "bg-amber-50/90" : ""
+                                    }`}
+                                  >
+                                    <td className="p-2 font-medium text-gray-700 align-top whitespace-nowrap">
+                                      <span className="inline-flex items-center gap-1">
+                                        {isCase3PriorMissing && (
+                                          <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" strokeWidth={2} />
+                                        )}
+                                        {f.field}
+                                      </span>
+                                    </td>
+                                    <td
+                                      className={`p-2 align-top font-mono whitespace-pre-line ${
+                                        f.value
+                                          ? "text-gray-900"
+                                          : isCase3PriorMissing
+                                          ? "text-amber-900 font-bold font-sans"
+                                          : "text-red-600 font-semibold font-sans"
+                                      }`}
+                                    >
+                                      {f.value ?? missingLabel}
+                                    </td>
+                                    <td className="p-2 align-top text-gray-700">
+                                      {f.passage ? (
+                                        <mark
+                                          className={`px-1 rounded ${
+                                            isCase3PriorMissing
+                                              ? "bg-amber-100 text-amber-950"
+                                              : "bg-emerald-100 text-emerald-900"
+                                          }`}
+                                        >
+                                          {f.passage}
+                                        </mark>
+                                      ) : (
+                                        <span className="text-gray-500 italic">No passage in this document for this field</span>
+                                      )}
+                                    </td>
+                                  </tr>
+                                )
+                              })}
                             </tbody>
                           </table>
                         </div>
@@ -769,15 +852,17 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           ZONING LOT
                         </th>
                         <td className="py-1.5 font-mono text-gray-800 align-top">
-                          {isCase3Active && !isCase3Revealed
-                            ? "Zoning Lot 12 (Tax Lots 11, 12, 13 - Pending)"
-                            : activeCase.zoningLot}
+                          {activeCase.zoningLot}
                         </td>
                       </tr>
                     </tbody>
                   </table>
                   <p className="text-xs text-gray-700 pt-2 border-t border-gray-200 leading-relaxed">
-                    A BBL identifies a tax lot, not a zoning lot and not a right. Stored separately.
+                    {selectedCaseId === "case-1"
+                      ? "Tax BBL 1-01280-0014 verified against Zoning Lot 14 (Tax Lots 14, 15, 16) in CPC Resolution."
+                      : selectedCaseId === "case-2"
+                      ? "DOB Alt-1 #12398402 covers Tax Lot 1 only; no zoning lot merger or TDR filing exists."
+                      : "BBL 1-00376-0011/0013 awaits 1988 ZLDA Liber 1988-P-0442 review before zoning-lot boundaries can be confirmed."}
                   </p>
                 </div>
 
@@ -1061,9 +1146,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           size="sm"
                           variant="outline"
                           onClick={handleResetFarCalc}
-                          className="w-full h-[34px] border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-xs font-semibold cursor-pointer"
+                          title="Restore Case 1 zoning max 12.0 ($45.0M / 48,000 sq ft)"
+                          className="w-full h-[34px] border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-[10px] font-semibold cursor-pointer px-1.5"
                         >
-                          Reset
+                          Reset 12.0
                         </Button>
                       </div>
                     </div>
@@ -1112,12 +1198,44 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     )}
                   </div>
                 ) : selectedCaseId === "case-2" ? (
-                  <div className="p-3.5 rounded-md bg-red-50 border border-red-200 text-xs font-semibold text-red-800">
-                    No transferable floor area confirmed. Alteration does not create TDR.
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-3 gap-3 opacity-60">
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">Lot Area</span>
+                        <input disabled value="—" aria-label="Lot Area disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">FAR</span>
+                        <input disabled value="—" aria-label="FAR disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">Built Sq Ft</span>
+                        <input disabled value="—" aria-label="Built Sq Ft disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-md bg-red-50 border border-red-200 text-xs font-semibold text-red-800">
+                      No calculation possible. Lot area and Max FAR are not stated in the Alt-1 filing. Alteration does not create TDR.
+                    </div>
                   </div>
                 ) : (
-                  <div className="p-3.5 rounded-md bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-900">
-                    No calculation possible. Lot area and Max FAR are not stated in this document. Next step: obtain the prior agreement.
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-3 gap-3 opacity-60">
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">Lot Area</span>
+                        <input disabled value="—" aria-label="Lot Area disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">FAR</span>
+                        <input disabled value="—" aria-label="FAR disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-500 block mb-1 font-semibold">Built Sq Ft</span>
+                        <input disabled value="—" aria-label="Built Sq Ft disabled" className="w-full bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-gray-500 font-mono text-sm" />
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-md bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-900">
+                      No calculation possible. Lot area and Max FAR are not stated in the text amendment, and the 1988 ZLDA Liber 1988-P-0442 has not been reviewed. Obtain the prior agreement first.
+                    </div>
                   </div>
                 )}
 
@@ -1248,37 +1366,66 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     AI suggests, specialist decides. No Green is released without specialist review.
                   </p>
                   <ol className="space-y-2 text-xs leading-relaxed">
-                    <li className="text-gray-800">
-                      <span className="font-mono text-gray-500 mr-1.5">[10:14:02]</span>
-                      AI suggested: {activeCase.aiSuggestion}
-                    </li>
-                    {isCase3Active && isCase3Revealed ? (
-                      <>
-                        <li className="text-amber-900 font-semibold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:14:48]</span>
-                          Specialist found: prior agreement, 1988 ZLDA (Liber 1988-P-0442)
-                        </li>
-                        <li className="text-amber-900 font-bold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:15:10]</span>
-                          Specialist decided: Amber, get specific additional evidence — no dollar figure released
-                        </li>
-                      </>
-                    ) : (
+                    {selectedCaseId === "case-1" && (
                       <>
                         <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:14:48]</span>
+                          <span className="font-mono text-gray-500 mr-1.5">[10:14:02]</span>
+                          AI suggested: {activeCase.aiSuggestion}
+                        </li>
+                        <li className="text-gray-800">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:14:35]</span>
                           Specialist checked: {activeCase.specialistCheck}
                         </li>
                         <li className="text-gray-900 font-semibold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:15:10]</span>
-                          Specialist decided: {isCase3Active ? "Provisional - awaiting prior agreement search" : activeCase.specialistDecision}
+                          <span className="font-mono text-gray-500 mr-1.5">[10:14:58]</span>
+                          Specialist decided: {activeCase.specialistDecision}
+                        </li>
+                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:15:14]</span>
+                          {activeCase.reviewer}
                         </li>
                       </>
                     )}
-                    <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
-                      <span className="font-mono text-gray-500 mr-1.5">[10:15:12]</span>
-                      {activeCase.reviewer}
-                    </li>
+                    {selectedCaseId === "case-2" && (
+                      <>
+                        <li className="text-gray-800">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:22:05]</span>
+                          AI suggested: {activeCase.aiSuggestion}
+                        </li>
+                        <li className="text-gray-800">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:22:41]</span>
+                          Specialist checked: {activeCase.specialistCheck}
+                        </li>
+                        <li className="text-red-700 font-semibold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:23:09]</span>
+                          Specialist decided: {activeCase.specialistDecision}
+                        </li>
+                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:23:22]</span>
+                          {activeCase.reviewer}
+                        </li>
+                      </>
+                    )}
+                    {selectedCaseId === "case-3" && (
+                      <>
+                        <li className="text-gray-800">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:31:10]</span>
+                          AI suggested: {activeCase.aiSuggestion}
+                        </li>
+                        <li className="text-amber-900 font-semibold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:31:44]</span>
+                          Specialist checked: {activeCase.specialistCheck}
+                        </li>
+                        <li className="text-amber-900 font-bold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:32:12]</span>
+                          Specialist decided: {isCase3Revealed ? "Amber, 1988 ZLDA Liber 1988-P-0442 reviewed — no dollar figure released" : activeCase.specialistDecision}
+                        </li>
+                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:32:30]</span>
+                          {activeCase.reviewer}
+                        </li>
+                      </>
+                    )}
                   </ol>
                 </div>
 
@@ -1341,12 +1488,15 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               {currentStatus === "red" ? (
                 /* Case 2: Flat grey bar for $0 case, clearly labeled */
                 <div className="flex flex-col items-center gap-3 py-4 w-full">
-                  <div className="w-40 h-14 rounded bg-gray-300 border border-gray-400 flex items-center justify-center">
-                    <span className="text-xs font-semibold text-gray-800">Existing Base (No Extra FAR)</span>
+                  <div className="w-52 h-14 rounded bg-gray-300 border border-gray-400 flex items-center justify-center px-3 text-center">
+                    <span className="text-xs font-semibold text-gray-800">No transferable floor area</span>
                   </div>
-                  <span className="text-xs text-gray-600">Flat 2D baseline — DOB Alt-1 creates $0 transferable air rights</span>
+                  <span className="text-xs text-gray-700 font-medium text-center">
+                    Existing Base: Not stated in Alt-1 filing • +FAR Bonus: 0 sq ft • Total: Not stated
+                  </span>
+                  <span className="text-xs text-red-700 font-semibold">Alteration does not create TDR</span>
                 </div>
-              ) : (
+              ) : currentStatus === "green" ? (
                 <div className="flex items-end justify-center gap-10 py-2">
                   <div className="flex flex-col items-center gap-2">
                     <svg width="96" height="104" viewBox="0 0 96 104" aria-label="Existing Base Massing">
@@ -1354,32 +1504,31 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       <polygon points="10,32 48,50 48,96 10,78" fill="#6B7280" stroke="#4B5563" strokeWidth="1.2" />
                       <polygon points="48,50 86,32 86,78 48,96" fill="#4B5563" stroke="#374151" strokeWidth="1.2" />
                     </svg>
-                    <span className="text-xs font-semibold text-gray-700">Existing Base (132,000 sq ft)</span>
+                    <span className="text-xs font-semibold text-gray-700">Existing Base ({calcBuilt.toLocaleString()} sq ft)</span>
                   </div>
 
                   <div className="flex flex-col items-center gap-2">
-                    {currentStatus === "green" ? (
-                      <>
-                        <svg width="96" height="136" viewBox="0 0 96 136" aria-label="FAR Bonus Massing">
-                          <polygon points="48,10 86,28 48,46 10,28" fill="#34D399" stroke="#059669" strokeWidth="1.2" />
-                          <polygon points="10,28 48,46 48,84 10,66" fill="#10B981" stroke="#059669" strokeWidth="1.2" />
-                          <polygon points="48,46 86,28 86,66 48,84" fill="#059669" stroke="#047857" strokeWidth="1.2" />
-                          <polygon points="10,66 48,84 48,126 10,108" fill="#6B7280" stroke="#4B5563" strokeWidth="1.2" />
-                          <polygon points="48,84 86,66 86,108 48,126" fill="#4B5563" stroke="#374151" strokeWidth="1.2" />
-                        </svg>
-                        <span className="text-xs font-bold text-emerald-700 uppercase">+FAR BONUS (+48,000 sq ft)</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg width="96" height="118" viewBox="0 0 96 118" aria-label="Pending Check Massing">
-                          <polygon points="48,10 86,28 48,46 10,28" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
-                          <polygon points="10,28 48,46 48,108 10,90" fill="#FDE68A" fillOpacity="0.45" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
-                          <polygon points="48,46 86,28 86,90 48,108" fill="#FCD34D" fillOpacity="0.35" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
-                        </svg>
-                        <span className="text-xs font-bold text-amber-800 uppercase">PENDING CHECK</span>
-                      </>
-                    )}
+                    <svg width="96" height="136" viewBox="0 0 96 136" aria-label="FAR Bonus Massing">
+                      <polygon points="48,10 86,28 48,46 10,28" fill="#34D399" stroke="#059669" strokeWidth="1.2" />
+                      <polygon points="10,28 48,46 48,84 10,66" fill="#10B981" stroke="#059669" strokeWidth="1.2" />
+                      <polygon points="48,46 86,28 86,66 48,84" fill="#059669" stroke="#047857" strokeWidth="1.2" />
+                      <polygon points="10,66 48,84 48,126 10,108" fill="#6B7280" stroke="#4B5563" strokeWidth="1.2" />
+                      <polygon points="48,84 86,66 86,108 48,126" fill="#4B5563" stroke="#374151" strokeWidth="1.2" />
+                    </svg>
+                    <span className="text-xs font-bold text-emerald-700 uppercase">+FAR BONUS (+{transferableSqFt.toLocaleString()} sq ft)</span>
                   </div>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-3 py-4 w-full">
+                  <svg width="96" height="118" viewBox="0 0 96 118" aria-label="Withheld Massing">
+                    <polygon points="48,10 86,28 48,46 10,28" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                    <polygon points="10,28 48,46 48,108 10,90" fill="#FDE68A" fillOpacity="0.45" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                    <polygon points="48,46 86,28 86,90 48,108" fill="#FCD34D" fillOpacity="0.35" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                  </svg>
+                  <span className="text-xs font-bold text-amber-800 uppercase">Withheld, no value</span>
+                  <span className="text-xs text-gray-700 font-medium text-center">
+                    Existing Base: Not stated in text amendment • +FAR Bonus: Withheld • Total: Withheld • $ Withheld
+                  </span>
                 </div>
               )}
 
@@ -1387,13 +1536,14 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               {currentStatus === "green" && (
                 <div className="w-full p-3 rounded-md bg-emerald-50 border border-emerald-300 text-center space-y-0.5">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800 block">
-                    Subject Site Decision Value (132,000 sq ft Built + 48,000 sq ft Bonus = 180,000 sq ft Allowed)
+                    {calcBuilt.toLocaleString()} sq ft Built + {transferableSqFt.toLocaleString()} sq ft Bonus = {allowedSqFt.toLocaleString()} sq ft Allowed
                   </span>
                   <span className="text-2xl font-bold font-mono text-emerald-700">
-                    ${((Math.min(transferableSqFt, Math.max(0, calcLotArea * 12.0 - calcBuilt)) * 937.5) / 1000000).toFixed(1)}M
+                    ${((transferableSqFt * 937.5) / 1000000).toFixed(1)}M
                   </span>
                   <span className="text-[11px] font-mono text-[#065F46] block">
-                    48,000 sq ft × $938 per BSF = $45.0M (Zoning Max FAR 12.0)
+                    {transferableSqFt.toLocaleString()} sq ft × $938 per BSF = ${((transferableSqFt * 937.5) / 1000000).toFixed(1)}M
+                    {calcFar > 12.0 ? " (What-if above Zoning Max 12.0 — official decision capped at $45.0M)" : " (Zoning Max FAR 12.0)"}
                   </span>
                 </div>
               )}
