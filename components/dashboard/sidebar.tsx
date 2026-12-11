@@ -43,21 +43,21 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
     <aside
       className={cn(
         "flex h-full shrink-0 flex-col bg-[#F0FDF4] border-r border-[#A7F3D0] select-none print:hidden transition-all duration-200",
-        collapsed ? "w-[68px]" : "w-[404px]"
+        collapsed ? "w-[68px]" : "w-[340px]"
       )}
     >
       {/* Brand Header */}
-      <div className="flex items-center justify-between gap-2 px-3.5 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#D1FAE5] border border-[#A7F3D0]">
-            <Building2 className="h-4 w-4 text-[#065F46]" strokeWidth={1.75} />
+      <div className="flex items-center justify-between gap-2 px-3 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0]">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#D1FAE5] border border-[#A7F3D0]">
+            <Building2 className="h-3.5 w-3.5 text-[#065F46]" strokeWidth={1.75} />
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0">
-              <span className="text-[11.5px] font-bold tracking-tight text-gray-900 whitespace-nowrap">
+              <span className="text-[10.5px] font-bold tracking-tight text-gray-900 leading-tight">
                 Cushman &amp; Wakefield - Air Rights Decision Desk
               </span>
-              <span className="text-[10.5px] font-medium text-[#065F46] whitespace-nowrap mt-0.5">
+              <span className="text-[10px] font-medium text-[#065F46] leading-tight mt-0.5">
                 NYC Development-Site Practice - Group 38
               </span>
             </div>

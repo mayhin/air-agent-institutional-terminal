@@ -61,8 +61,11 @@ export default function DashboardPage() {
               {classroomMode ? "EXIT CLASSROOM MODE" : "CLASSROOM MODE"}
             </button>
           </div>
-          <div className="text-[11px] text-[#065F46] font-medium whitespace-nowrap hidden md:block">
+          <div className="text-[11px] text-[#065F46] font-medium whitespace-nowrap hidden 2xl:block">
             Group 38 • Mayank Hinduja, Aryan Jain, Julian Luger, Yejun Park
+          </div>
+          <div className="text-[11px] text-[#065F46] font-semibold whitespace-nowrap hidden md:block 2xl:hidden">
+            Group 38
           </div>
         </header>
 

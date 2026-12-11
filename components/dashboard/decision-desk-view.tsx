@@ -147,10 +147,10 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     sqFt: "0 sq ft",
     potentialUnlock: "$0",
     evidenceDoc: "DOB Alteration Type 1 Filing #12398402 (Façade & Interior Renovations)",
-    evidenceDate: "Filed Feb 2026 (Author: Group 38, demo data)",
+    evidenceDate: "Filed Jan 2026 (Author: Group 38, demo data)",
     evidenceVersion: "v1.1 (DOB NOW Pending Examiner Review)",
-    evidencePassage: "Proposed Work: interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure. No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.",
-    sourceDocumentText: `NYC DOB ALT-1 FILING #12398402 (Filed Feb 2026)
+    evidencePassage: "No floor-area increase, no zoning-lot merger, and no development-rights transfer is requested in this filing.",
+    sourceDocumentText: `NYC DOB ALT-1 FILING #12398402 (Filed Jan 2026)
 Location: Long Island City • BBL 1-00073-0001 • Zoning: C4-6
 Proposed Work: interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure.
 No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.`,
@@ -305,15 +305,17 @@ function runDeterministicExtraction(
     endIndex: lotAreaMatch ? lotAreaMatch.index + lotAreaMatch[0].length : -1,
   })
 
-  if (options.caseId === "case-1") {
-    fields.push({
-      field: "Built Sq Ft",
-      value: builtAreaMatch ? `${builtAreaMatch[1]} sq ft` : null,
-      passage: builtAreaMatch ? "Built: 132,000 sq ft | Zoning Max FAR: 12.0" : null,
-      startIndex: builtAreaMatch ? builtAreaMatch.index : -1,
-      endIndex: builtAreaMatch ? builtAreaMatch.index + builtAreaMatch[0].length : -1,
-    })
-  }
+  fields.push({
+    field: "Built Sq Ft",
+    value: builtAreaMatch ? `${builtAreaMatch[1]} sq ft` : null,
+    passage: builtAreaMatch
+      ? "Built: 132,000 sq ft | Zoning Max FAR: 12.0"
+      : options.caseId === "case-2"
+      ? "No passage in this document for this field — Alt-1 renovation filing omits built floor area."
+      : "No passage in this document for this field — text amendment omits parcel built area.",
+    startIndex: builtAreaMatch ? builtAreaMatch.index : -1,
+    endIndex: builtAreaMatch ? builtAreaMatch.index + builtAreaMatch[0].length : -1,
+  })
 
   fields.push({
     field: "FAR",
@@ -419,8 +421,13 @@ function runDeterministicExtraction(
   const durationMs = Math.max(1, Math.round((performance.now() - start) * 10) / 10)
   const extractedWord = extractedCount === 1 ? "field" : "fields"
   const missingWord = missingCount === 1 ? "field" : "fields"
-  const missingDetail = missingCount > 0 ? `: ${missingFieldsList.join(", ")}` : ""
-  logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, ${missingCount} ${missingWord} not stated${missingDetail}.`)
+  if (options.caseId === "case-1") {
+    logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, 1 finding: no prior ZLDA found.`)
+  } else if (options.caseId === "case-3" && !options.isCase3Revealed) {
+    logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, ${missingCount} ${missingWord} not stated, prior agreement not found.`)
+  } else {
+    logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, ${missingCount} ${missingWord} not stated.`)
+  }
 
   const timedLogs = logs.map((line, i) => `[${(i * 0.3).toFixed(1)}s] ${line}`)
 
@@ -597,7 +604,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   }
 
   return (
-    <div className={`flex flex-col h-full w-full bg-[#F0FDF4] text-gray-900 overflow-y-auto font-sans ${classroomMode ? "text-[15px]" : ""}`}>
+    <div className={`flex flex-col h-full w-full bg-[#F0FDF4] text-gray-900 overflow-y-auto overflow-x-hidden font-sans ${classroomMode ? "text-[15px]" : ""}`}>
       {/* Classroom Mode Checklist */}
       {classroomMode && (
         <div className="px-6 py-2.5 bg-[#D1FAE5] border-b border-[#A7F3D0] text-[#065F46] flex flex-wrap items-center gap-3 text-xs shrink-0 print:hidden">
@@ -694,16 +701,16 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
       </div>
 
       {/* 2-COLUMN LAYOUT (Never 4 across!) */}
-      <div className="p-5 space-y-5 max-w-[1600px] w-full mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch print:hidden">
+      <div className="p-4 sm:p-5 space-y-5 max-w-[1600px] w-full mx-auto min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch print:hidden min-w-0">
           
           {/* ================= LEFT COLUMN: PANEL 1 (EVIDENCE) + PANEL 2 (RELATIONSHIPS) ================= */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 min-w-0">
             {/* PANEL 1: EVIDENCE EXTRACTION */}
-            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden min-w-0">
               <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight flex items-center gap-2">
                     <FileText className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
                     EVIDENCE EXTRACTION
                   </CardTitle>
@@ -868,36 +875,42 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
 
                 {/* Source Citation & Passage */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Source Citation</span>
                     <span className="text-[11px] font-mono text-gray-600">
-                      {isCase3Active && !isCase3Revealed ? "Adopted Feb 2026" : (isCase3Active ? "Recorded Dec 1988" : activeCase.evidenceDate)}
+                      {isCase3Active && !isCase3Revealed
+                        ? "Adopted Nov 2025"
+                        : isCase3Active
+                        ? "Recorded Dec 1988"
+                        : activeCase.evidenceDate}
                     </span>
                   </div>
                   <p className="font-semibold text-gray-900 text-xs leading-snug">
                     {isCase3Active && !isCase3Revealed
-                      ? "Adopted Zoning Text Amendment (C6-4M Historic District Boundary)"
-                      : (isCase3Active ? "1988 ZLDA, Liber 1988-P-0442 (Fictional agreement - demo only)" : activeCase.evidenceDoc)}
+                      ? "Adopted Zoning Text Amendment (West Chelsea / C6-4M Historic District Boundary)"
+                      : isCase3Active
+                      ? "1988 ZLDA, Liber 1988-P-0442 (Fictional agreement - demo only)"
+                      : activeCase.evidenceDoc}
                   </p>
 
-                  {isCase3Active && !isCase3Revealed ? (
-                    <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-lg space-y-1.5">
-                      <div className="flex items-center gap-2 text-amber-900 font-semibold text-xs">
-                        <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" strokeWidth={1.75} />
-                        No verified passage yet
-                      </div>
-                      <p className="text-xs text-amber-900 leading-relaxed">
-                        No verified passage available for this case (prior agreement search not yet run).
-                      </p>
+                  <div className={`p-3.5 rounded-lg text-xs leading-relaxed ${
+                    isCase3Active && !isCase3Revealed
+                      ? "bg-amber-50 border border-amber-300 text-amber-950"
+                      : "bg-[#ECFDF5] border border-[#A7F3D0] text-gray-900"
+                  }`}>
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider mb-1 ${
+                      isCase3Active && !isCase3Revealed ? "text-amber-900" : "text-[#065F46]"
+                    }`}>
+                      Verified Passage
                     </div>
-                  ) : (
-                    <div className="p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg text-gray-900 text-xs leading-relaxed">
-                      <div className="text-[10px] font-semibold text-[#065F46] uppercase tracking-wider mb-1">
-                        Source Passage
-                      </div>
-                      <p>&ldquo;{activeCase.evidencePassage}&rdquo;</p>
-                    </div>
-                  )}
+                    <p>
+                      &ldquo;
+                      {isCase3Active && !isCase3Revealed
+                        ? "Prior agreement search not yet run. A 1988 Zoning Lot Development Agreement, Liber 1988-P-0442, is referenced in the title chain and must be reviewed before any value can be released."
+                        : activeCase.evidencePassage}
+                      &rdquo;
+                    </p>
+                  </div>
 
                   {isCase3Active && isCase3Revealed && (
                     <div className="p-2.5 bg-amber-50 border border-amber-300 rounded text-xs text-amber-900">
@@ -1073,16 +1086,16 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
           </div>
 
           {/* ================= RIGHT COLUMN: FAR CALCULATOR + PANEL 3 (SPECIALIST REVIEW) ================= */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 min-w-0">
             {/* FAR CALCULATOR (OR CODED STARTING CALCULATION) */}
-            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden">
+            <Card className="bg-[#F8FFFC] border-[#A7F3D0] flex flex-col shadow-none overflow-hidden min-w-0">
               <CardHeader className="pb-3 pt-4 px-5 bg-[#ECFDF5] border-b border-[#A7F3D0]">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
-                    <Calculator className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-sm font-bold text-[#065F46] uppercase tracking-tight flex items-center gap-2">
+                    <Calculator className="h-4 w-4 text-[#059669] shrink-0" strokeWidth={1.75} />
                     {selectedCaseId === "case-1" ? "FAR CALCULATOR (STARTING CALCULATION)" : "CODED STARTING CALCULATION"}
                   </CardTitle>
-                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold">
+                  <Badge variant="outline" className="border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46] text-[10px] font-semibold shrink-0">
                     Coded Math
                   </Badge>
                 </div>
@@ -1098,9 +1111,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               >
                 {selectedCaseId === "case-1" ? (
                   <div className="space-y-3.5">
-                    <div className="grid grid-cols-12 gap-3 items-end">
-                      <div className="col-span-4">
-                        <label htmlFor="far-lot-area" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end">
+                      <div>
+                        <label htmlFor="far-lot-area" className="text-xs text-gray-700 block mb-1 font-semibold">
                           Lot Area
                         </label>
                         <input
@@ -1109,26 +1122,27 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           inputMode="numeric"
                           value={formatNumInput(calcLotArea)}
                           onChange={(e) => setCalcLotArea(Math.max(0, parseNumInput(e.target.value)))}
-                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-2.5 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
-                      <div className="col-span-3">
-                        <label htmlFor="far-input" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                      <div>
+                        <label htmlFor="far-input" className="text-xs text-gray-700 block mb-1 font-semibold">
                           FAR
                         </label>
                         <input
                           id="far-input"
-                          type="number"
-                          min={0}
-                          max={24}
-                          step={0.5}
-                          value={calcFar}
-                          onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
-                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          type="text"
+                          inputMode="decimal"
+                          value={calcFar.toFixed(1)}
+                          onChange={(e) => {
+                            const n = parseFloat(e.target.value)
+                            if (Number.isFinite(n)) setCalcFar(Math.max(0, Math.min(24, n)))
+                          }}
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-2.5 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
-                      <div className="col-span-3">
-                        <label htmlFor="far-built" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                      <div>
+                        <label htmlFor="far-built" className="text-xs text-gray-700 block mb-1 font-semibold">
                           Built Sq Ft
                         </label>
                         <input
@@ -1137,17 +1151,17 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                           inputMode="numeric"
                           value={formatNumInput(calcBuilt)}
                           onChange={(e) => setCalcBuilt(Math.max(0, parseNumInput(e.target.value)))}
-                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="w-full bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-2.5 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
-                      <div className="col-span-2">
+                      <div>
                         <Button
                           type="button"
                           size="sm"
                           variant="outline"
                           onClick={handleResetFarCalc}
                           title="Restore Case 1 zoning max 12.0 ($45.0M / 48,000 sq ft)"
-                          className="w-full h-[34px] border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-[10px] font-semibold cursor-pointer px-1.5"
+                          className="w-full h-[34px] border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-[11px] font-semibold cursor-pointer px-2"
                         >
                           Reset 12.0
                         </Button>
@@ -1366,64 +1380,75 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     AI suggests, specialist decides. No Green is released without specialist review.
                   </p>
                   <ol className="space-y-2 text-xs leading-relaxed">
-                    {selectedCaseId === "case-1" && (
+                    {!isExtractionComplete ? (
+                      <li className="text-gray-800">
+                        <span className="font-mono text-gray-500 mr-1.5">
+                          [{selectedCaseId === "case-1" ? "10:14:02" : selectedCaseId === "case-2" ? "10:22:05" : "10:31:10"}]
+                        </span>
+                        AI extracted / AI suggested: {activeCase.aiSuggestion} — <span className="font-semibold text-[#065F46]">specialist decision required (click Run Live Extraction to verify).</span>
+                      </li>
+                    ) : (
                       <>
-                        <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:14:02]</span>
-                          AI suggested: {activeCase.aiSuggestion}
-                        </li>
-                        <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:14:35]</span>
-                          Specialist checked: {activeCase.specialistCheck}
-                        </li>
-                        <li className="text-gray-900 font-semibold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:14:58]</span>
-                          Specialist decided: {activeCase.specialistDecision}
-                        </li>
-                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:15:14]</span>
-                          {activeCase.reviewer}
-                        </li>
-                      </>
-                    )}
-                    {selectedCaseId === "case-2" && (
-                      <>
-                        <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:22:05]</span>
-                          AI suggested: {activeCase.aiSuggestion}
-                        </li>
-                        <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:22:41]</span>
-                          Specialist checked: {activeCase.specialistCheck}
-                        </li>
-                        <li className="text-red-700 font-semibold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:23:09]</span>
-                          Specialist decided: {activeCase.specialistDecision}
-                        </li>
-                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:23:22]</span>
-                          {activeCase.reviewer}
-                        </li>
-                      </>
-                    )}
-                    {selectedCaseId === "case-3" && (
-                      <>
-                        <li className="text-gray-800">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:31:10]</span>
-                          AI suggested: {activeCase.aiSuggestion}
-                        </li>
-                        <li className="text-amber-900 font-semibold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:31:44]</span>
-                          Specialist checked: {activeCase.specialistCheck}
-                        </li>
-                        <li className="text-amber-900 font-bold">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:32:12]</span>
-                          Specialist decided: {isCase3Revealed ? "Amber, 1988 ZLDA Liber 1988-P-0442 reviewed — no dollar figure released" : activeCase.specialistDecision}
-                        </li>
-                        <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
-                          <span className="font-mono text-gray-500 mr-1.5">[10:32:30]</span>
-                          {activeCase.reviewer}
-                        </li>
+                        {selectedCaseId === "case-1" && (
+                          <>
+                            <li className="text-gray-800">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:14:02]</span>
+                              AI suggested: {activeCase.aiSuggestion}
+                            </li>
+                            <li className="text-gray-800">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:14:35]</span>
+                              Specialist checked: {activeCase.specialistCheck}
+                            </li>
+                            <li className="text-gray-900 font-semibold">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:14:58]</span>
+                              Specialist decided: {activeCase.specialistDecision}
+                            </li>
+                            <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:15:14]</span>
+                              {activeCase.reviewer}
+                            </li>
+                          </>
+                        )}
+                        {selectedCaseId === "case-2" && (
+                          <>
+                            <li className="text-gray-800">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:22:05]</span>
+                              AI suggested: {activeCase.aiSuggestion}
+                            </li>
+                            <li className="text-gray-800">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:22:41]</span>
+                              Specialist checked: {activeCase.specialistCheck}
+                            </li>
+                            <li className="text-red-700 font-semibold">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:23:09]</span>
+                              Specialist decided: {activeCase.specialistDecision}
+                            </li>
+                            <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:23:22]</span>
+                              {activeCase.reviewer}
+                            </li>
+                          </>
+                        )}
+                        {selectedCaseId === "case-3" && (
+                          <>
+                            <li className="text-gray-800">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:31:10]</span>
+                              AI suggested: {activeCase.aiSuggestion}
+                            </li>
+                            <li className="text-amber-900 font-semibold">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:31:44]</span>
+                              Specialist checked: {activeCase.specialistCheck}
+                            </li>
+                            <li className="text-amber-900 font-bold">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:32:12]</span>
+                              Specialist decided: {isCase3Revealed ? "Amber, 1988 ZLDA Liber 1988-P-0442 reviewed — no dollar figure released" : activeCase.specialistDecision}
+                            </li>
+                            <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                              <span className="font-mono text-gray-500 mr-1.5">[10:32:30]</span>
+                              {activeCase.reviewer}
+                            </li>
+                          </>
+                        )}
                       </>
                     )}
                   </ol>
@@ -1623,10 +1648,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#A7F3D0] pb-3">
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#065F46]">
-                Backup Stills (Offline Classroom Fallback)
+                Cross-Case Backup Stills (Offline Classroom Fallback)
               </h2>
               <p className="text-xs text-gray-600 mt-0.5">
-                Self-contained 4-panel snapshots of all 3 cases if classroom Wi-Fi fails.
+                Self-contained 4-panel comparison snapshots of all 3 cases if classroom Wi-Fi fails.
               </p>
             </div>
             <Button
@@ -1647,8 +1672,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               className="h-full rounded-lg border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-emerald-400 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-emerald-800 uppercase whitespace-nowrap">Case 1 - Green, $45M</span>
-                <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">STILL 1</Badge>
+                <span className="text-xs font-bold text-emerald-800 uppercase whitespace-nowrap">Case 1 - Green, $45.0M</span>
+                <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">
+                  {selectedCaseId === "case-1" ? "ACTIVE STILL" : "Case 1 comparison still"}
+                </Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs flex-1">
                 <div className="p-2.5 rounded bg-white border border-gray-200">
@@ -1715,7 +1742,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 <div className="p-2.5 rounded bg-white border border-gray-200">
                   <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
                   <span className="text-gray-900 font-mono text-[11px]">
-                    {isCase3Revealed ? "1988 ZLDA, Liber 1988-P-0442" : "Prior search: not yet run"}
+                    {isCase3Revealed
+                      ? "1988 ZLDA, Liber 1988-P-0442"
+                      : "Prior agreement search not yet run. 1988 ZLDA Liber 1988-P-0442 referenced, must be reviewed."}
                   </span>
                 </div>
                 <div className="p-2.5 rounded bg-white border border-gray-200">

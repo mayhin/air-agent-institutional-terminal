@@ -60,7 +60,7 @@ export const pins: MapPin[] = [
   { id: "y3", position: { lat: 40.7478, lng: -73.9438 }, type: "transfer", label: "Court Square TDR", address: "44-16 23rd St", bbl: "4-00078-0022", neighborhood: "Long Island City", detail: "44-16 23rd St. High-density assemblage.", rights: "M1-5/R9 Excess FAR", impact: "Transfer value: +$13.5M", statusLabel: "Transfer Inventory", zoning: "M1-5/R9", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$13.5M" },
   { id: "y4", position: { lat: 40.7749, lng: -73.9654 }, type: "transfer", label: "UES Development Site", address: "135 E 72nd St", bbl: "1-01407-0015", neighborhood: "Upper East Side", detail: "E 72nd St. Unused FAR: 18.5k sq ft.", rights: "Excess Floor Area", impact: "Transfer value: +$11.2M", statusLabel: "Transfer Inventory", zoning: "R10", lotArea: "Not stated", far: "Not stated", transferableSqFt: "18,500 sq ft", valueLabel: "Transfer value: +$11.2M" },
   { id: "y5", position: { lat: 40.7013, lng: -73.9888 }, type: "transfer", label: "DUMBO Waterfront", address: "55 Main St", bbl: "3-00019-0001", neighborhood: "DUMBO", detail: "Main St. Inventory for over-build.", rights: "Air Rights Easement", impact: "Transfer value: +$13.9M", statusLabel: "Transfer Inventory", zoning: "M1-4/R8A", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$13.9M" },
-  { id: "y6", position: { lat: 40.7060, lng: -74.0030 }, type: "transfer", label: "Seaport District (Case 2)", address: "89 South St (Pier 17)", bbl: "1-00073-0001", neighborhood: "Seaport / FiDi", detail: "Pier 17. DOB Alt-1 does not create TDR.", rights: "C4-6 / South St Seaport", impact: "Verified unlock: $0", statusLabel: "Transfer Inventory", zoning: "C4-6", lotArea: "Not stated", far: "Not stated", transferableSqFt: "0 sq ft", valueLabel: "$0 (Stop, no TDR)" },
+  { id: "y6", position: { lat: 40.7447, lng: -73.9485 }, type: "transfer", label: "Long Island City (Case 2)", address: "Long Island City (Demo Parcel)", bbl: "1-00073-0001", neighborhood: "Long Island City", detail: "Feb 2026 demo data • DOB Alt-1 Filing #12398402 does not create TDR.", rights: "C4-6 / Special District", impact: "Verified unlock: $0", statusLabel: "Transfer Inventory", zoning: "C4-6", lotArea: "Not stated", far: "Not stated", transferableSqFt: "0 sq ft", valueLabel: "$0 (Stop, no TDR)" },
   { id: "y7", position: { lat: 40.7412, lng: -74.0045 }, type: "transfer", label: "Meatpacking TDR", address: "415 W 13th St", bbl: "1-00628-0001", neighborhood: "Meatpacking", detail: "9th Ave & 14th St. Commercial air rights.", rights: "Special West Chelsea Dist.", impact: "Transfer value: +$18.2M", statusLabel: "Transfer Inventory", zoning: "M1-5", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$18.2M" },
   { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$21.4M" },
 
@@ -109,34 +109,40 @@ function MapController({
 }
 
 function SiteSatelliteThumbnail({ pin }: { pin: MapPin }) {
-  const [failedPinId, setFailedPinId] = useState<string | null>(null)
-  const markerColor = pin.type === "rezoning" ? "red" : pin.type === "transfer" ? "orange" : "blue"
-  const staticMapUrl = API_KEY
-    ? `https://maps.googleapis.com/maps/api/staticmap?center=${pin.position.lat},${pin.position.lng}&zoom=17&size=320x136&scale=2&maptype=satellite&markers=color:${markerColor}|${pin.position.lat},${pin.position.lng}&key=${API_KEY}`
-    : ""
-  const showFallback = !staticMapUrl || failedPinId === pin.id
+  const pinColor = pin.type === "rezoning" ? "#EF4444" : pin.type === "transfer" ? "#F59E0B" : "#3B82F6"
 
   return (
     <div className="w-full rounded-md overflow-hidden border border-[#A7F3D0] bg-[#ECFDF5]">
-      {showFallback ? (
-        <div className="h-[116px] w-full flex flex-col items-center justify-center p-3 text-center bg-[#ECFDF5] text-[#065F46]">
+      {!API_KEY ? (
+        <div className="h-[112px] w-full flex flex-col items-center justify-center p-3 text-center bg-[#ECFDF5] text-[#065F46]">
           <MapPinIcon className="h-5 w-5 text-[#059669] mb-1" strokeWidth={1.75} />
           <div className="text-xs font-semibold text-slate-900 leading-snug">{pin.address}</div>
           <div className="text-[10px] font-mono text-[#065F46] mt-0.5">
-            {pin.neighborhood} • {pin.position.lat.toFixed(4)}, {pin.position.lng.toFixed(4)}
+            Image unavailable, Feb 2026 demo data
           </div>
         </div>
       ) : (
-        <img
-          src={staticMapUrl}
-          alt={`Satellite map view for ${pin.address}`}
-          onError={() => setFailedPinId(pin.id)}
-          className="w-full h-[128px] object-cover block"
-        />
+        <div className="h-[132px] w-full relative">
+          <Map
+            key={pin.id}
+            defaultCenter={pin.position}
+            center={pin.position}
+            defaultZoom={17}
+            zoom={17}
+            mapId="popup-satellite-map"
+            mapTypeId="satellite"
+            disableDefaultUI={true}
+            gestureHandling="none"
+          >
+            <AdvancedMarker position={pin.position}>
+              <Pin background={pinColor} borderColor="#FFFFFF" glyphColor="#FFFFFF" scale={1.1} />
+            </AdvancedMarker>
+          </Map>
+        </div>
       )}
-      <div className="px-2.5 py-1 bg-[#ECFDF5] border-t border-[#A7F3D0] flex items-center justify-between text-[10px] text-[#065F46] font-medium">
-        <span>Map view, Feb 2026 demo data</span>
-        <span className="font-mono">{pin.position.lat.toFixed(4)}, {pin.position.lng.toFixed(4)}</span>
+      <div className="px-2.5 py-1 bg-[#ECFDF5] border-t border-[#A7F3D0] flex items-center justify-between gap-2 text-[10px] text-[#065F46] font-medium">
+        <span>{API_KEY ? "Map view, Feb 2026 demo data" : "Feb 2026 demo data"}</span>
+        <span className="font-mono whitespace-nowrap">{pin.position.lat.toFixed(4)}, {pin.position.lng.toFixed(4)}</span>
       </div>
     </div>
   )
@@ -285,7 +291,7 @@ export function MapView({
       ref={headerBarRef}
       className="px-4 py-2.5 border-b border-[#A7F3D0] bg-[#ECFDF5] flex flex-wrap items-center justify-between gap-3 shrink-0 z-20"
     >
-      <div className="relative flex-1 min-w-[240px]">
+      <div className="relative flex-1 min-w-[180px]">
         <div className="relative flex items-center">
           <Search className="absolute left-3 h-4 w-4 text-[#065F46] pointer-events-none" strokeWidth={1.75} />
           <Input
@@ -295,7 +301,7 @@ export function MapView({
               setIsSearchOpen(true)
             }}
             onFocus={() => setIsSearchOpen(true)}
-            placeholder="Search by address, BBL, or site name"
+            placeholder="Search address or BBL"
             className="h-9 w-full pl-9 pr-8 bg-[#F0FDF4] border-[#A7F3D0] text-slate-900 placeholder:text-[#065F46]/60 rounded-md text-xs focus-visible:ring-emerald-500"
           />
           {searchQuery && (
@@ -504,16 +510,16 @@ export function MapView({
 
           {selectedPin && (
             <InfoWindow position={selectedPin.position} onCloseClick={() => setSelectedPin(null)}>
-              <div className="p-1 w-[300px] max-w-[300px] bg-white text-slate-900 font-sans space-y-2.5 overflow-hidden">
+              <div className="p-1 w-[330px] max-w-full bg-white text-slate-900 font-sans space-y-2.5 overflow-x-hidden">
                 <SiteSatelliteThumbnail pin={selectedPin} />
 
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-xs text-slate-900 truncate">{selectedPin.label}</h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-xs text-slate-900 leading-snug">{selectedPin.label}</h3>
                   <button
                     type="button"
                     onClick={() => toggleWatchlist(selectedPin)}
                     className={cn(
-                      "flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold shrink-0 cursor-pointer whitespace-nowrap",
+                      "flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-semibold shrink-0 cursor-pointer whitespace-nowrap",
                       watchlist.includes(selectedPin.id)
                         ? "bg-emerald-50 border-emerald-300 text-emerald-700"
                         : "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
@@ -531,35 +537,35 @@ export function MapView({
                   </button>
                 </div>
 
-                <table className="w-full text-left border-collapse text-[11px] border border-[#A7F3D0] rounded overflow-hidden">
+                <table className="w-full text-left border-collapse text-[11px] border border-[#A7F3D0] rounded overflow-hidden table-fixed">
                   <tbody>
                     <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
-                      <th className="py-1 px-2 font-semibold text-[#065F46] w-24">Address</th>
-                      <td className="py-1 px-2 text-slate-900 font-medium break-words">{selectedPin.address}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] w-[88px] align-top">Address</th>
+                      <td className="py-1 px-2 text-slate-900 font-medium break-words whitespace-normal">{selectedPin.address}</td>
                     </tr>
                     <tr className="border-b border-[#A7F3D0]/60">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">BBL</th>
-                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.bbl}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">BBL</th>
+                      <td className="py-1 px-2 font-mono text-slate-900 break-words whitespace-normal">{selectedPin.bbl}</td>
                     </tr>
                     <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">Zoning</th>
-                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.zoning}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">Zoning</th>
+                      <td className="py-1 px-2 font-mono text-slate-900 break-words whitespace-normal">{selectedPin.zoning}</td>
                     </tr>
                     <tr className="border-b border-[#A7F3D0]/60">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">Lot Area</th>
-                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.lotArea}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">Lot Area</th>
+                      <td className="py-1 px-2 font-mono text-slate-900 break-words whitespace-normal">{selectedPin.lotArea}</td>
                     </tr>
                     <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">FAR</th>
-                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.far}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">FAR</th>
+                      <td className="py-1 px-2 font-mono text-slate-900 break-words whitespace-normal">{selectedPin.far}</td>
                     </tr>
                     <tr className="border-b border-[#A7F3D0]/60">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">Transferable</th>
-                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.transferableSqFt}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">Transferable</th>
+                      <td className="py-1 px-2 font-mono text-slate-900 break-words whitespace-normal">{selectedPin.transferableSqFt}</td>
                     </tr>
                     <tr className="bg-[#ECFDF5]">
-                      <th className="py-1 px-2 font-semibold text-[#065F46]">Value</th>
-                      <td className="py-1 px-2 font-mono font-bold text-[#065F46]">{selectedPin.valueLabel}</td>
+                      <th className="py-1 px-2 font-semibold text-[#065F46] align-top">Value</th>
+                      <td className="py-1 px-2 font-mono font-bold text-[#065F46] break-words whitespace-normal">{selectedPin.valueLabel}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -595,9 +601,9 @@ export function MapView({
 
           {/* Selected Site Details */}
           {selectedPin && (
-            <div className="p-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] space-y-2.5">
+            <div className="p-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] space-y-2.5 shrink-0 z-10">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold text-slate-900 truncate">{selectedPin.label}</h4>
+                <h4 className="text-xs font-bold text-slate-900 leading-snug">{selectedPin.label}</h4>
                 <button
                   type="button"
                   onClick={() => toggleWatchlist(selectedPin)}
@@ -636,7 +642,7 @@ export function MapView({
           )}
 
           {/* Site List */}
-          <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+          <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-1.5">
             {filteredPins.map((pin) => (
               <button
                 key={pin.id}
@@ -649,8 +655,8 @@ export function MapView({
                     : "bg-[#F0FDF4]/60 border-[#A7F3D0] text-slate-800 hover:border-[#059669] hover:bg-[#ECFDF5]"
                 )}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold truncate flex items-center gap-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                  <span className="text-xs font-semibold flex items-center gap-1.5 leading-snug">
                     <span
                       className="h-2 w-2 rounded-full shrink-0"
                       style={{ backgroundColor: getPinColor(pin.type) }}
