@@ -4,7 +4,6 @@ import React, { useState, useMemo, useEffect, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { 
   ShieldCheck, 
   AlertTriangle, 
@@ -22,8 +21,7 @@ import {
   Clock,
   Printer,
   ClipboardList,
-  RotateCcw,
-  Search
+  Calculator
 } from "lucide-react"
 import {
   BarChart,
@@ -224,15 +222,11 @@ Grantor covenants for itself and successors that all unutilized development righ
 }
 
 const COMPARISON_CHART_DATA = [
-  { name: "Case 1", value: 45.0, visualValue: 45.0, status: "green", label: "$45M", fill: "#22C55E" },
-  { name: "Case 2", value: 0.0, visualValue: 2.0, status: "red", label: "$0", fill: "#EF4444" },
-  { name: "Case 3", value: 0.0, visualValue: 18.0, status: "amber", label: "Withheld", fill: "url(#withheldHatch)" },
+  { name: "Case 1", value: 45.0, visualValue: 45.0, status: "green", label: "$45M", fill: "#10B981" },
+  { name: "Case 2", value: 0.0, visualValue: 2.0, status: "red", label: "$0", fill: "#DC2626" },
+  { name: "Case 3", value: 0.0, visualValue: 18.0, status: "amber", label: "Withheld", fill: "url(#withheldHatchLight)" },
 ]
 
-/**
- * Deterministic client-side regex & keyword parser.
- * Runs synchronously over the exact document text displayed in the Evidence panel.
- */
 function runDeterministicExtraction(
   docText: string,
   options: { isCase3Revealed: boolean; caseId: CaseId }
@@ -410,7 +404,7 @@ function HighlightedDocumentText({ text, spans }: { text: string; spans: { start
       parts.push(<span key={`t-${i}`}>{text.slice(cursor, s.start)}</span>)
     }
     parts.push(
-      <mark key={`m-${i}`} className="bg-amber-400/25 text-amber-200 border border-amber-400/40 rounded px-0.5 font-semibold">
+      <mark key={`m-${i}`} className="bg-emerald-100 text-emerald-900 border border-emerald-300 rounded px-0.5 font-semibold">
         {text.slice(s.start, s.end)}
       </mark>
     )
@@ -546,11 +540,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   }
 
   return (
-    <div className={`flex flex-col h-full w-full bg-[#0B1120] text-slate-200 overflow-y-auto font-sans ${classroomMode ? "text-[15px]" : ""}`}>
+    <div className={`flex flex-col h-full w-full bg-slate-50 text-gray-900 overflow-y-auto font-sans ${classroomMode ? "text-[15px]" : ""}`}>
       {/* Classroom Mode Checklist */}
       {classroomMode && (
-        <div className="px-6 py-2.5 bg-blue-950/60 border-b border-blue-500/40 text-blue-100 flex flex-wrap items-center gap-3 text-xs shrink-0 print:hidden">
-          <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-blue-300">
+        <div className="px-6 py-2.5 bg-emerald-50 border-b border-emerald-200 text-emerald-900 flex flex-wrap items-center gap-3 text-xs shrink-0 print:hidden">
+          <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-emerald-800">
             <ClipboardList className="h-4 w-4" strokeWidth={1.75} /> Classroom Checklist:
           </span>
           <span className="font-medium">
@@ -560,40 +554,40 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
       )}
 
       {/* Top Header & Context Framing */}
-      <div className="px-6 pt-5 pb-4 border-b border-slate-800 bg-slate-950 print:hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="px-6 pt-5 pb-4 border-b border-gray-200 bg-white print:hidden">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+            <div className="h-10 w-10 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
               <Scale className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div>
-              <h1 className={`${classroomMode ? "text-2xl" : "text-xl"} font-bold text-white tracking-tight uppercase whitespace-nowrap`}>
+              <h1 className={`${classroomMode ? "text-2xl" : "text-xl"} font-bold text-gray-900 tracking-tight uppercase whitespace-nowrap`}>
                 AIR RIGHTS DECISION DESK
               </h1>
-              <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase mt-0.5 whitespace-nowrap">
+              <p className="text-xs font-semibold tracking-wider text-gray-500 uppercase mt-0.5 whitespace-nowrap">
                 NYC DEVELOPMENT-SITE PRACTICE
               </p>
             </div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 max-w-xl text-xs text-slate-300 leading-snug">
-            <span className="font-semibold text-blue-400 uppercase tracking-wider block text-[10px] mb-0.5">Strategic Framing</span>
+          <div className="bg-slate-50 border border-gray-200 rounded-lg px-4 py-2.5 max-w-xl text-xs text-gray-700 leading-snug">
+            <span className="font-semibold text-emerald-700 uppercase tracking-wider block text-[10px] mb-0.5">Strategic Framing</span>
             &ldquo;Cushman is growing today, but AI threatens the information advantage supporting parts of its advisory business. We propose a reviewed Air Rights Decision Desk to preserve its value as basic research becomes cheaper.&rdquo;
           </div>
         </div>
 
-        {/* Case Selector Tabs */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+        {/* Case Selector + 5-Step Stepper */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-200">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Select Case:</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">Select Case:</span>
 
             <button
               type="button"
               onClick={() => handleCaseChange("case-1")}
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-1"
-                  ? "bg-emerald-950/70 border-emerald-500 text-emerald-300"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                  ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -605,11 +599,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               onClick={() => handleCaseChange("case-2")}
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-2"
-                  ? "bg-red-950/70 border-red-500 text-red-300"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                  ? "bg-red-50 border-red-500 text-red-800"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-red-500" />
+              <span className="h-2 w-2 rounded-full bg-red-600" />
               Case 2: No Unlock (Red)
             </button>
 
@@ -618,8 +612,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               onClick={() => handleCaseChange("case-3")}
               className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 border cursor-pointer ${
                 selectedCaseId === "case-3"
-                  ? "bg-amber-950/70 border-amber-500 text-amber-300"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                  ? "bg-amber-50 border-amber-500 text-amber-900"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-slate-50"
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-amber-500" />
@@ -627,796 +621,816 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </button>
           </div>
 
-          <div className="hidden xl:flex items-center gap-2 text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            <span>Doc Extraction</span>
-            <ArrowRight className="h-3 w-3 text-slate-600" strokeWidth={1.75} />
-            <span>Structured Fields</span>
-            <ArrowRight className="h-3 w-3 text-slate-600" strokeWidth={1.75} />
-            <span>Relationship Checks</span>
-            <ArrowRight className="h-3 w-3 text-slate-600" strokeWidth={1.75} />
-            <span>Coded Calc</span>
-            <ArrowRight className="h-3 w-3 text-slate-600" strokeWidth={1.75} />
-            <span className="text-blue-400 font-semibold">Specialist Review</span>
+          <div className="hidden 2xl:flex items-center gap-2 text-[11px] font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+            <span className="text-emerald-700 font-semibold">DOC EXTRACTION</span>
+            <ArrowRight className="h-3 w-3 text-gray-400" strokeWidth={1.75} />
+            <span>STRUCTURED FIELDS</span>
+            <ArrowRight className="h-3 w-3 text-gray-400" strokeWidth={1.75} />
+            <span>RELATIONSHIP CHECKS</span>
+            <ArrowRight className="h-3 w-3 text-gray-400" strokeWidth={1.75} />
+            <span>CODED CALC</span>
+            <ArrowRight className="h-3 w-3 text-gray-400" strokeWidth={1.75} />
+            <span className="text-emerald-700 font-semibold">SPECIALIST REVIEW</span>
           </div>
         </div>
       </div>
 
-      {/* 4-PANEL LAYOUT (2x2 at 1280px/720p, 4-col at >=1536px/1080p) */}
-      <div className="p-5 grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-5 items-stretch print:hidden">
-        
-        {/* ================= PANEL 1: EVIDENCE ================= */}
-        <Card className="h-full bg-slate-900 border-slate-800 flex flex-col">
-          <CardHeader className="pb-3 border-b border-slate-800">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">Panel 1</span>
-              <FileText className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
-            </div>
-            <CardTitle className="text-base font-bold text-white uppercase tracking-tight">
-              Evidence Extraction
-            </CardTitle>
-            <CardDescription className="text-xs text-slate-400">
-              Tax Lot vs. Zoning Lot • Runtime parser &amp; verifiable citations
-            </CardDescription>
-          </CardHeader>
+      {/* 2-COLUMN LAYOUT (Never 4 across!) */}
+      <div className="p-5 space-y-5 max-w-[1600px] w-full mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch print:hidden">
           
-          <CardContent className="p-4 space-y-4 flex-1 flex flex-col text-xs">
-            {/* LIVE EXTRACTION CONTROLS */}
-            <div className="p-3.5 bg-slate-950 border border-slate-800 rounded-lg space-y-3">
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Live extraction, run in your browser. Deterministic parser, no LLM call, no live API. It reads the document text shown here and extracts fields from it at runtime.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Button
-                  size="sm"
-                  onClick={handleRunLiveExtraction}
-                  className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs gap-1.5 h-8 cursor-pointer"
-                >
-                  <Play className="h-3 w-3 fill-current" strokeWidth={1.75} />
-                  Run Live Extraction
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setShowDocText(!showDocText)}
-                  className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-xs font-medium gap-1.5 h-8 cursor-pointer"
-                >
-                  {showDocText ? <EyeOff className="h-3.5 w-3.5" strokeWidth={1.75} /> : <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />}
-                  {showDocText ? "Hide document text" : "Show document text"}
-                </Button>
-              </div>
-
-              {showDocText && (
-                <div className="p-3 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-slate-200 leading-relaxed">
-                  <div className="text-[10px] font-sans uppercase font-semibold text-slate-400 mb-1.5">
-                    Source Document Text ({activeDocumentText.length} characters)
-                  </div>
-                  <HighlightedDocumentText text={activeDocumentText} spans={highlightSpans} />
+          {/* ================= LEFT COLUMN: PANEL 1 (EVIDENCE) + PANEL 2 (RELATIONSHIPS) ================= */}
+          <div className="flex flex-col gap-5">
+            {/* PANEL 1: EVIDENCE EXTRACTION */}
+            <Card className="bg-white border-gray-200 flex flex-col shadow-none">
+              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                    EVIDENCE EXTRACTION
+                  </CardTitle>
+                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                    Panel 1
+                  </Badge>
                 </div>
-              )}
+                <CardDescription className="text-xs text-gray-500">
+                  Tax Lot vs. Zoning Lot • Runtime parser &amp; verifiable citations
+                </CardDescription>
+              </CardHeader>
 
-              {currentExtraction && (
-                <div className="space-y-2.5 pt-1">
-                  <div className="p-2.5 bg-slate-900 border border-slate-800 rounded font-mono text-[11px] space-y-1 text-emerald-300">
-                    {currentExtraction.logs.slice(0, visibleLogCount).map((line, i) => (
-                      <div key={i} className="leading-snug">&gt; {line}</div>
-                    ))}
-                    {!isExtractionComplete && (
-                      <div className="text-blue-400 animate-pulse">&gt; Running parser...</div>
-                    )}
+              <CardContent className="p-5 space-y-4 text-xs">
+                {/* LIVE EXTRACTION CONTROLS */}
+                <div className="p-4 bg-slate-50 border border-gray-200 rounded-lg space-y-3">
+                  <p className="text-xs text-gray-700 leading-relaxed">
+                    Live extraction, run in your browser. Deterministic parser, no LLM call, no live API. It reads the document text shown here and extracts fields from it at runtime.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <Button
+                      size="sm"
+                      onClick={handleRunLiveExtraction}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs gap-1.5 h-8 cursor-pointer"
+                    >
+                      <Play className="h-3 w-3 fill-current" strokeWidth={1.75} />
+                      Run Live Extraction
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setShowDocText(!showDocText)}
+                      className="border-gray-300 bg-white text-gray-700 hover:bg-slate-50 text-xs font-medium gap-1.5 h-8 cursor-pointer"
+                    >
+                      {showDocText ? <EyeOff className="h-3.5 w-3.5" strokeWidth={1.75} /> : <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />}
+                      {showDocText ? "Hide document text" : "Show document text"}
+                    </Button>
                   </div>
 
-                  {isExtractionComplete && (
-                    <div className="overflow-x-auto border border-slate-800 rounded bg-slate-900">
-                      <table className="w-full text-left border-collapse text-[11px]">
-                        <thead>
-                          <tr className="border-b border-slate-800 bg-slate-950 text-slate-400 uppercase">
-                            <th className="p-2 font-semibold">Field</th>
-                            <th className="p-2 font-semibold">Extracted Value</th>
-                            <th className="p-2 font-semibold">Source Passage</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {currentExtraction.fields.map((f, idx) => (
-                            <tr key={idx} className="border-b border-slate-800/60 last:border-0">
-                              <td className="p-2 font-medium text-slate-300 align-top">{f.field}</td>
-                              <td className={`p-2 align-top font-mono ${f.value ? "text-white" : "text-red-400 font-semibold"}`}>
-                                {f.value ?? "Not stated in this document"}
-                              </td>
-                              <td className="p-2 align-top text-slate-300">
-                                {f.passage ? (
-                                  <mark className="bg-amber-400/20 text-amber-200 px-1 rounded">{f.passage}</mark>
-                                ) : (
-                                  <span className="text-red-400">Not stated in this document</span>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                  {showDocText && (
+                    <div className="p-3 bg-white border border-gray-200 rounded text-xs font-mono text-gray-800 leading-relaxed">
+                      <div className="text-[10px] font-sans uppercase font-semibold text-gray-500 mb-1.5">
+                        Source Document Text ({activeDocumentText.length} characters)
+                      </div>
+                      <HighlightedDocumentText text={activeDocumentText} spans={highlightSpans} />
+                    </div>
+                  )}
+
+                  {currentExtraction && (
+                    <div className="space-y-2.5 pt-1">
+                      <div className="p-3 bg-white border border-gray-200 rounded font-mono text-[11px] space-y-1 text-emerald-800">
+                        {currentExtraction.logs.slice(0, visibleLogCount).map((line, i) => (
+                          <div key={i} className="leading-snug">&gt; {line}</div>
+                        ))}
+                        {!isExtractionComplete && (
+                          <div className="text-emerald-600 animate-pulse">&gt; Running parser...</div>
+                        )}
+                      </div>
+
+                      {isExtractionComplete && (
+                        <div className="overflow-x-auto border border-gray-200 rounded bg-white">
+                          <table className="w-full text-left border-collapse text-xs">
+                            <thead>
+                              <tr className="border-b border-gray-200 bg-slate-50 text-gray-600 uppercase text-[11px]">
+                                <th className="p-2 font-semibold">Field</th>
+                                <th className="p-2 font-semibold">Extracted Value</th>
+                                <th className="p-2 font-semibold">Source Passage</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {currentExtraction.fields.map((f, idx) => (
+                                <tr key={idx} className="border-b border-gray-100 last:border-0">
+                                  <td className="p-2 font-medium text-gray-700 align-top">{f.field}</td>
+                                  <td className={`p-2 align-top font-mono ${f.value ? "text-gray-900" : "text-red-600 font-semibold"}`}>
+                                    {f.value ?? "Not stated in this document"}
+                                  </td>
+                                  <td className="p-2 align-top text-gray-600">
+                                    {f.passage ? (
+                                      <mark className="bg-emerald-100 text-emerald-900 px-1 rounded">{f.passage}</mark>
+                                    ) : (
+                                      <span className="text-red-600">Not stated in this document</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
-              )}
-            </div>
 
-            {/* Two-Column Label/Value Table for BBL & Zoning Lot */}
-            <div className="p-3.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2.5">
-              <table className="w-full text-left border-collapse text-xs">
-                <tbody>
-                  <tr className="border-b border-slate-800/80">
-                    <th className="py-1.5 pr-3 font-semibold uppercase tracking-wider text-[11px] text-slate-400 w-28 align-top">
-                      SUBJECT BBL
-                    </th>
-                    <td className="py-1.5 font-mono font-semibold text-white align-top">
-                      {activeCase.bbl}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th className="py-1.5 pr-3 font-semibold uppercase tracking-wider text-[11px] text-slate-400 w-28 align-top">
-                      ZONING LOT
-                    </th>
-                    <td className="py-1.5 font-mono text-slate-200 align-top">
-                      {isCase3Active && !isCase3Revealed
-                        ? "Zoning Lot 12 (Tax Lots 11, 12, 13 - Pending)"
-                        : activeCase.zoningLot}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <p className="text-xs text-slate-300 pt-2 border-t border-slate-800 leading-relaxed">
-                A BBL identifies a tax lot, not a zoning lot and not a right. Stored separately.
-              </p>
-            </div>
+                {/* Two-Column Label/Value Table for BBL & Zoning Lot */}
+                <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-2.5">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <tbody>
+                      <tr className="border-b border-gray-200">
+                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-gray-500 w-32 align-top">
+                          SUBJECT BBL
+                        </th>
+                        <td className="py-1.5 font-mono font-semibold text-gray-900 align-top whitespace-nowrap">
+                          {activeCase.bbl}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th className="py-1.5 pr-4 font-semibold uppercase tracking-wider text-[11px] text-gray-500 w-32 align-top">
+                          ZONING LOT
+                        </th>
+                        <td className="py-1.5 font-mono text-gray-800 align-top">
+                          {isCase3Active && !isCase3Revealed
+                            ? "Zoning Lot 12 (Tax Lots 11, 12, 13 - Pending)"
+                            : activeCase.zoningLot}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p className="text-xs text-gray-700 pt-2 border-t border-gray-200 leading-relaxed">
+                    A BBL identifies a tax lot, not a zoning lot and not a right. Stored separately.
+                  </p>
+                </div>
 
-            {/* FAR Calculator (Case 1) or Coded Starting Calculation */}
-            <div
-              className="p-3.5 bg-slate-950 rounded-lg border border-slate-800 space-y-3"
-              onKeyDown={(e) => {
-                if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
-                  e.stopPropagation()
-                }
-              }}
-            >
-              <span className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider block">
-                {selectedCaseId === "case-1" ? "FAR Calculator (Starting Calculation)" : "Coded Starting Calculation"}
-              </span>
+                {/* Source Citation & Passage */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Source Citation</span>
+                    <span className="text-[11px] font-mono text-gray-600">
+                      {isCase3Active && !isCase3Revealed ? "Adopted Feb 2026" : (isCase3Active ? "Recorded Dec 1988" : activeCase.evidenceDate)}
+                    </span>
+                  </div>
+                  <p className="font-semibold text-gray-900 text-xs leading-snug">
+                    {isCase3Active && !isCase3Revealed
+                      ? "Adopted Zoning Text Amendment (C6-4M Historic District Boundary)"
+                      : (isCase3Active ? "1988 ZLDA, Liber 1988-P-0442 (Fictional agreement - demo only)" : activeCase.evidenceDoc)}
+                  </p>
 
-              {selectedCaseId === "case-1" ? (
-                <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2.5 items-end">
-                    <div>
-                      <label htmlFor="far-lot-area" className="text-xs text-slate-300 block mb-1 font-medium">
-                        Lot Area (sq ft)
-                      </label>
-                      <input
-                        id="far-lot-area"
-                        type="text"
-                        inputMode="numeric"
-                        value={formatNumInput(calcLotArea)}
-                        onChange={(e) => setCalcLotArea(Math.max(0, parseNumInput(e.target.value)))}
-                        className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
+                  {isCase3Active && !isCase3Revealed ? (
+                    <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-lg space-y-1.5">
+                      <div className="flex items-center gap-2 text-amber-900 font-semibold text-xs">
+                        <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" strokeWidth={1.75} />
+                        No verified passage yet
+                      </div>
+                      <p className="text-xs text-amber-900 leading-relaxed">
+                        No verified passage available for this case (prior agreement search not yet run).
+                      </p>
                     </div>
-                    <div>
-                      <label htmlFor="far-built" className="text-xs text-slate-300 block mb-1 font-medium">
-                        Built Sq Ft
-                      </label>
-                      <input
-                        id="far-built"
-                        type="text"
-                        inputMode="numeric"
-                        value={formatNumInput(calcBuilt)}
-                        onChange={(e) => setCalcBuilt(Math.max(0, parseNumInput(e.target.value)))}
-                        className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
+                  ) : (
+                    <div className="p-3.5 bg-slate-50 border border-gray-200 rounded-lg text-gray-800 text-xs leading-relaxed">
+                      <div className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider mb-1">
+                        Source Passage
+                      </div>
+                      <p>&ldquo;{activeCase.evidencePassage}&rdquo;</p>
                     </div>
-                    <div>
-                      <label htmlFor="far-input" className="text-xs text-slate-300 block mb-1 font-medium">
-                        FAR (0.0 – 24.0)
-                      </label>
+                  )}
+
+                  {isCase3Active && isCase3Revealed && (
+                    <div className="p-2.5 bg-amber-50 border border-amber-300 rounded text-xs text-amber-900">
+                      <span className="font-semibold block uppercase text-[10px]">Fictional agreement - demo only</span>
+                      Do not attach a fictional restriction to an identifiable real property as if it were factual.
+                    </div>
+                  )}
+                </div>
+
+                {/* Search Scope & Checklist */}
+                <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-2">
+                  <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+                    Search Scope &amp; Records Checklist
+                  </span>
+                  <p className="text-xs text-gray-600">
+                    Scope: {activeCase.searchScope}
+                  </p>
+                  <ul className="space-y-1">
+                    {(isCase3Active && !isCase3Revealed
+                      ? [
+                          "Prior agreement search: not yet run",
+                          "ACRIS pre-1990 microfilm index: Pending",
+                          "Title Insurance Exceptions Schedule B: Pending",
+                        ]
+                      : isCase3Active && isCase3Revealed
+                      ? [
+                          "PRIOR RESTRICTION DISCOVERED: 1988 ZLDA, Liber 1988-P-0442",
+                          "Unresolved zoning-lot boundary and cross-lot light & air easements",
+                        ]
+                      : activeCase.missingRecordsChecklist
+                    ).map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-gray-800">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" strokeWidth={1.75} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-[11px] text-gray-500 pt-1.5 border-t border-gray-200">
+                    &ldquo;No agreement found does not mean none exists.&rdquo;
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* PANEL 2: RELATIONSHIPS & LOTS */}
+            <Card className="flex-1 bg-white border-gray-200 flex flex-col shadow-none">
+              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <Layers className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                    RELATIONSHIPS &amp; LOTS
+                  </CardTitle>
+                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                    Panel 2
+                  </Badge>
+                </div>
+                <CardDescription className="text-xs text-gray-500">
+                  Boundary graph, covenants, and counterparty continuity
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent className="p-5 space-y-4 flex-1 flex flex-col text-xs">
+                {selectedCaseId === "case-2" ? (
+                  <>
+                    <div className="p-5 rounded-lg bg-red-50 border border-red-200 flex-1 flex flex-col justify-center space-y-2">
+                      <div className="flex items-center gap-2 text-red-700 font-bold text-xs uppercase tracking-wider">
+                        <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                        NO ASSEMBLAGE PATH / ALTERATION DOES NOT CREATE TDR
+                      </div>
+                      <p className="text-xs text-gray-800 leading-relaxed">
+                        {activeCase.relationshipsSummary}
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-red-50/60 border border-red-200 rounded-lg space-y-1.5">
+                      <span className="text-[11px] font-semibold text-red-700 uppercase tracking-wider block">
+                        LEGAL &amp; REGULATORY FINDING
+                      </span>
+                      <p className="text-xs text-gray-800 leading-relaxed">
+                        {activeCase.relationshipsDetail}
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-emerald-50/50 border border-emerald-200 rounded-lg text-xs text-gray-800 space-y-1 mt-auto">
+                      <span className="font-semibold text-emerald-800 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE</span>
+                      <p className="leading-relaxed">
+                        The raw zoning data is public. Cushman&apos;s defensible moat is verified counterparty history, precedent review files, and institutional advisory judgement.
+                      </p>
+                    </div>
+                  </>
+                ) : isCase3Active && !isCase3Revealed ? (
+                  <>
+                    <div className="p-5 rounded-lg bg-amber-50 border border-amber-300 flex-1 flex flex-col justify-center space-y-2">
+                      <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                        <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" strokeWidth={1.75} />
+                        PENDING RELATIONSHIPS
+                      </div>
+                      <p className="text-xs text-amber-900 leading-relaxed">
+                        Relationship evidence is incomplete. No assemblage path can be confirmed yet.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-lg bg-slate-50 border border-gray-200 space-y-1.5">
+                      <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">
+                        NO COVENANT / COUNTERPARTY FINDING YET
+                      </span>
+                      <p className="text-xs text-gray-700 leading-relaxed">
+                        Pre-1990 zoning lot consolidation and ACRIS prior agreement search not yet completed.
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-emerald-50/50 border border-emerald-200 rounded-lg text-xs text-gray-800 space-y-1 mt-auto">
+                      <span className="font-semibold text-emerald-800 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE (CASE 3)</span>
+                      <p className="leading-relaxed">
+                        Pre-1990 ACRIS microfilm and ZLDA precedent tracking prevents premature advisory outreach on encumbered lots.
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-gray-200">
+                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">Lot Boundary Analysis</span>
+                      <p className="text-gray-800 text-xs leading-relaxed">
+                        {isCase3Active && isCase3Revealed
+                          ? "Prior transfer and restrictive covenant overlap (1988 ZLDA, Liber 1988-P-0442) prevents clean conveyance."
+                          : activeCase.relationshipsSummary}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2.5 flex-1 flex flex-col">
+                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">Contiguous Assemblage Chain</span>
+                      <div className="space-y-2.5 flex-1 flex flex-col">
+                        {activeCase.adjacentLots.map((lot, idx) => (
+                          <div key={idx} className="flex-1 p-3.5 rounded-lg bg-slate-50 border border-gray-200 flex flex-col justify-between gap-2">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-mono font-semibold text-gray-900 text-xs">{lot.lot}</span>
+                              <Badge
+                                variant="outline"
+                                className="min-w-[210px] justify-center text-center px-2.5 py-0.5 text-[10px] font-semibold border-gray-300 bg-white text-gray-800 uppercase shrink-0 whitespace-nowrap"
+                              >
+                                {lot.status}
+                              </Badge>
+                            </div>
+                            <div className="text-xs text-gray-700">
+                              Covenant: <span className="text-gray-900 font-medium">{lot.covenant}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 bg-slate-50 rounded-lg border border-gray-200 space-y-1">
+                      <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">Legal &amp; Regulatory Finding</span>
+                      <p className="text-xs text-gray-800 leading-relaxed">
+                        {isCase3Active && isCase3Revealed
+                          ? "Unresolved boundary encumbrance under 1988 ZLDA, Liber 1988-P-0442. Excess floor area cannot be severed without all parties to the original ZLDA executing a cancellation agreement."
+                          : activeCase.relationshipsDetail}
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 bg-emerald-50/50 border border-emerald-200 rounded-lg text-xs text-gray-800 space-y-1 mt-auto">
+                      <span className="font-semibold text-emerald-800 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE</span>
+                      <p className="leading-relaxed">
+                        {isCase3Active
+                          ? "Pre-1990 ACRIS microfilm and ZLDA precedent tracking prevents premature advisory outreach on encumbered lots."
+                          : "The raw zoning data is public. Cushman's defensible moat is verified counterparty history, precedent review files, and institutional advisory judgement."}
+                      </p>
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* ================= RIGHT COLUMN: FAR CALCULATOR + PANEL 3 (SPECIALIST REVIEW) ================= */}
+          <div className="flex flex-col gap-5">
+            {/* FAR CALCULATOR (OR CODED STARTING CALCULATION) */}
+            <Card className="bg-white border-gray-200 flex flex-col shadow-none">
+              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <Calculator className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                    {selectedCaseId === "case-1" ? "FAR CALCULATOR (STARTING CALCULATION)" : "CODED STARTING CALCULATION"}
+                  </CardTitle>
+                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                    Coded Math
+                  </Badge>
+                </div>
+              </CardHeader>
+
+              <CardContent
+                className="p-5 space-y-3 text-xs"
+                onKeyDown={(e) => {
+                  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+                    e.stopPropagation()
+                  }
+                }}
+              >
+                {selectedCaseId === "case-1" ? (
+                  <div className="space-y-3.5">
+                    <div className="grid grid-cols-12 gap-3 items-end">
+                      <div className="col-span-4">
+                        <label htmlFor="far-lot-area" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                          Lot Area
+                        </label>
+                        <input
+                          id="far-lot-area"
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumInput(calcLotArea)}
+                          onChange={(e) => setCalcLotArea(Math.max(0, parseNumInput(e.target.value)))}
+                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                      </div>
+                      <div className="col-span-3">
+                        <label htmlFor="far-input" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                          FAR
+                        </label>
+                        <input
+                          id="far-input"
+                          type="number"
+                          min={0}
+                          max={24}
+                          step={0.5}
+                          value={calcFar}
+                          onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
+                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                      </div>
+                      <div className="col-span-3">
+                        <label htmlFor="far-built" className="text-xs text-gray-700 block mb-1 font-semibold whitespace-nowrap">
+                          Built Sq Ft
+                        </label>
+                        <input
+                          id="far-built"
+                          type="text"
+                          inputMode="numeric"
+                          value={formatNumInput(calcBuilt)}
+                          onChange={(e) => setCalcBuilt(Math.max(0, parseNumInput(e.target.value)))}
+                          className="w-full bg-white border border-gray-300 rounded-md px-3 py-1.5 text-gray-900 font-mono text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={handleResetFarCalc}
+                          className="w-full h-[34px] border-gray-300 bg-white text-gray-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
+                        >
+                          Reset
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Slider with thumb-aligned Current label */}
+                    <div className="space-y-1.5 pt-1">
+                      <div className="relative h-4">
+                        <span
+                          className="absolute top-0 -translate-x-1/2 text-xs font-mono font-semibold text-emerald-700 whitespace-nowrap"
+                          style={{ left: `${Math.min(90, Math.max(10, sliderPct))}%` }}
+                        >
+                          Current: {calcFar.toFixed(1)}
+                        </span>
+                      </div>
                       <input
-                        id="far-input"
-                        type="number"
+                        aria-label="FAR Slider"
+                        type="range"
                         min={0}
                         max={24}
                         step={0.5}
                         value={calcFar}
-                        onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
-                        className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onChange={(e) => setCalcFar(Number(e.target.value))}
+                        className="w-full accent-emerald-600 cursor-pointer"
                       />
-                    </div>
-                    <div>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={handleResetFarCalc}
-                        className="w-full h-[30px] border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-xs font-semibold cursor-pointer"
-                        title="Reset FAR calculator"
-                      >
-                        Reset
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Slider with thumb-aligned Current label */}
-                  <div className="space-y-1.5 pt-1">
-                    <div className="relative h-4">
-                      <span
-                        className="absolute top-0 -translate-x-1/2 text-[11px] font-mono font-semibold text-blue-400 whitespace-nowrap"
-                        style={{ left: `${Math.min(88, Math.max(12, sliderPct))}%` }}
-                      >
-                        Current: {calcFar.toFixed(1)}
-                      </span>
-                    </div>
-                    <input
-                      aria-label="FAR Slider"
-                      type="range"
-                      min={0}
-                      max={24}
-                      step={0.5}
-                      value={calcFar}
-                      onChange={(e) => setCalcFar(Number(e.target.value))}
-                      className="w-full accent-blue-500 cursor-pointer"
-                    />
-                    <div className="flex justify-between text-[10px] text-slate-400 font-mono">
-                      <span>FAR 0.0</span>
-                      <span>FAR 24.0</span>
-                    </div>
-                  </div>
-
-                  {/* Clean two-line result formula */}
-                  <div className="font-mono text-slate-100 text-xs bg-slate-900 p-2.5 rounded border border-slate-800 space-y-1">
-                    <div>
-                      {calcLotArea.toLocaleString()} × {calcFar.toFixed(1)} = {allowedSqFt.toLocaleString()} allowed
-                    </div>
-                    <div className="font-semibold text-white">
-                      {allowedSqFt.toLocaleString()} − {calcBuilt.toLocaleString()} built = {transferableSqFt.toLocaleString()} sq ft transferable
-                    </div>
-                  </div>
-
-                  {calcFar === 0 && (
-                    <div className="p-2.5 rounded bg-amber-950/50 border border-amber-500/40 text-xs text-amber-200 leading-snug">
-                      At FAR 0.0, maximum allowed zoning floor area is 0 sq ft — no transferable development rights exist under zero FAR (existing built area exceeds 0 allowed).
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="font-mono text-slate-100 text-xs bg-slate-900 p-2.5 rounded border border-slate-800">
-                  {activeCase.lotArea} × {activeCase.baseFar} FAR = {activeCase.sqFt}
-                </div>
-              )}
-
-              <p className="text-xs text-slate-300 leading-relaxed">
-                *{activeCase.calcNote}
-              </p>
-            </div>
-
-            {/* Source Citation & Passage (Case 3 before Reveal shows designed empty state) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Source Citation</span>
-                <span className="text-[11px] font-mono text-slate-300">
-                  {isCase3Active && !isCase3Revealed ? "Adopted Feb 2026" : (isCase3Active ? "Recorded Dec 1988" : activeCase.evidenceDate)}
-                </span>
-              </div>
-              <p className="font-semibold text-slate-100 text-xs leading-snug">
-                {isCase3Active && !isCase3Revealed
-                  ? "Adopted Zoning Text Amendment (C6-4M Historic District Boundary)"
-                  : (isCase3Active ? "1988 ZLDA, Liber 1988-P-0442 (Fictional agreement - demo only)" : activeCase.evidenceDoc)}
-              </p>
-
-              {isCase3Active && !isCase3Revealed ? (
-                <div className="p-3.5 bg-amber-950/30 border border-amber-500/40 rounded-lg space-y-1.5">
-                  <div className="flex items-center gap-2 text-amber-300 font-semibold text-xs">
-                    <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" strokeWidth={1.75} />
-                    No verified passage yet
-                  </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    No verified passage available for this case (prior agreement search not yet run).
-                  </p>
-                </div>
-              ) : (
-                <div className="p-3 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 text-xs leading-relaxed">
-                  <div className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider mb-1">
-                    Source Passage
-                  </div>
-                  <p>&ldquo;{activeCase.evidencePassage}&rdquo;</p>
-                </div>
-              )}
-
-              {isCase3Active && isCase3Revealed && (
-                <div className="p-2.5 bg-amber-950/40 border border-amber-500/30 rounded text-xs text-amber-200">
-                  <span className="font-semibold block uppercase text-[10px]">Fictional agreement - demo only</span>
-                  Do not attach a fictional restriction to an identifiable real property as if it were factual.
-                </div>
-              )}
-            </div>
-
-            {/* Search Scope & Checklist */}
-            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-2 mt-auto">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                Search Scope &amp; Records Checklist
-              </span>
-              <p className="text-xs text-slate-400">
-                Scope: {activeCase.searchScope}
-              </p>
-              <ul className="space-y-1">
-                {(isCase3Active && !isCase3Revealed
-                  ? [
-                      "Prior agreement search: not yet run",
-                      "ACRIS pre-1990 microfilm index: Pending",
-                      "Title Insurance Exceptions Schedule B: Pending",
-                    ]
-                  : isCase3Active && isCase3Revealed
-                  ? [
-                      "PRIOR RESTRICTION DISCOVERED: 1988 ZLDA, Liber 1988-P-0442",
-                      "Unresolved zoning-lot boundary and cross-lot light & air easements",
-                    ]
-                  : activeCase.missingRecordsChecklist
-                ).map((item, i) => (
-                  <li key={i} className="flex items-start gap-1.5 text-xs text-slate-200">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-blue-400 mt-0.5 shrink-0" strokeWidth={1.75} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-[11px] text-slate-400 pt-1.5 border-t border-slate-800">
-                &ldquo;No agreement found does not mean none exists.&rdquo;
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* ================= PANEL 2: RELATIONSHIPS ================= */}
-        <Card className="h-full bg-slate-900 border-slate-800 flex flex-col">
-          <CardHeader className="pb-3 border-b border-slate-800">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">Panel 2</span>
-              <Layers className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
-            </div>
-            <CardTitle className="text-base font-bold text-white uppercase tracking-tight">
-              Relationships &amp; Lots
-            </CardTitle>
-            <CardDescription className="text-xs text-slate-400">
-              Boundary graph, covenants, and counterparty continuity
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="p-4 space-y-4 flex-1 flex flex-col text-xs">
-            {selectedCaseId === "case-2" ? (
-              /* Case 2 Designed Empty State filling panel height */
-              <>
-                <div className="p-4 rounded-lg bg-red-950/30 border border-red-500/40 flex-1 flex flex-col justify-center space-y-2">
-                  <div className="flex items-center gap-2 text-red-400 font-bold text-xs uppercase tracking-wider">
-                    <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                    NO ASSEMBLAGE PATH / ALTERATION DOES NOT CREATE TDR
-                  </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    {activeCase.relationshipsSummary}
-                  </p>
-                </div>
-
-                <div className="p-3.5 bg-red-950/20 border border-red-500/30 rounded-lg space-y-1.5 flex-1 flex flex-col justify-center">
-                  <span className="text-[11px] font-semibold text-red-400 uppercase tracking-wider block">
-                    LEGAL &amp; REGULATORY FINDING
-                  </span>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    {activeCase.relationshipsDetail}
-                  </p>
-                </div>
-
-                <div className="p-3.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-300 space-y-1 mt-auto">
-                  <span className="font-semibold text-blue-400 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE</span>
-                  <p className="leading-relaxed">
-                    The raw zoning data is public. Cushman&apos;s defensible moat is verified counterparty history, precedent review files, and institutional advisory judgement.
-                  </p>
-                </div>
-              </>
-            ) : isCase3Active && !isCase3Revealed ? (
-              /* Case 3 Before Reveal Designed Pending States */
-              <>
-                <div className="p-4 rounded-lg bg-amber-950/30 border border-amber-500/40 flex-1 flex flex-col justify-center space-y-2">
-                  <div className="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
-                    <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" strokeWidth={1.75} />
-                    PENDING RELATIONSHIPS
-                  </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Relationship evidence is incomplete. No assemblage path can be confirmed yet.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-lg bg-slate-950 border border-slate-800 flex-1 flex flex-col justify-center space-y-2">
-                  <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider block">
-                    NO COVENANT / COUNTERPARTY FINDING YET
-                  </span>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Pre-1990 zoning lot consolidation and ACRIS prior agreement search not yet completed.
-                  </p>
-                </div>
-
-                <div className="p-3.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-300 space-y-1 mt-auto">
-                  <span className="font-semibold text-blue-400 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE (CASE 3)</span>
-                  <p className="leading-relaxed">
-                    Pre-1990 ACRIS microfilm and ZLDA precedent tracking prevents premature advisory outreach on encumbered lots.
-                  </p>
-                </div>
-              </>
-            ) : (
-              /* Case 1 or Case 3 Revealed: 3 Equal-Height Lot Cards */
-              <>
-                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">Lot Boundary Analysis</span>
-                  <p className="text-slate-200 text-xs leading-relaxed">
-                    {isCase3Active && isCase3Revealed
-                      ? "Prior transfer and restrictive covenant overlap (1988 ZLDA, Liber 1988-P-0442) prevents clean conveyance."
-                      : activeCase.relationshipsSummary}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 flex-1 flex flex-col">
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Contiguous Assemblage Chain</span>
-                  <div className="space-y-2.5 flex-1 flex flex-col">
-                    {activeCase.adjacentLots.map((lot, idx) => (
-                      <div key={idx} className="flex-1 p-3 rounded-lg bg-slate-950 border border-slate-800 flex flex-col justify-between gap-2">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="font-mono font-semibold text-white text-xs">{lot.lot}</span>
-                          <Badge
-                            variant="outline"
-                            className="px-2 py-0.5 text-[9px] font-semibold border-slate-700 bg-slate-900 text-slate-200 uppercase shrink-0 whitespace-nowrap"
-                          >
-                            {lot.status}
-                          </Badge>
-                        </div>
-                        <div className="text-xs text-slate-300">
-                          Covenant: <span className="text-slate-100 font-medium">{lot.covenant}</span>
-                        </div>
+                      <div className="flex justify-between text-[11px] text-gray-500 font-mono">
+                        <span>FAR 0.0</span>
+                        <span>FAR 24.0</span>
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Two separate lines, one type style */}
+                    <div className="font-mono text-gray-900 text-sm bg-emerald-50/70 p-3 rounded-md border border-emerald-200 space-y-1">
+                      <div>
+                        {calcLotArea.toLocaleString()} × {calcFar.toFixed(1)} = {allowedSqFt.toLocaleString()} allowed
+                      </div>
+                      <div className="font-bold text-gray-900">
+                        {allowedSqFt.toLocaleString()} − {calcBuilt.toLocaleString()} built = {transferableSqFt.toLocaleString()} sq ft transferable
+                      </div>
+                    </div>
+
+                    {calcFar === 0 && (
+                      <div className="p-3 rounded-md bg-amber-50 border border-amber-300 text-xs text-amber-900 leading-snug">
+                        At FAR 0.0, maximum allowed zoning floor area is 0 sq ft — no transferable development rights exist under zero FAR (existing built area exceeds 0 allowed).
+                      </div>
+                    )}
                   </div>
-                </div>
-
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Legal &amp; Regulatory Finding</span>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    {isCase3Active && isCase3Revealed
-                      ? "Unresolved boundary encumbrance under 1988 ZLDA, Liber 1988-P-0442. Excess floor area cannot be severed without all parties to the original ZLDA executing a cancellation agreement."
-                      : activeCase.relationshipsDetail}
-                  </p>
-                </div>
-
-                <div className="p-3 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-300 space-y-1 mt-auto">
-                  <span className="font-semibold text-blue-400 uppercase tracking-wider block text-[11px]">DESK ADVANTAGE</span>
-                  <p className="leading-relaxed">
-                    {isCase3Active
-                      ? "Pre-1990 ACRIS microfilm and ZLDA precedent tracking prevents premature advisory outreach on encumbered lots."
-                      : "The raw zoning data is public. Cushman's defensible moat is verified counterparty history, precedent review files, and institutional advisory judgement."}
-                  </p>
-                </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* ================= PANEL 3: DECISION ================= */}
-        <Card className="h-full bg-slate-900 border-slate-800 flex flex-col">
-          <CardHeader className="pb-3 border-b border-slate-800">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">Panel 3</span>
-              <ShieldCheck className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
-            </div>
-            <CardTitle className="text-base font-bold text-white uppercase tracking-tight">
-              Specialist Review
-            </CardTitle>
-            <CardDescription className="text-xs text-slate-400">
-              Provisional gate ➔ Specialist review ➔ Versioned packet
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="p-4 space-y-4 flex-1 flex flex-col text-xs">
-            <div className="space-y-2">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Decision State</span>
-              
-              {greenBlockedByMissingField ? (
-                <div className="p-4 rounded-lg bg-amber-950/60 border border-amber-500/50 text-amber-200 space-y-1.5">
-                  <div className="flex items-center gap-2 font-bold text-sm uppercase">
-                    <AlertTriangle className="h-5 w-5 text-amber-400" strokeWidth={1.75} />
-                    Blocked: Missing Material Field
-                  </div>
-                  <p className="text-xs leading-relaxed">
-                    Green is not allowed when a material extraction field is missing.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  {currentStatus === "green" && (
-                    <div className="p-4 rounded-lg bg-emerald-950/50 border border-emerald-500/50 text-emerald-200 space-y-1.5">
-                      <div className="flex items-center gap-2 font-bold text-sm uppercase text-emerald-300">
-                        <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" strokeWidth={1.75} />
-                        Green: Pursue Preliminary Discussions
-                      </div>
-                      <p className="text-xs leading-relaxed">
-                        {activeCase.decisionNote}
-                      </p>
-                    </div>
-                  )}
-
-                  {currentStatus === "red" && (
-                    <div className="p-5 rounded-lg bg-red-950/75 border-2 border-red-500 text-red-100 space-y-2 shadow-lg">
-                      <div className="flex items-center gap-2.5 font-extrabold text-base uppercase tracking-tight text-red-300">
-                        <XCircle className="h-6 w-6 text-red-400 shrink-0" strokeWidth={2} />
-                        RED: STOP THIS ROUTE
-                      </div>
-                      <p className="text-xs leading-relaxed text-red-100">
-                        {activeCase.decisionNote}
-                      </p>
-                    </div>
-                  )}
-
-                  {currentStatus === "amber" && (
-                    <div className="p-4 rounded-lg bg-amber-950/60 border border-amber-500/60 text-amber-100 space-y-1.5">
-                      <div className="flex items-center gap-2 font-bold text-sm uppercase text-amber-300">
-                        <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" strokeWidth={1.75} />
-                        AMBER: ROUTE TO SPECIALIST
-                      </div>
-                      <p className="text-xs leading-relaxed">
-                        Withheld - pending evidence. {activeCase.decisionNote}
-                      </p>
-                    </div>
-                  )}
-
-                  {currentStatus === "provisional-green" && (
-                    <div className="p-4 rounded-lg bg-amber-950/40 border border-amber-500/40 text-amber-100 space-y-1.5">
-                      <div className="flex items-center gap-2 font-bold text-sm uppercase text-amber-300">
-                        <HelpCircle className="h-5 w-5 text-amber-400 shrink-0" strokeWidth={1.75} />
-                        AMBER: ROUTE TO SPECIALIST
-                      </div>
-                      <p className="text-xs leading-relaxed text-slate-200">
-                        Withheld - pending evidence. Automated extraction preliminary stage; no dollar unlock is released until specialist review is complete.
-                      </p>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            {isCase3Active && (
-              <div className="p-3.5 bg-amber-950/30 border border-amber-500/40 rounded-lg space-y-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Prior Agreement Search
-                </span>
-                <p className="text-xs text-slate-200">
-                  {isCase3Revealed
-                    ? "1988 ZLDA, Liber 1988-P-0442 uncovered in ACRIS archive:"
-                    : "Click to run prior agreement search in ACRIS archive:"}
-                </p>
-                <Button
-                  onClick={() => setIsCase3Revealed(!isCase3Revealed)}
-                  className={`w-full font-semibold text-xs uppercase tracking-wider py-2 cursor-pointer ${
-                    isCase3Revealed
-                      ? "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40"
-                      : "bg-blue-600 hover:bg-blue-500 text-white"
-                  }`}
-                >
-                  {isCase3Revealed ? "Reset to Provisional State" : "Reveal Prior Agreement"}
-                </Button>
-              </div>
-            )}
-
-            {/* AI vs Specialist Audit Trail (Single Reviewed by line) */}
-            <div className="p-3.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-400 uppercase tracking-wider">
-                <Clock className="h-3.5 w-3.5" strokeWidth={1.75} /> AI vs. Specialist Audit Trail
-              </div>
-              <p className="text-xs text-slate-300 border-b border-slate-800 pb-2">
-                AI suggests, specialist decides. No Green is released without specialist review.
-              </p>
-              <ol className="space-y-2 text-xs leading-relaxed">
-                <li className="text-slate-200">
-                  <span className="font-mono text-slate-400 mr-1.5">[10:14:02]</span>
-                  AI suggested: {activeCase.aiSuggestion}
-                </li>
-                {isCase3Active && isCase3Revealed ? (
-                  <>
-                    <li className="text-amber-300 font-medium">
-                      <span className="font-mono text-slate-400 mr-1.5">[10:14:48]</span>
-                      Specialist found: prior agreement, 1988 ZLDA
-                    </li>
-                    <li className="text-amber-200 font-semibold">
-                      <span className="font-mono text-slate-400 mr-1.5">[10:15:10]</span>
-                      Specialist decided: Amber, get specific additional evidence
-                    </li>
-                    <li className="text-slate-300">
-                      Internal provisional estimate: <span className="font-mono">$38.0M</span>, not released, not a valuation, pending evidence.
-                    </li>
-                  </>
                 ) : (
-                  <>
-                    <li className="text-slate-200">
-                      <span className="font-mono text-slate-400 mr-1.5">[10:14:48]</span>
-                      Specialist checked: {activeCase.specialistCheck}
-                    </li>
-                    <li className="text-white font-semibold">
-                      <span className="font-mono text-slate-400 mr-1.5">[10:15:10]</span>
-                      Specialist decided: {isCase3Active ? "Provisional - awaiting prior agreement search" : activeCase.specialistDecision}
-                    </li>
-                  </>
+                  <div className="font-mono text-gray-900 text-sm bg-slate-50 p-3 rounded-md border border-gray-200">
+                    {activeCase.lotArea} × {activeCase.baseFar} FAR = {activeCase.sqFt}
+                  </div>
                 )}
-                <li className="text-blue-300 font-semibold pt-2 border-t border-slate-800">
-                  <span className="font-mono text-slate-400 mr-1.5">[10:15:12]</span>
-                  {activeCase.reviewer}
-                </li>
-              </ol>
-            </div>
 
-            {/* Tight 2-Item Next Required Actions Checklist */}
-            <div className="p-3.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2 mt-auto">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                NEXT REQUIRED ACTIONS CHECKLIST
-              </span>
-              <ul className="space-y-1.5">
-                {(isCase3Active && !isCase3Revealed
-                  ? [
-                      { text: "Run prior agreement search in ACRIS pre-1990 archive", done: false },
-                      { text: "Order commercial title search and survey inspection", done: false },
-                    ]
-                  : activeCase.nextActions
-                ).map((action, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-slate-200">
-                    <input
-                      type="checkbox"
-                      checked={action.done}
-                      readOnly
-                      className="mt-0.5 rounded border-slate-700 bg-slate-900 text-blue-500 pointer-events-none"
-                    />
-                    <span className={action.done ? "line-through text-slate-400" : "font-medium"}>
-                      {action.text}
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  *{activeCase.calcNote}
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* PANEL 3: SPECIALIST REVIEW */}
+            <Card className="flex-1 bg-white border-gray-200 flex flex-col shadow-none">
+              <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                    SPECIALIST REVIEW
+                  </CardTitle>
+                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                    Panel 3
+                  </Badge>
+                </div>
+                <CardDescription className="text-xs text-gray-500">
+                  Provisional gate ➔ Specialist review ➔ Versioned packet
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent className="p-5 space-y-4 flex-1 flex flex-col text-xs">
+                <div className="space-y-2">
+                  <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">Decision State</span>
+
+                  {greenBlockedByMissingField ? (
+                    <div className="p-4 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 space-y-1.5">
+                      <div className="flex items-center gap-2 font-bold text-sm uppercase">
+                        <AlertTriangle className="h-5 w-5 text-amber-600" strokeWidth={1.75} />
+                        Blocked: Missing Material Field
+                      </div>
+                      <p className="text-xs leading-relaxed">
+                        Green is not allowed when a material extraction field is missing.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      {currentStatus === "green" && (
+                        <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 space-y-1.5">
+                          <div className="flex items-center gap-2 font-bold text-sm uppercase text-emerald-800">
+                            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" strokeWidth={1.75} />
+                            GREEN: PURSUE PRELIMINARY DISCUSSIONS
+                          </div>
+                          <p className="text-xs leading-relaxed text-emerald-900">
+                            {activeCase.decisionNote}
+                          </p>
+                        </div>
+                      )}
+
+                      {currentStatus === "red" && (
+                        <div className="p-5 rounded-lg bg-red-50 border-2 border-red-500 text-red-900 space-y-2">
+                          <div className="flex items-center gap-2.5 font-extrabold text-base uppercase tracking-tight text-red-700 whitespace-nowrap">
+                            <XCircle className="h-6 w-6 text-red-600 shrink-0" strokeWidth={2} />
+                            RED: STOP THIS ROUTE
+                          </div>
+                          <p className="text-xs leading-relaxed text-red-900">
+                            {activeCase.decisionNote}
+                          </p>
+                        </div>
+                      )}
+
+                      {currentStatus === "amber" && (
+                        <div className="p-4 rounded-lg bg-amber-50 border border-amber-400 text-amber-900 space-y-1.5">
+                          <div className="flex items-center gap-2 font-bold text-sm uppercase text-amber-900">
+                            <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" strokeWidth={1.75} />
+                            AMBER: ROUTE TO SPECIALIST
+                          </div>
+                          <p className="text-xs leading-relaxed">
+                            Withheld - pending evidence. {activeCase.decisionNote}
+                          </p>
+                        </div>
+                      )}
+
+                      {currentStatus === "provisional-green" && (
+                        <div className="p-4 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 space-y-1.5">
+                          <div className="flex items-center gap-2 font-bold text-sm uppercase text-amber-900">
+                            <HelpCircle className="h-5 w-5 text-amber-600 shrink-0" strokeWidth={1.75} />
+                            AMBER: ROUTE TO SPECIALIST
+                          </div>
+                          <p className="text-xs leading-relaxed">
+                            Withheld - pending evidence. Automated extraction preliminary stage; no dollar unlock is released until specialist review is complete.
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+
+                {isCase3Active && (
+                  <div className="p-4 bg-amber-50/70 border border-amber-300 rounded-lg space-y-2.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-900 block">
+                      Prior Agreement Search
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
+                    <p className="text-xs text-gray-800">
+                      {isCase3Revealed
+                        ? "1988 ZLDA, Liber 1988-P-0442 uncovered in ACRIS archive:"
+                        : "Click to run prior agreement search in ACRIS archive:"}
+                    </p>
+                    <Button
+                      onClick={() => setIsCase3Revealed(!isCase3Revealed)}
+                      className={`w-full font-semibold text-xs uppercase tracking-wider py-2 cursor-pointer ${
+                        isCase3Revealed
+                          ? "bg-white hover:bg-slate-50 text-amber-900 border border-amber-400"
+                          : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                      }`}
+                    >
+                      {isCase3Revealed ? "Reset to Provisional State" : "Reveal Prior Agreement"}
+                    </Button>
+                  </div>
+                )}
 
-        {/* ================= PANEL 4: VISUALIZATION ================= */}
-        <Card className="h-full bg-slate-900 border-slate-800 flex flex-col">
-          <CardHeader className="pb-3 border-b border-slate-800">
+                {/* AI vs Specialist Audit Trail (Single Reviewed by line) */}
+                <div className="p-4 bg-slate-50 rounded-lg border border-gray-200 space-y-2.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
+                    <Clock className="h-3.5 w-3.5" strokeWidth={1.75} /> AI vs. Specialist Audit Trail
+                  </div>
+                  <p className="text-xs text-gray-600 border-b border-gray-200 pb-2">
+                    AI suggests, specialist decides. No Green is released without specialist review.
+                  </p>
+                  <ol className="space-y-2 text-xs leading-relaxed">
+                    <li className="text-gray-800">
+                      <span className="font-mono text-gray-500 mr-1.5">[10:14:02]</span>
+                      AI suggested: {activeCase.aiSuggestion}
+                    </li>
+                    {isCase3Active && isCase3Revealed ? (
+                      <>
+                        <li className="text-amber-900 font-semibold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:14:48]</span>
+                          Specialist found: prior agreement, 1988 ZLDA
+                        </li>
+                        <li className="text-amber-900 font-bold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:15:10]</span>
+                          Specialist decided: Amber, get specific additional evidence
+                        </li>
+                        <li className="text-gray-700">
+                          Internal provisional estimate: <span className="font-mono">$38.0M</span>, not released, not a valuation, pending evidence.
+                        </li>
+                      </>
+                    ) : (
+                      <>
+                        <li className="text-gray-800">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:14:48]</span>
+                          Specialist checked: {activeCase.specialistCheck}
+                        </li>
+                        <li className="text-gray-900 font-semibold">
+                          <span className="font-mono text-gray-500 mr-1.5">[10:15:10]</span>
+                          Specialist decided: {isCase3Active ? "Provisional - awaiting prior agreement search" : activeCase.specialistDecision}
+                        </li>
+                      </>
+                    )}
+                    <li className="text-emerald-800 font-semibold pt-2 border-t border-gray-200">
+                      <span className="font-mono text-gray-500 mr-1.5">[10:15:12]</span>
+                      {activeCase.reviewer}
+                    </li>
+                  </ol>
+                </div>
+
+                {/* Tight 2-Item Next Required Actions Checklist */}
+                <div className="p-4 bg-slate-50 rounded-lg border border-gray-200 space-y-2 mt-auto">
+                  <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+                    NEXT REQUIRED ACTIONS CHECKLIST
+                  </span>
+                  <ul className="space-y-1.5">
+                    {(isCase3Active && !isCase3Revealed
+                      ? [
+                          { text: "Run prior agreement search in ACRIS pre-1990 archive", done: false },
+                          { text: "Order commercial title search and survey inspection", done: false },
+                        ]
+                      : activeCase.nextActions
+                    ).map((action, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-gray-800">
+                        <input
+                          type="checkbox"
+                          checked={action.done}
+                          readOnly
+                          className="mt-0.5 rounded border-gray-300 text-emerald-600 pointer-events-none"
+                        />
+                        <span className={action.done ? "line-through text-gray-400" : "font-medium"}>
+                          {action.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* ================= PANEL 4: FULL-WIDTH 3D MASSING & COMPS ================= */}
+        <Card className="bg-white border-gray-200 shadow-none print:hidden">
+          <CardHeader className="pb-3 pt-4 px-5 border-b border-gray-200">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-400">Panel 4</span>
-              <Building2 className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
+              <CardTitle className="text-sm font-bold text-gray-900 uppercase tracking-tight whitespace-nowrap flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+                3D MASSING &amp; COMPS
+              </CardTitle>
+              <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold">
+                Panel 4
+              </Badge>
             </div>
-            <CardTitle className="text-base font-bold text-white uppercase tracking-tight">
-              3D Massing &amp; Comps
-            </CardTitle>
-            <CardDescription className="text-xs text-slate-400">
-              Conditional illustration &amp; cross-case valuation chart
+            <CardDescription className="text-xs text-gray-500">
+              Conditional illustration &amp; cross-case valuation comparison
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="p-4 space-y-4 flex-1 flex flex-col text-xs">
-            {/* Conditional 3D Isometric-Style Massing Diagram */}
-            <div className="rounded-lg border border-slate-800 bg-slate-950 p-4 flex flex-col items-center justify-between gap-3">
-              <span className="text-[11px] font-medium text-slate-400 self-start">
+          <CardContent className="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Left: Massing Diagram + Callout */}
+            <div className="rounded-lg border border-gray-200 bg-slate-50 p-5 flex flex-col items-center justify-between gap-4">
+              <span className="text-xs font-medium text-gray-600 self-start">
                 Conditional illustration - not an approved design
               </span>
 
-              {/* Isometric Stepped Massing SVG */}
-              <div className="flex items-end justify-center gap-6 py-2">
-                <div className="flex flex-col items-center gap-1.5">
-                  <svg width="72" height="84" viewBox="0 0 72 84" aria-label="Existing Base Massing">
-                    <polygon points="36,12 64,26 36,40 8,26" fill="#64748B" stroke="#94A3B8" strokeWidth="1" />
-                    <polygon points="8,26 36,40 36,78 8,64" fill="#475569" stroke="#64748B" strokeWidth="1" />
-                    <polygon points="36,40 64,26 64,64 36,78" fill="#334155" stroke="#64748B" strokeWidth="1" />
-                  </svg>
-                  <span className="text-[11px] font-medium text-slate-300">Existing Base</span>
+              {currentStatus === "red" ? (
+                /* Case 2: Flat grey bar for $0 case, clearly labeled */
+                <div className="flex flex-col items-center gap-3 py-4 w-full">
+                  <div className="w-40 h-14 rounded bg-gray-300 border border-gray-400 flex items-center justify-center">
+                    <span className="text-xs font-semibold text-gray-800">Existing Base (No Extra FAR)</span>
+                  </div>
+                  <span className="text-xs text-gray-600">Flat 2D baseline — DOB Alt-1 creates $0 transferable air rights</span>
                 </div>
+              ) : (
+                <div className="flex items-end justify-center gap-10 py-2">
+                  <div className="flex flex-col items-center gap-2">
+                    <svg width="96" height="104" viewBox="0 0 96 104" aria-label="Existing Base Massing">
+                      <polygon points="48,14 86,32 48,50 10,32" fill="#9CA3AF" stroke="#6B7280" strokeWidth="1.2" />
+                      <polygon points="10,32 48,50 48,96 10,78" fill="#6B7280" stroke="#4B5563" strokeWidth="1.2" />
+                      <polygon points="48,50 86,32 86,78 48,96" fill="#4B5563" stroke="#374151" strokeWidth="1.2" />
+                    </svg>
+                    <span className="text-xs font-semibold text-gray-700">Existing Base</span>
+                  </div>
 
-                <div className="flex flex-col items-center gap-1.5">
-                  {currentStatus === "green" ? (
-                    <>
-                      <svg width="72" height="112" viewBox="0 0 72 112" aria-label="FAR Bonus Massing">
-                        <polygon points="36,8 64,22 36,36 8,22" fill="#FBBF24" stroke="#FDE68A" strokeWidth="1" />
-                        <polygon points="8,22 36,36 36,70 8,56" fill="#D97706" stroke="#FBBF24" strokeWidth="1" />
-                        <polygon points="36,36 64,22 64,56 36,70" fill="#B45309" stroke="#FBBF24" strokeWidth="1" />
-                        <polygon points="8,56 36,70 36,104 8,90" fill="#475569" stroke="#64748B" strokeWidth="1" />
-                        <polygon points="36,70 64,56 64,90 36,104" fill="#334155" stroke="#64748B" strokeWidth="1" />
-                      </svg>
-                      <span className="text-[11px] font-semibold text-amber-300 uppercase">+FAR BONUS</span>
-                    </>
-                  ) : currentStatus === "red" ? (
-                    <>
-                      <svg width="72" height="84" viewBox="0 0 72 84" aria-label="Blocked Massing">
-                        <polygon points="36,12 64,26 36,40 8,26" fill="#334155" stroke="#EF4444" strokeWidth="1" strokeDasharray="3 2" />
-                        <polygon points="8,26 36,40 36,78 8,64" fill="#1E293B" stroke="#475569" strokeWidth="1" />
-                        <polygon points="36,40 64,26 64,64 36,78" fill="#0F172A" stroke="#475569" strokeWidth="1" />
-                      </svg>
-                      <span className="text-[11px] font-semibold text-red-400 uppercase">No TDR</span>
-                    </>
-                  ) : (
-                    <>
-                      <svg width="72" height="96" viewBox="0 0 72 96" aria-label="Withheld Massing">
-                        <polygon points="36,10 64,24 36,38 8,24" fill="#475569" stroke="#F59E0B" strokeWidth="1" strokeDasharray="3 2" />
-                        <polygon points="8,24 36,38 36,88 8,74" fill="#334155" stroke="#F59E0B" strokeWidth="1" strokeDasharray="3 2" />
-                        <polygon points="36,38 64,24 64,74 36,88" fill="#1E293B" stroke="#F59E0B" strokeWidth="1" strokeDasharray="3 2" />
-                      </svg>
-                      <span className="text-[11px] font-semibold text-amber-300 uppercase">Pending Check</span>
-                    </>
-                  )}
+                  <div className="flex flex-col items-center gap-2">
+                    {currentStatus === "green" ? (
+                      <>
+                        <svg width="96" height="136" viewBox="0 0 96 136" aria-label="FAR Bonus Massing">
+                          <polygon points="48,10 86,28 48,46 10,28" fill="#34D399" stroke="#059669" strokeWidth="1.2" />
+                          <polygon points="10,28 48,46 48,84 10,66" fill="#10B981" stroke="#059669" strokeWidth="1.2" />
+                          <polygon points="48,46 86,28 86,66 48,84" fill="#059669" stroke="#047857" strokeWidth="1.2" />
+                          <polygon points="10,66 48,84 48,126 10,108" fill="#6B7280" stroke="#4B5563" strokeWidth="1.2" />
+                          <polygon points="48,84 86,66 86,108 48,126" fill="#4B5563" stroke="#374151" strokeWidth="1.2" />
+                        </svg>
+                        <span className="text-xs font-bold text-emerald-700 uppercase">+FAR BONUS</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg width="96" height="118" viewBox="0 0 96 118" aria-label="Pending Check Massing">
+                          <polygon points="48,10 86,28 48,46 10,28" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                          <polygon points="10,28 48,46 48,108 10,90" fill="#FDE68A" fillOpacity="0.45" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                          <polygon points="48,46 86,28 86,90 48,108" fill="#FCD34D" fillOpacity="0.35" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 3" />
+                        </svg>
+                        <span className="text-xs font-bold text-amber-800 uppercase">PENDING CHECK</span>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Callout Box */}
               {currentStatus === "green" && (
-                <div className="w-full p-2.5 rounded bg-emerald-950/50 border border-emerald-500/40 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 block">
+                <div className="w-full p-3 rounded-md bg-emerald-50 border border-emerald-300 text-center">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800 block">
                     Estimated Value Unlock
                   </span>
-                  <span className="text-xl font-bold font-mono text-emerald-400">{activeCase.potentialUnlock}</span>
+                  <span className="text-2xl font-bold font-mono text-emerald-700">{activeCase.potentialUnlock}</span>
                 </div>
               )}
 
               {currentStatus === "red" && (
-                <div className="w-full p-3 rounded bg-red-950/60 border border-red-500 text-center">
-                  <span className="text-sm font-bold font-mono text-red-200 block">
+                <div className="w-full p-3.5 rounded-md bg-red-50 border-2 border-red-500 text-center">
+                  <span className="text-sm font-bold font-mono text-red-700 block">
                     $0 (Corrected from $22.5M)
                   </span>
                 </div>
               )}
 
               {currentStatus === "amber" && (
-                <div className="w-full p-3 rounded bg-amber-950/50 border border-amber-500/60 text-center space-y-0.5">
-                  <span className="text-xs font-bold text-amber-300 uppercase block">
+                <div className="w-full p-3.5 rounded-md bg-amber-50 border border-amber-400 text-center space-y-0.5">
+                  <span className="text-xs font-bold text-amber-900 uppercase block">
                     WITHHELD — PENDING EVIDENCE
                   </span>
-                  <span className="text-[11px] text-slate-200 block">
+                  <span className="text-xs text-amber-800 block">
                     No dollar unlock is released until evidence is captured
                   </span>
                 </div>
               )}
 
               {currentStatus === "provisional-green" && (
-                <div className="w-full p-3 rounded bg-amber-950/40 border border-amber-500/40 text-center">
-                  <span className="text-xs font-bold text-amber-300 uppercase block">
+                <div className="w-full p-3.5 rounded-md bg-amber-50 border border-amber-300 text-center">
+                  <span className="text-xs font-bold text-amber-900 uppercase block">
                     PROVISIONAL - NO DOLLAR UNLOCK RELEASED
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Valuation Comparison Chart with Legend ABOVE and Value Labels ON Bars */}
-            <div className="p-3.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2 flex-1 flex flex-col">
-              <div className="flex justify-between items-center">
-                <span className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">
+            {/* Right: Valuation Comparison Chart */}
+            <div className="p-5 bg-slate-50 rounded-lg border border-gray-200 space-y-3 flex flex-col">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
                   Valuation Comparison ($M)
+                </span>
+                <span className="text-xs text-gray-600 font-medium">
+                  Case 1: <span className="font-mono font-semibold text-emerald-700">$45M</span>, Case 2: <span className="font-mono font-semibold text-red-600">$0</span>, Case 3: <span className="font-mono font-semibold text-amber-700">Withheld</span>
                 </span>
               </div>
 
-              {/* Legend ABOVE chart */}
-              <div className="text-[11px] text-slate-300 font-medium pb-1 border-b border-slate-800">
-                Case 1: <span className="font-mono text-emerald-400">$45M</span>, Case 2: <span className="font-mono text-red-400">$0</span>, Case 3: <span className="font-mono text-amber-400">Withheld</span>
-              </div>
-
-              <div className="h-48 w-full flex-1">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={COMPARISON_CHART_DATA} margin={{ top: 20, right: 12, left: -12, bottom: 8 }}>
+              <div className="h-60 w-full flex-1">
+                <ResponsiveContainer width="100%" height="100%" minWidth={240} minHeight={200}>
+                  <BarChart data={COMPARISON_CHART_DATA} margin={{ top: 24, right: 24, left: 4, bottom: 10 }}>
                     <defs>
-                      <pattern id="withheldHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                        <rect width="6" height="6" fill="#334155" />
-                        <line x1="0" y1="0" x2="0" y2="6" stroke="#F59E0B" strokeWidth="2" />
+                      <pattern id="withheldHatchLight" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                        <rect width="6" height="6" fill="#E5E7EB" />
+                        <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" strokeWidth="2" />
                       </pattern>
                     </defs>
-                    <XAxis dataKey="name" tick={{ fill: '#CBD5E1', fontSize: 11 }} />
-                    <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} unit="M" domain={[0, 55]} />
+                    <XAxis dataKey="name" tick={{ fill: '#374151', fontSize: 12 }} />
+                    <YAxis width={44} tick={{ fill: '#6B7280', fontSize: 11 }} unit="M" domain={[0, 60]} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', color: '#F8FAFC', fontSize: '12px' }}
+                      contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E5E7EB', color: '#111827', fontSize: '12px' }}
                       formatter={(_val: unknown, _name: unknown, item: { payload?: { label?: string } }) => [item?.payload?.label ?? "", "Valuation Unlock"]}
                     />
-                    <Bar dataKey="visualValue" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="visualValue" radius={[4, 4, 0, 0]} maxBarSize={72}>
                       {COMPARISON_CHART_DATA.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.fill} />
                       ))}
-                      <LabelList dataKey="label" position="top" fill="#E2E8F0" fontSize={11} fontWeight={600} />
+                      <LabelList dataKey="label" position="top" fill="#111827" fontSize={12} fontWeight={600} />
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
@@ -1424,17 +1438,15 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             </div>
           </CardContent>
         </Card>
-      </div>
 
-      {/* ================= BACKUP STILLS SECTION (OFFLINE CLASSROOM BACKUP) ================= */}
-      <div className="px-5 pb-6 pt-1">
-        <div className="rounded-lg border border-slate-800 bg-slate-950 p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        {/* ================= BACKUP STILLS SECTION (OFFLINE CLASSROOM BACKUP) ================= */}
+        <div className="rounded-lg border border-gray-200 bg-white p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-gray-900">
                 Backup Stills (Offline Classroom Fallback)
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-gray-500 mt-0.5">
                 Self-contained 4-panel snapshots of all 3 cases if classroom Wi-Fi fails.
               </p>
             </div>
@@ -1442,7 +1454,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               size="sm"
               variant="outline"
               onClick={() => window.print()}
-              className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-xs font-semibold gap-1.5 shrink-0 print:hidden cursor-pointer"
+              className="border-gray-300 bg-white text-gray-800 hover:bg-slate-50 text-xs font-semibold gap-1.5 shrink-0 print:hidden cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
               Download stills (Print to PDF)
@@ -1453,28 +1465,28 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             {/* Still 1 */}
             <div
               onClick={() => handleCaseChange("case-1")}
-              className="h-full rounded-lg border border-emerald-500/35 bg-slate-900 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-emerald-400 transition-colors"
+              className="h-full rounded-lg border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-emerald-400 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-emerald-400 uppercase whitespace-nowrap">Case 1 - Green, $45M</span>
-                <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/30 text-[10px]">STILL 1</Badge>
+                <span className="text-xs font-bold text-emerald-800 uppercase whitespace-nowrap">Case 1 - Green, $45M</span>
+                <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">STILL 1</Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs flex-1">
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">1. Evidence</span>
-                  <span className="text-slate-100 font-mono text-[11px]">BBL 1-01280-0014 • C5-3</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
+                  <span className="text-gray-900 font-mono text-[11px]">BBL 1-01280-0014 • C5-3</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">2. Relationships</span>
-                  <span className="text-slate-100 text-[11px]">Contiguous Lots 14–16 clear</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">2. Relationships</span>
+                  <span className="text-gray-900 text-[11px]">Contiguous Lots 14–16 clear</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">3. Decision</span>
-                  <span className="text-emerald-400 font-semibold text-[11px]">Pursue discussions</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">3. Decision</span>
+                  <span className="text-emerald-700 font-semibold text-[11px]">Pursue discussions</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">4. Visualization</span>
-                  <span className="text-emerald-400 font-mono font-semibold text-[11px]">48,000 sq ft • $45.0M</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">4. Visualization</span>
+                  <span className="text-emerald-700 font-mono font-semibold text-[11px]">48,000 sq ft • $45.0M</span>
                 </div>
               </div>
             </div>
@@ -1482,28 +1494,28 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
             {/* Still 2 */}
             <div
               onClick={() => handleCaseChange("case-2")}
-              className="h-full rounded-lg border border-red-500/35 bg-slate-900 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-red-400 transition-colors"
+              className="h-full rounded-lg border border-red-200 bg-red-50/40 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-red-400 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-red-400 uppercase whitespace-nowrap">Case 2 - Red, $0</span>
-                <Badge className="bg-red-500/15 text-red-300 border-red-500/30 text-[10px]">STILL 2</Badge>
+                <span className="text-xs font-bold text-red-700 uppercase whitespace-nowrap">Case 2 - Red, $0</span>
+                <Badge className="bg-red-100 text-red-800 border-red-200 text-[10px]">STILL 2</Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs flex-1">
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">1. Evidence</span>
-                  <span className="text-slate-100 font-mono text-[11px]">BBL 1-00073-0001 • Alt-1</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
+                  <span className="text-gray-900 font-mono text-[11px]">BBL 1-00073-0001 • Alt-1</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">2. Relationships</span>
-                  <span className="text-slate-100 text-[11px]">No TDR from alteration</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">2. Relationships</span>
+                  <span className="text-gray-900 text-[11px]">No TDR from alteration</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">3. Decision</span>
-                  <span className="text-red-400 font-semibold text-[11px]">Stop this route</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">3. Decision</span>
+                  <span className="text-red-700 font-semibold text-[11px]">Stop this route</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">4. Visualization</span>
-                  <span className="text-red-400 font-mono font-semibold text-[11px]">$0 (was $22.5M)</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">4. Visualization</span>
+                  <span className="text-red-700 font-mono font-semibold text-[11px]">$0 (was $22.5M)</span>
                 </div>
               </div>
             </div>
@@ -1514,32 +1526,32 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 setSelectedCaseId("case-3")
                 setIsCase3Revealed(true)
               }}
-              className="h-full rounded-lg border border-amber-500/35 bg-slate-900 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-amber-400 transition-colors"
+              className="h-full rounded-lg border border-amber-300 bg-amber-50/40 p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-amber-500 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-amber-400 uppercase whitespace-nowrap">Case 3 - Amber, Withheld</span>
-                <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30 text-[10px]">STILL 3</Badge>
+                <span className="text-xs font-bold text-amber-900 uppercase whitespace-nowrap">Case 3 - Amber, Withheld</span>
+                <Badge className="bg-amber-100 text-amber-900 border-amber-300 text-[10px]">STILL 3</Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs flex-1">
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">1. Evidence</span>
-                  <span className="text-slate-100 font-mono text-[11px]">
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
+                  <span className="text-gray-900 font-mono text-[11px]">
                     {isCase3Revealed ? "1988 ZLDA, Liber 1988-P-0442" : "Prior search: not yet run"}
                   </span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">2. Relationships</span>
-                  <span className="text-slate-100 text-[11px]">
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">2. Relationships</span>
+                  <span className="text-gray-900 text-[11px]">
                     {isCase3Revealed ? "1988 ZLDA, Liber 1988-P-0442" : "Pending verification"}
                   </span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">3. Decision</span>
-                  <span className="text-amber-400 font-semibold text-[11px]">Route to specialist</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">3. Decision</span>
+                  <span className="text-amber-800 font-semibold text-[11px]">Route to specialist</span>
                 </div>
-                <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">4. Visualization</span>
-                  <span className="text-amber-400 font-semibold text-[11px]">Withheld - pending</span>
+                <div className="p-2.5 rounded bg-white border border-gray-200">
+                  <span className="text-[10px] text-gray-500 font-semibold block uppercase">4. Visualization</span>
+                  <span className="text-amber-800 font-semibold text-[11px]">Withheld - pending</span>
                 </div>
               </div>
             </div>

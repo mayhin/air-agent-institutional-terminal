@@ -48,7 +48,7 @@ const PINS_DATA: WatchlistPin[] = [
   { id: "g5", label: "Gantry Plaza Alpha", area: "Long Island City", bbl: "4-00021-0010", permits: 5, status: "Monitoring", marketComp: 225, note: "Special LIC District waterfront density locked; Center Blvd site." },
   { id: "g6", label: "Battery Park West", area: "Financial District", bbl: "1-00016-0001", permits: 3, status: "Monitoring", marketComp: 295, note: "Public Plaza Bonus validated for resiliency capitalization play." },
   { id: "g7", label: "Chelsea High Line", area: "Chelsea", bbl: "1-00700-0018", permits: 14, status: "High Volatility", marketComp: 420, note: "Special West Chelsea District density bonus; elevated park synergy." },
-  { id: "g8", label: "UWS Transit Unlock", area: "Upper West Side", bbl: "1-01200-0030", permits: 5, status: "Monitoring", marketComp: 385, note: "Subway Improvement Bonus validated for TOD development." }
+  { id: "g8", label: "UWS Transit Unlock", area: "Upper West Side", bbl: "1-01200-0030", permits: 5, status: "Monitoring", marketComp: 385, note: "Subway Improvement Bonus validated for TOD development." },
 ]
 
 const columnHelper = createColumnHelper<WatchlistPin>()
@@ -59,17 +59,18 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
   const loadWatchlist = () => {
     try {
       const savedIds: string[] = JSON.parse(localStorage.getItem("air-agent-watchlist") || "[]")
-      const enrichedData = savedIds.map((id) =>
-        PINS_DATA.find(p => p.id === id) || {
-          id,
-          label: "Saved Parcel",
-          area: "Manhattan",
-          bbl: "N/A",
-          permits: 0,
-          status: "Monitoring",
-          marketComp: 0,
-          note: "Tracked site",
-        }
+      const enrichedData = savedIds.map(
+        (id) =>
+          PINS_DATA.find((p) => p.id === id) || {
+            id,
+            label: "Saved Parcel",
+            area: "Manhattan",
+            bbl: "N/A",
+            permits: 0,
+            status: "Monitoring",
+            marketComp: 0,
+            note: "Tracked site",
+          }
       )
       setWatchlistItems(enrichedData)
     } catch {
@@ -97,15 +98,17 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
         header: "Site",
         cell: (info) => (
           <div>
-            <div className="font-semibold text-white">{info.getValue()}</div>
-            <div className="text-[11px] text-slate-400 font-mono">{info.row.original.bbl} • {info.row.original.area}</div>
+            <div className="font-semibold text-slate-900">{info.getValue()}</div>
+            <div className="text-[11px] text-slate-500 font-mono">
+              {info.row.original.bbl} • {info.row.original.area}
+            </div>
           </div>
         ),
       }),
       columnHelper.accessor("status", {
         header: "Status",
         cell: (info) => (
-          <Badge variant="outline" className="text-[10px] border-slate-700 text-slate-200">
+          <Badge variant="outline" className="text-[10px] border-slate-200 bg-slate-50 text-slate-700">
             {info.getValue()}
           </Badge>
         ),
@@ -113,14 +116,14 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
       columnHelper.accessor("marketComp", {
         header: () => <div className="text-right">Comp ($/BSF)</div>,
         cell: (info) => (
-          <div className="text-right font-mono font-semibold text-slate-100">
+          <div className="text-right font-mono font-semibold text-slate-900">
             {info.getValue() > 0 ? `$${info.getValue()}` : "Withheld"}
           </div>
         ),
       }),
       columnHelper.accessor("note", {
         header: "Desk Note",
-        cell: (info) => <span className="text-xs text-slate-300">{info.getValue()}</span>,
+        cell: (info) => <span className="text-xs text-slate-600">{info.getValue()}</span>,
       }),
       columnHelper.display({
         id: "actions",
@@ -131,7 +134,7 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
               size="sm"
               variant="outline"
               onClick={() => removeItem(info.row.original.id)}
-              className="h-7 px-2 border-slate-700 bg-slate-950 text-slate-400 hover:text-red-400 cursor-pointer"
+              className="h-7 px-2 border-slate-200 bg-white text-slate-500 hover:text-red-600 hover:border-red-200 cursor-pointer"
               aria-label={`Remove ${info.row.original.label}`}
             >
               <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -152,20 +155,20 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
   if (watchlistItems.length === 0) {
     return (
       <div className="h-full w-full flex items-center justify-center p-8 font-sans">
-        <Card className="max-w-md w-full bg-slate-900 border-slate-800">
+        <Card className="max-w-md w-full bg-white border-slate-200 shadow-xs">
           <CardContent className="p-8 flex flex-col items-center text-center space-y-4">
-            <div className="h-12 w-12 rounded-full bg-blue-600/15 border border-blue-500/30 flex items-center justify-center">
-              <Bookmark className="h-6 w-6 text-blue-400" strokeWidth={1.75} />
+            <div className="h-12 w-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+              <Bookmark className="h-6 w-6 text-emerald-600" strokeWidth={1.75} />
             </div>
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-white">No saved sites yet</h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <h2 className="text-base font-bold text-slate-900">No saved sites yet</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
                 Add parcels from the Zoning Map to track BBLs, transfer inventory, and specialist review statuses.
               </p>
             </div>
             <Button
               onClick={onAddSite}
-              className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
             >
               <Plus className="h-4 w-4" strokeWidth={1.75} />
               Add a site
@@ -177,21 +180,23 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto font-sans text-slate-200">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+    <div className="p-6 space-y-6 max-w-6xl mx-auto font-sans text-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
-          <h1 className="text-xl font-bold text-white uppercase tracking-tight">Portfolio Watchlist</h1>
-          <p className="text-xs text-slate-400 mt-0.5">Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History</p>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Portfolio Watchlist</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History
+          </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <Badge variant="outline" className="border-slate-700 text-slate-200 px-3 py-1 font-semibold text-xs">
+          <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-1 font-semibold text-xs">
             {watchlistItems.length} {watchlistItems.length === 1 ? "Tracking Node" : "Tracking Nodes"} Active
           </Badge>
           {onAddSite && (
             <Button
               size="sm"
               onClick={onAddSite}
-              className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
             >
               <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
               Add a site
@@ -200,13 +205,13 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
         </div>
       </div>
 
-      <Card className="bg-slate-900 border-slate-800 overflow-hidden">
+      <Card className="bg-white border-slate-200 overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (
-              <TableRow key={hg.id} className="border-slate-800 hover:bg-transparent">
+              <TableRow key={hg.id} className="border-slate-200 bg-slate-50/70 hover:bg-slate-50/70">
                 {hg.headers.map((header) => (
-                  <TableHead key={header.id} className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <TableHead key={header.id} className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
@@ -215,7 +220,7 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
           </TableHeader>
           <TableBody>
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="border-slate-800/70 hover:bg-slate-800/40">
+              <TableRow key={row.id} className="border-slate-100 hover:bg-emerald-50/30">
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className="px-4 py-3 text-xs">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

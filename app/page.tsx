@@ -39,32 +39,29 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className={`flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-200 font-sans ${classroomMode ? "text-[15px]" : ""}`}>
+    <div className={`flex h-screen w-screen overflow-hidden bg-slate-50 text-gray-900 font-sans ${classroomMode ? "text-[15px]" : ""}`}>
       <Sidebar currentView={currentView} onViewChange={setCurrentView} classroomMode={classroomMode} />
 
       <main className="flex flex-1 flex-col overflow-hidden min-w-0">
         {/* Global Header (shown once across all views) */}
-        <header className="bg-slate-950 border-b border-slate-800 px-5 py-2 flex items-center justify-between shrink-0 z-40 select-none gap-4 print:hidden">
+        <header className="bg-white border-b border-gray-200 px-5 py-2.5 flex items-center justify-between shrink-0 z-40 select-none gap-4 print:hidden">
           <div className="flex items-center gap-2.5 shrink-0">
-            <Badge
-              variant="outline"
-              className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider bg-slate-900 text-slate-200 border-slate-700 whitespace-nowrap"
-            >
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">
               DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE
-            </Badge>
+            </span>
             <button
               type="button"
               onClick={toggleClassroomMode}
               className={`px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider border transition-colors cursor-pointer whitespace-nowrap ${
                 classroomMode
-                  ? "bg-blue-600 text-white border-blue-500 hover:bg-blue-500"
-                  : "bg-slate-900 text-slate-300 border-slate-700 hover:text-white hover:border-slate-500"
+                  ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
+                  : "bg-white text-gray-700 border-gray-300 hover:bg-slate-50 hover:text-gray-900"
               }`}
             >
               {classroomMode ? "EXIT CLASSROOM MODE" : "CLASSROOM MODE"}
             </button>
           </div>
-          <div className="text-[11px] text-slate-400 font-medium whitespace-nowrap hidden md:block">
+          <div className="text-[11px] text-gray-600 font-medium whitespace-nowrap hidden md:block">
             Group 38 • Mayank Hinduja, Aryan Jain, Julian Luger, Yejun Park
           </div>
         </header>
@@ -75,7 +72,7 @@ export default function DashboardPage() {
             <DecisionDeskView classroomMode={classroomMode} />
           </div>
         ) : currentView === "dashboard" ? (
-          <div className="flex flex-1 flex-col overflow-y-auto min-h-0 p-4 gap-4 bg-[#0B1120]">
+          <div className="flex flex-1 flex-col overflow-y-auto min-h-0 p-5 gap-4 bg-slate-50">
             {/* KPI Row */}
             <div className="shrink-0">
               <KpiCards onCardClick={(viewId) => setCurrentView(viewId)} />
@@ -83,11 +80,11 @@ export default function DashboardPage() {
 
             {/* Map + Signal Feed Row */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[420px] flex-1">
-              <section className="lg:col-span-8 flex flex-col min-h-[380px] rounded-lg border border-slate-800 bg-slate-900 overflow-hidden">
+              <section className="lg:col-span-8 flex flex-col min-h-[380px] rounded-lg border border-gray-200 bg-white overflow-hidden">
                 <MapView isFullScreen={false} />
               </section>
 
-              <aside className="lg:col-span-4 flex flex-col min-h-[380px] rounded-lg border border-slate-800 bg-slate-900 overflow-hidden">
+              <aside className="lg:col-span-4 flex flex-col min-h-[380px] rounded-lg border border-gray-200 bg-white overflow-hidden">
                 <IntelligenceFeed
                   onSeeMore={() => setCurrentView("signals")}
                   onCardClick={handleSignalClick}
@@ -97,53 +94,53 @@ export default function DashboardPage() {
             </div>
 
             {/* Bottom Row: Transfer Inventory, Rezoning Risk, Top Comps */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch shrink-0">
+            <div className="grid grid-cols-1 2xl:grid-cols-3 gap-4 items-stretch shrink-0">
               <Card
                 onClick={() => setCurrentView("zoning-map")}
-                className="h-full bg-slate-900 border-slate-800 hover:border-blue-500/50 transition-colors cursor-pointer flex flex-col"
+                className="h-full bg-white border-gray-200 hover:border-emerald-400 transition-colors cursor-pointer flex flex-col shadow-none"
               >
-                <CardHeader className="pb-2 pt-3.5 px-4 border-b border-slate-800 flex flex-row items-center justify-between space-y-0">
-                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                    <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.75} />
+                <CardHeader className="pb-2 pt-3.5 px-4 border-b border-gray-200 flex flex-row items-center justify-between space-y-0">
+                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-gray-800 flex items-center gap-2">
+                    <Coins className="h-3.5 w-3.5 text-amber-600" strokeWidth={1.75} />
                     Transfer inventory (1)
                   </CardTitle>
-                  <Badge variant="outline" className="text-[10px] border-amber-500/40 text-amber-300 bg-amber-500/10">
+                  <Badge variant="outline" className="text-[10px] border-amber-200 text-amber-800 bg-amber-50">
                     Active
                   </Badge>
                 </CardHeader>
-                <CardContent className="p-4 flex-1 flex flex-col justify-between gap-2 text-xs">
+                <CardContent className="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-semibold text-slate-100">LIC Air Rights — Block 100</p>
-                    <p className="text-slate-400 mt-1">24-02 44th Rd • <span className="font-mono">BBL 4-00100-0001</span></p>
+                    <p className="font-semibold text-gray-900">LIC Air Rights — Block 100</p>
+                    <p className="text-gray-600 mt-1">24-02 44th Rd • <span className="font-mono">BBL 4-00100-0001</span></p>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-slate-400">Transfer value</span>
-                    <span className="font-mono font-bold text-emerald-400">+$12.0M</span>
+                  <div className="pt-2.5 border-t border-gray-200 flex items-center justify-between">
+                    <span className="text-gray-600">Transfer value</span>
+                    <span className="font-mono font-bold text-emerald-700">+$12.0M</span>
                   </div>
                 </CardContent>
               </Card>
 
               <Card
                 onClick={() => setCurrentView("zoning-map")}
-                className="h-full bg-slate-900 border-slate-800 hover:border-blue-500/50 transition-colors cursor-pointer flex flex-col"
+                className="h-full bg-white border-gray-200 hover:border-emerald-400 transition-colors cursor-pointer flex flex-col shadow-none"
               >
-                <CardHeader className="pb-2 pt-3.5 px-4 border-b border-slate-800 flex flex-row items-center justify-between space-y-0">
-                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                    <AlertTriangle className="h-3.5 w-3.5 text-red-400" strokeWidth={1.75} />
+                <CardHeader className="pb-2 pt-3.5 px-4 border-b border-gray-200 flex flex-row items-center justify-between space-y-0">
+                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-gray-800 flex items-center gap-2">
+                    <AlertTriangle className="h-3.5 w-3.5 text-red-600" strokeWidth={1.75} />
                     Rezoning risk (1)
                   </CardTitle>
-                  <Badge variant="outline" className="text-[10px] border-red-500/40 text-red-300 bg-red-500/10">
+                  <Badge variant="outline" className="text-[10px] border-red-200 text-red-700 bg-red-50">
                     High Volatility
                   </Badge>
                 </CardHeader>
-                <CardContent className="p-4 flex-1 flex flex-col justify-between gap-2 text-xs">
+                <CardContent className="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-semibold text-slate-100">West Chelsea Rezoning — Block 695</p>
-                    <p className="text-slate-400 mt-1">540 W 26th St • <span className="font-mono">BBL 1-00695-0001</span></p>
+                    <p className="font-semibold text-gray-900">West Chelsea Rezoning — Block 695</p>
+                    <p className="text-gray-600 mt-1">540 W 26th St • <span className="font-mono">BBL 1-00695-0001</span></p>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-slate-400">Transfer value</span>
-                    <span className="font-mono font-bold text-red-400">+$8.2M</span>
+                  <div className="pt-2.5 border-t border-gray-200 flex items-center justify-between">
+                    <span className="text-gray-600">Transfer value</span>
+                    <span className="font-mono font-bold text-red-600">+$8.2M</span>
                   </div>
                 </CardContent>
               </Card>
@@ -152,17 +149,17 @@ export default function DashboardPage() {
             </div>
           </div>
         ) : currentView === "signals" ? (
-          <div className="flex flex-1 flex-col h-full bg-[#0B1120] overflow-hidden min-h-0">
-            <div className="px-6 py-4 border-b border-slate-800 shrink-0 w-full flex items-center justify-between">
+          <div className="flex flex-1 flex-col h-full bg-slate-50 overflow-hidden min-h-0">
+            <div className="px-6 py-4 border-b border-gray-200 bg-white shrink-0 w-full flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-bold tracking-tight text-white uppercase">
+                <h1 className="text-xl font-bold tracking-tight text-gray-900 uppercase">
                   Signal Feed
                 </h1>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   NYC regulatory tracking and air rights volatility feed
                 </p>
               </div>
-              <Badge variant="outline" className="border-slate-700 text-slate-300 text-[11px] font-mono">
+              <Badge variant="outline" className="border-gray-300 text-gray-700 bg-slate-50 text-[11px] font-mono">
                 NYC Metropolitan Area
               </Badge>
             </div>
@@ -176,23 +173,22 @@ export default function DashboardPage() {
             <MapView
               isFullScreen={true}
               initialFocusId={focusedPinId}
-              onOpenDecisionDesk={() => setCurrentView("decision-desk")}
             />
           </div>
         ) : currentView === "portfolio" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0B1120] min-h-0">
+          <div className="flex-1 overflow-y-auto bg-slate-50 min-h-0">
             <WatchlistView onAddSite={() => setCurrentView("zoning-map")} />
           </div>
         ) : currentView === "reports" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0B1120] min-h-0">
+          <div className="flex-1 overflow-y-auto bg-slate-50 min-h-0">
             <ReportsView />
           </div>
         ) : currentView === "settings" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0B1120] min-h-0">
+          <div className="flex-1 overflow-y-auto bg-slate-50 min-h-0">
             <SettingsView />
           </div>
         ) : (
-          <div className="flex-1 flex items-center justify-center bg-slate-950 text-slate-400 font-semibold uppercase tracking-widest text-xs">
+          <div className="flex-1 flex items-center justify-center bg-slate-50 text-gray-500 font-semibold uppercase tracking-widest text-xs">
             Module Pending
           </div>
         )}

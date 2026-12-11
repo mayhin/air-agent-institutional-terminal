@@ -42,22 +42,22 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
   return (
     <aside
       className={cn(
-        "flex h-full shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none print:hidden transition-all duration-200",
-        collapsed ? "w-[68px]" : "w-[396px]"
+        "flex h-full shrink-0 flex-col bg-white border-r border-gray-200 select-none print:hidden transition-all duration-200",
+        collapsed ? "w-[68px]" : "w-[404px]"
       )}
     >
       {/* Brand Header */}
-      <div className="flex items-center justify-between gap-2 px-3.5 py-4 border-b border-sidebar-border">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-600/15 border border-blue-500/30">
-            <Building2 className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
+      <div className="flex items-center justify-between gap-2 px-3.5 py-4 border-b border-gray-200">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-50 border border-emerald-200">
+            <Building2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0">
-              <span className="text-[11.5px] font-bold tracking-tight text-slate-100 whitespace-nowrap">
+              <span className="text-[11.5px] font-bold tracking-tight text-gray-900 whitespace-nowrap">
                 Cushman &amp; Wakefield - Air Rights Decision Desk
               </span>
-              <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap mt-0.5">
+              <span className="text-[10.5px] font-medium text-gray-500 whitespace-nowrap mt-0.5">
                 NYC Development-Site Practice - Group 38
               </span>
             </div>
@@ -67,7 +67,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="p-1.5 rounded-md text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors shrink-0 cursor-pointer"
+          className="p-1.5 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors shrink-0 cursor-pointer"
         >
           {collapsed ? (
             <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
@@ -91,19 +91,19 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
                   className={cn(
                     "group flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors cursor-pointer",
                     isActive
-                      ? "bg-blue-600/15 text-blue-400 border border-blue-500/25"
-                      : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 border border-transparent"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold"
+                      : "text-gray-600 hover:bg-slate-50 hover:text-gray-900 border border-transparent"
                   )}
                 >
                   <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   {!collapsed && <span className="whitespace-nowrap">{item.label}</span>}
                   {!collapsed && item.id === "decision-desk" && (
-                    <span className="ml-auto text-[10px] bg-blue-600/20 text-blue-300 px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider">
+                    <span className="ml-auto text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider">
                       Core
                     </span>
                   )}
                   {!collapsed && isActive && item.id !== "decision-desk" && (
-                    <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
+                    <ChevronRight className="ml-auto h-3.5 w-3.5 text-emerald-600" strokeWidth={1.75} />
                   )}
                 </button>
               </li>
@@ -113,13 +113,13 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-sidebar-border px-3 pt-3 pb-10 bg-slate-950/40">
+      <div className="border-t border-gray-200 px-3 pt-3 pb-10 bg-slate-50">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600/20 border border-blue-500/30 text-[10px] font-bold text-blue-400">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-emerald-700">
             CW
           </div>
           {!collapsed && (
-            <span className="text-[9.5px] font-medium text-slate-400 whitespace-nowrap">
+            <span className="text-[9.5px] font-medium text-gray-600 whitespace-nowrap">
               Cushman &amp; Wakefield - NYC Development-Site Practice - Group 38 - Demo
             </span>
           )}

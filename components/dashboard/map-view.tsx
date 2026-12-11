@@ -1,29 +1,26 @@
 "use client"
 
 import React, { useState, useEffect, useMemo, useRef } from "react"
-import { 
-  APIProvider, 
-  Map, 
-  AdvancedMarker, 
-  Pin, 
+import {
+  APIProvider,
+  Map,
+  AdvancedMarker,
+  Pin,
   InfoWindow,
-  useMap
+  useMap,
 } from "@vis.gl/react-google-maps"
 import { cn } from "@/lib/utils"
-import { 
-  BookmarkPlus, 
-  Check, 
-  Search, 
+import {
+  BookmarkPlus,
+  Check,
+  Search,
   AlertTriangle,
   Building,
   MapPin as MapPinIcon,
   X,
-  Calculator,
-  ArrowUpRight
 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
 
@@ -50,11 +47,11 @@ export const pins: MapPin[] = [
   { id: "r5", position: { lat: 40.7549, lng: -73.9941 }, type: "rezoning", label: "Hudson Yards Phase 2", address: "500 11th Ave", bbl: "1-00705-0005", neighborhood: "Hudson Yards", detail: "11th Ave. High-impact FAR shift.", rights: "Special Hudson Yards District", impact: "Est. unlock: +$54.0M", statusLabel: "Rezoning Risk" },
   { id: "r6", position: { lat: 40.6765, lng: -73.9882 }, type: "rezoning", label: "Gowanus Canal", address: "365 4th Ave", bbl: "3-00462-0012", neighborhood: "Gowanus", detail: "4th Ave Corridor. Implementation phase.", rights: "Mandatory Housing (MIH)", impact: "Est. unlock: +$22.1M", statusLabel: "Rezoning Risk" },
   { id: "r7", position: { lat: 40.7247, lng: -73.9977 }, type: "rezoning", label: "SoHo/NoHo Plan", address: "560 Broadway", bbl: "1-00512-0008", neighborhood: "SoHo", detail: "Broadway & Prince. Institutional density shift.", rights: "Quality Housing Program", impact: "Est. unlock: +$19.8M", statusLabel: "Rezoning Risk" },
-  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown", address: "650 3rd Ave", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "3rd Ave. Landmark TDR receiving site.", rights: "C5-3 • FAR 12.0", impact: "Clean unlock: +$45.0M", statusLabel: "Rezoning Risk" },
+  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown", address: "650 3rd Ave", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "3rd Ave. Landmark TDR receiving site (Case 1).", rights: "C5-3 • FAR 12.0", impact: "Clean unlock: +$45.0M", statusLabel: "Rezoning Risk" },
 
-  // TRANSFER INVENTORY (GOLD / ORANGE)
+  // TRANSFER INVENTORY (AMBER / GOLD)
   { id: "y1", position: { lat: 40.7488, lng: -73.9446 }, type: "transfer", label: "LIC Air Rights", address: "24-02 44th Rd", bbl: "4-00100-0001", neighborhood: "Long Island City", detail: "Block 100. 32,010 sq ft transfer inventory.", rights: "TDR / Inclusionary Rights", impact: "Transfer value: +$12.0M", statusLabel: "Transfer Inventory" },
-  { id: "y2", position: { lat: 40.7527, lng: -73.9772 }, type: "transfer", label: "Grand Central Terminal", address: "89 E 42nd St", bbl: "1-01280-0001", neighborhood: "Midtown East", detail: "Park Ave. High-value TDR available.", rights: "C5-3 • FAR 12.0", impact: "Transfer value: +$42.1M", statusLabel: "Transfer Inventory" },
+  { id: "y2", position: { lat: 40.7527, lng: -73.9772 }, type: "transfer", label: "Grand Central Terminal", address: "89 E 42nd St", bbl: "1-01280-0001", neighborhood: "Midtown East", detail: "Park Ave landmark lot (separate from 1-01280-0014).", rights: "C5-3 • FAR 12.0", impact: "Transfer value: +$42.1M", statusLabel: "Transfer Inventory" },
   { id: "y3", position: { lat: 40.7478, lng: -73.9438 }, type: "transfer", label: "Court Square TDR", address: "44-16 23rd St", bbl: "4-00078-0022", neighborhood: "Long Island City", detail: "44-16 23rd St. High-density assemblage.", rights: "M1-5/R9 Excess FAR", impact: "Transfer value: +$13.5M", statusLabel: "Transfer Inventory" },
   { id: "y4", position: { lat: 40.7749, lng: -73.9654 }, type: "transfer", label: "UES Development Site", address: "135 E 72nd St", bbl: "1-01407-0015", neighborhood: "Upper East Side", detail: "E 72nd St. Unused FAR: 18.5k sq ft.", rights: "Excess Floor Area", impact: "Transfer value: +$11.2M", statusLabel: "Transfer Inventory" },
   { id: "y5", position: { lat: 40.7013, lng: -73.9888 }, type: "transfer", label: "DUMBO Waterfront", address: "55 Main St", bbl: "3-00019-0001", neighborhood: "DUMBO", detail: "Main St. Inventory for over-build.", rights: "Air Rights Easement", impact: "Transfer value: +$13.9M", statusLabel: "Transfer Inventory" },
@@ -62,7 +59,7 @@ export const pins: MapPin[] = [
   { id: "y7", position: { lat: 40.7412, lng: -74.0045 }, type: "transfer", label: "Meatpacking TDR", address: "415 W 13th St", bbl: "1-00628-0001", neighborhood: "Meatpacking", detail: "9th Ave & 14th St. Commercial air rights.", rights: "Special West Chelsea Dist.", impact: "Transfer value: +$18.2M", statusLabel: "Transfer Inventory" },
   { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory" },
 
-  // APPROVED UNLOCKS (BLUE / GREEN)
+  // APPROVED UNLOCKS (BLUE)
   { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "Flatiron District - Needs a human", address: "175 5th Ave", bbl: "1-00850-0012", neighborhood: "Flatiron", detail: "Amber: Prior agreement review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld" },
   { id: "g2", position: { lat: 40.7128, lng: -74.0060 }, type: "unlock", label: "Civic Center Validation", address: "250 Broadway", bbl: "1-00121-0001", neighborhood: "Civic Center", detail: "Realized financial upside.", rights: "Commercial (C6-4)", impact: "Approved unlock: +$9.2M", statusLabel: "Approved Unlock" },
   { id: "g3", position: { lat: 40.7725, lng: -73.9835 }, type: "unlock", label: "Lincoln Center North", address: "1880 Broadway", bbl: "1-01140-0020", neighborhood: "Upper West Side", detail: "Broadway Transit Bonus. +25k sq ft validated.", rights: "R10 Inclusionary Housing", impact: "Approved unlock: +$10.2M", statusLabel: "Approved Unlock" },
@@ -75,12 +72,12 @@ export const pins: MapPin[] = [
 
 type FilterType = "all" | "transfer" | "unlock" | "rezoning"
 
-function MapController({ 
-  targetPin, 
-  onTargetHandled 
-}: { 
-  targetPin: MapPin | null; 
-  onTargetHandled: () => void 
+function MapController({
+  targetPin,
+  onTargetHandled,
+}: {
+  targetPin: MapPin | null
+  onTargetHandled: () => void
 }) {
   const map = useMap()
   useEffect(() => {
@@ -95,40 +92,42 @@ function MapController({
 
 function ParcelDiagramSvg({ pin }: { pin: MapPin }) {
   return (
-    <div className="w-full rounded bg-slate-900 border border-slate-700 p-2.5 text-slate-100">
+    <div className="w-full rounded-md bg-emerald-50/70 border border-emerald-200 p-2.5 text-slate-900">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
           PARCEL DIAGRAM
         </span>
-        <span className="text-[10px] font-mono text-slate-300">BBL: {pin.bbl}</span>
+        <span className="text-[10px] font-mono text-slate-700">BBL: {pin.bbl}</span>
       </div>
       <div className="flex items-center gap-3">
-        <svg width="88" height="52" viewBox="0 0 88 52" className="shrink-0" aria-label="Parcel schematic diagram">
-          <rect x="2" y="6" width="24" height="40" rx="2" fill="#1E293B" stroke="#475569" strokeWidth="1" />
-          <rect x="30" y="6" width="28" height="40" rx="2" fill="#1D4ED8" fillOpacity="0.35" stroke="#3B82F6" strokeWidth="1.5" />
-          <rect x="62" y="6" width="24" height="40" rx="2" fill="#1E293B" stroke="#475569" strokeWidth="1" />
-          <line x1="26" y1="26" x2="30" y2="26" stroke="#F59E0B" strokeWidth="1.5" strokeDasharray="2 1" />
-          <text x="44" y="29" textAnchor="middle" fill="#E2E8F0" fontSize="8" fontFamily="monospace">LOT</text>
+        <svg width="88" height="48" viewBox="0 0 88 48" className="shrink-0" aria-label="Parcel schematic diagram">
+          <rect x="2" y="4" width="24" height="40" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
+          <rect x="30" y="4" width="28" height="40" rx="2" fill="#D1FAE5" stroke="#059669" strokeWidth="1.5" />
+          <rect x="62" y="4" width="24" height="40" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
+          <line x1="26" y1="24" x2="30" y2="24" stroke="#D97706" strokeWidth="1.5" strokeDasharray="2 1" />
+          <text x="44" y="27" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="600" fontFamily="monospace">
+            LOT
+          </text>
         </svg>
         <div className="text-[11px] leading-snug min-w-0">
-          <div className="font-semibold text-white truncate">{pin.label}</div>
-          <div className="text-slate-400 truncate">{pin.address} • {pin.neighborhood}</div>
+          <div className="font-semibold text-slate-900 truncate">{pin.address}</div>
+          <div className="text-slate-600 truncate">
+            {pin.neighborhood} • {pin.statusLabel}
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-export function MapView({ 
-  isFullScreen = false, 
+export function MapView({
+  isFullScreen = false,
   initialFocusId,
-  onOpenDecisionDesk
-}: { 
+}: {
   isFullScreen?: boolean
   initialFocusId?: string
-  onOpenDecisionDesk?: () => void
 }) {
-  const [selectedPin, setSelectedPin] = useState<MapPin | null>(pins[9]) // Grand Central / Midtown default
+  const [selectedPin, setSelectedPin] = useState<MapPin | null>(null)
   const [targetPin, setTargetPin] = useState<MapPin | null>(null)
   const [watchlist, setWatchlist] = useState<string[]>([])
   const [searchQuery, setSearchQuery] = useState("")
@@ -165,7 +164,7 @@ export function MapView({
 
   useEffect(() => {
     if (initialFocusId) {
-      const match = pins.find(p => p.id === initialFocusId)
+      const match = pins.find((p) => p.id === initialFocusId)
       if (match) {
         setSelectedPin(match)
         setTargetPin(match)
@@ -188,21 +187,25 @@ export function MapView({
       : [...currentWatchlist, pin.id]
     setWatchlist(updated)
     localStorage.setItem("air-agent-watchlist", JSON.stringify(updated))
-    window.dispatchEvent(new Event('storage'))
+    window.dispatchEvent(new Event("storage"))
   }
 
   const getPinColor = (type: string) => {
     switch (type) {
-      case "rezoning": return "#EF4444" // Red
-      case "transfer": return "#F59E0B" // Orange / Gold
-      case "unlock": return "#3B82F6"   // Blue
-      default: return "#3B82F6"
+      case "rezoning":
+        return "#EF4444"
+      case "transfer":
+        return "#F59E0B"
+      case "unlock":
+        return "#3B82F6"
+      default:
+        return "#3B82F6"
     }
   }
 
   const filteredPins = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    return pins.filter(pin => {
+    return pins.filter((pin) => {
       const matchesType = activeFilter === "all" || pin.type === activeFilter
       if (!matchesType) return false
       if (!q) return true
@@ -219,12 +222,15 @@ export function MapView({
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return []
     const q = searchQuery.toLowerCase()
-    return pins.filter(p =>
-      p.label.toLowerCase().includes(q) ||
-      p.address.toLowerCase().includes(q) ||
-      p.bbl.toLowerCase().includes(q) ||
-      p.neighborhood.toLowerCase().includes(q)
-    ).slice(0, 6)
+    return pins
+      .filter(
+        (p) =>
+          p.label.toLowerCase().includes(q) ||
+          p.address.toLowerCase().includes(q) ||
+          p.bbl.toLowerCase().includes(q) ||
+          p.neighborhood.toLowerCase().includes(q)
+      )
+      .slice(0, 6)
   }, [searchQuery])
 
   const handleSelectPin = (pin: MapPin) => {
@@ -235,7 +241,10 @@ export function MapView({
 
   // Toolbar ABOVE the map (never floating over pins)
   const Toolbar = (
-    <div ref={headerBarRef} className="px-4 py-2.5 border-b border-slate-800 bg-slate-900 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <div
+      ref={headerBarRef}
+      className="px-4 py-2.5 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0 z-20"
+    >
       <div className="relative flex-1 min-w-[240px]">
         <div className="relative flex items-center">
           <Search className="absolute left-3 h-4 w-4 text-slate-400 pointer-events-none" strokeWidth={1.75} />
@@ -246,8 +255,8 @@ export function MapView({
               setIsSearchOpen(true)
             }}
             onFocus={() => setIsSearchOpen(true)}
-            placeholder="Search by address, BBL, or site"
-            className="h-9 w-full pl-9 pr-8 bg-slate-950 border-slate-700 text-white placeholder:text-slate-400 rounded-md text-xs"
+            placeholder="Search by address, BBL, or site name"
+            className="h-9 w-full pl-9 pr-8 bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 rounded-md text-xs focus-visible:ring-emerald-500"
           />
           {searchQuery && (
             <button
@@ -256,7 +265,7 @@ export function MapView({
                 setSearchQuery("")
                 setIsSearchOpen(false)
               }}
-              className="absolute right-2.5 text-slate-400 hover:text-white cursor-pointer"
+              className="absolute right-2.5 text-slate-400 hover:text-slate-700 cursor-pointer"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -264,7 +273,7 @@ export function MapView({
         </div>
 
         {isSearchOpen && searchResults.length > 0 && (
-          <div className="absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-md shadow-xl overflow-hidden z-30">
+          <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-md shadow-lg overflow-hidden z-30">
             {searchResults.map((pin) => (
               <button
                 key={pin.id}
@@ -273,14 +282,17 @@ export function MapView({
                   setSearchQuery(pin.label)
                   handleSelectPin(pin)
                 }}
-                className="w-full text-left px-3 py-2 hover:bg-slate-800 flex items-center justify-between text-xs border-b border-slate-800 last:border-0 cursor-pointer"
+                className="w-full text-left px-3 py-2 hover:bg-emerald-50 flex items-center justify-between text-xs border-b border-slate-100 last:border-0 cursor-pointer"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: getPinColor(pin.type) }} />
-                  <span className="font-semibold text-white truncate">{pin.label}</span>
-                  <span className="text-slate-400 font-mono text-[11px] shrink-0">{pin.bbl}</span>
+                  <span
+                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: getPinColor(pin.type) }}
+                  />
+                  <span className="font-semibold text-slate-900 truncate">{pin.label}</span>
+                  <span className="text-slate-500 font-mono text-[11px] shrink-0">{pin.bbl}</span>
                 </div>
-                <span className="text-emerald-400 font-mono text-[11px] shrink-0">{pin.impact}</span>
+                <span className="text-emerald-700 font-mono text-[11px] shrink-0">{pin.impact}</span>
               </button>
             ))}
           </div>
@@ -295,67 +307,78 @@ export function MapView({
           setActiveFilter(e.target.value as FilterType)
           setIsSearchOpen(false)
         }}
-        className="h-9 px-3 rounded-md bg-slate-950 border border-slate-700 text-xs font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+        className="h-9 px-3 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
       >
-        <option value="all">All ({pins.length})</option>
+        <option value="all">Filtered to 3 sites • All ({pins.length})</option>
         <option value="transfer">Transfer Inventory</option>
         <option value="unlock">Approved Unlocks</option>
         <option value="rezoning">Rezoning Risk</option>
       </select>
 
       {/* Intelligence Legend in Toolbar */}
-      <div className="flex items-center gap-3 text-[11px] text-slate-300 font-medium shrink-0">
-        <span className="text-slate-400 uppercase font-semibold tracking-wider">Intelligence:</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Rezoning</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Transfer</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> Approved</span>
+      <div className="flex items-center gap-3 text-[11px] text-slate-700 font-medium shrink-0">
+        <span className="text-slate-500 uppercase font-semibold tracking-wider">Intelligence:</span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Rezoning
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Transfer
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> Approved
+        </span>
       </div>
     </div>
   )
 
   const MapOrFallbackCanvas = !API_KEY ? (
-    <div className="flex-1 overflow-y-auto p-4 bg-slate-950 space-y-3">
-      <div className="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-md px-3.5 py-2">
+    <div className="flex-1 overflow-y-auto p-4 bg-slate-50 space-y-3">
+      <div className="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-md px-3.5 py-2 shadow-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <MapPinIcon className="h-4 w-4 text-blue-400 shrink-0" strokeWidth={1.75} />
-          <span className="text-xs font-medium text-slate-200 truncate">
+          <MapPinIcon className="h-4 w-4 text-emerald-600 shrink-0" strokeWidth={1.75} />
+          <span className="text-xs font-medium text-slate-700 leading-snug">
             Map tiles unavailable locally. Using parcel grid fallback. Live site uses Google Maps.
           </span>
         </div>
-        <Badge variant="outline" className="border-slate-700 text-slate-300 text-[10px] font-mono shrink-0">
+        <Badge variant="outline" className="border-slate-200 bg-slate-50 text-slate-700 text-[10px] font-mono shrink-0">
           {filteredPins.length} of {pins.length}
         </Badge>
       </div>
 
-      <div className={cn(
-        "grid gap-3",
-        isFullScreen ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"
-      )}>
+      <div
+        className={cn(
+          "grid gap-3",
+          isFullScreen ? "grid-cols-1 2xl:grid-cols-3" : "grid-cols-1 2xl:grid-cols-2"
+        )}
+      >
         {(isFullScreen ? filteredPins : filteredPins.slice(0, 6)).map((pin) => (
           <div
             key={pin.id}
             onClick={() => handleSelectPin(pin)}
             className={cn(
-              "rounded-lg border p-3 cursor-pointer transition-colors bg-slate-900 hover:border-blue-500/60 flex flex-col justify-between gap-2",
-              selectedPin?.id === pin.id ? "border-blue-500 ring-1 ring-blue-500/40" : "border-slate-800"
+              "rounded-lg border p-3 cursor-pointer transition-colors bg-white hover:border-emerald-400 flex flex-col justify-between gap-2 shadow-xs",
+              selectedPin?.id === pin.id ? "border-emerald-600 ring-1 ring-emerald-500/30 bg-emerald-50/20" : "border-slate-200"
             )}
           >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: getPinColor(pin.type) }} />
-                  <h4 className="text-xs font-semibold text-white truncate">{pin.label}</h4>
+                  <span
+                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: getPinColor(pin.type) }}
+                  />
+                  <h4 className="text-xs font-semibold text-slate-900 truncate">{pin.label}</h4>
                 </div>
-                <Badge variant="outline" className="text-[9.5px] border-slate-700 text-slate-300 shrink-0">
+                <Badge variant="outline" className="text-[9.5px] border-slate-200 bg-slate-50 text-slate-700 shrink-0">
                   {pin.statusLabel}
                 </Badge>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                {pin.address} • <span className="font-mono text-slate-300">BBL {pin.bbl}</span>
+              <p className="text-[11px] text-slate-500 mt-1">
+                {pin.address} • <span className="font-mono text-slate-700">BBL {pin.bbl}</span>
               </p>
             </div>
-            <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-mono font-semibold text-emerald-400">{pin.impact}</span>
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono font-semibold text-emerald-700">{pin.impact}</span>
               <button
                 type="button"
                 onClick={(e) => {
@@ -363,13 +386,21 @@ export function MapView({
                   toggleWatchlist(pin)
                 }}
                 className={cn(
-                  "flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold cursor-pointer",
+                  "flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold cursor-pointer whitespace-nowrap shrink-0",
                   watchlist.includes(pin.id)
-                    ? "bg-emerald-950/60 border-emerald-500/40 text-emerald-400"
-                    : "bg-slate-800 border-slate-700 text-slate-200 hover:text-white"
+                    ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                    : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                 )}
               >
-                {watchlist.includes(pin.id) ? <><Check className="h-3 w-3" /> Added</> : <><BookmarkPlus className="h-3 w-3" /> + Watchlist</>}
+                {watchlist.includes(pin.id) ? (
+                  <>
+                    <Check className="h-3 w-3" /> Added
+                  </>
+                ) : (
+                  <>
+                    <BookmarkPlus className="h-3 w-3" /> + Watchlist
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -379,51 +410,52 @@ export function MapView({
   ) : (
     <div className="relative flex-1 min-h-0">
       {!isTilesLoaded && !loadTimedOut && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/90 text-center p-6">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/95 text-center p-6">
           <div className="relative mb-3">
-            <div className="h-12 w-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
-            <Building className="h-5 w-5 text-blue-400 absolute inset-0 m-auto" strokeWidth={1.75} />
+            <div className="h-12 w-12 rounded-full border-2 border-emerald-200 border-t-emerald-600 animate-spin" />
+            <Building className="h-5 w-5 text-emerald-600 absolute inset-0 m-auto" strokeWidth={1.75} />
           </div>
-          <p className="text-sm font-semibold text-white uppercase tracking-tight">Loading map tiles...</p>
+          <p className="text-sm font-semibold text-slate-900 uppercase tracking-tight">Loading map tiles...</p>
         </div>
       )}
 
       {!isTilesLoaded && loadTimedOut && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/95 p-6 text-center">
-          <AlertTriangle className="h-6 w-6 text-amber-400 mb-2" strokeWidth={1.75} />
-          <p className="text-sm font-semibold text-white">Map tiles did not load. Using parcel grid fallback.</p>
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/95 p-6 text-center">
+          <AlertTriangle className="h-6 w-6 text-amber-500 mb-2" strokeWidth={1.75} />
+          <p className="text-sm font-semibold text-slate-900">Map tiles did not load. Using parcel grid fallback.</p>
         </div>
       )}
 
       <APIProvider apiKey={API_KEY}>
         <Map
-          defaultCenter={{ lat: 40.745, lng: -73.980 }}
+          defaultCenter={{ lat: 40.745, lng: -73.98 }}
           defaultZoom={isFullScreen ? 13 : 12}
           mapId="light-map-explorer"
           disableDefaultUI={true}
-          gestureHandling={isFullScreen ? 'greedy' : 'auto'}
+          gestureHandling={isFullScreen ? "greedy" : "auto"}
           onTilesLoaded={() => setIsTilesLoaded(true)}
         >
           <MapController targetPin={targetPin} onTargetHandled={() => setTargetPin(null)} />
 
-          {(isTilesLoaded || loadTimedOut) && filteredPins.map((pin) => (
-            <AdvancedMarker key={pin.id} position={pin.position} onClick={() => setSelectedPin(pin)}>
-              <Pin
-                background={getPinColor(pin.type)}
-                borderColor="#FFFFFF"
-                glyphColor="#FFFFFF"
-                scale={selectedPin?.id === pin.id ? 1.5 : 1.25}
-              />
-            </AdvancedMarker>
-          ))}
+          {(isTilesLoaded || loadTimedOut) &&
+            filteredPins.map((pin) => (
+              <AdvancedMarker key={pin.id} position={pin.position} onClick={() => setSelectedPin(pin)}>
+                <Pin
+                  background={getPinColor(pin.type)}
+                  borderColor="#FFFFFF"
+                  glyphColor="#FFFFFF"
+                  scale={selectedPin?.id === pin.id ? 1.55 : 1.3}
+                />
+              </AdvancedMarker>
+            ))}
 
           {selectedPin && (
             <InfoWindow position={selectedPin.position} onCloseClick={() => setSelectedPin(null)}>
-              <div className="p-1 min-w-[290px] max-w-[320px] text-slate-900 font-sans space-y-2.5">
+              <div className="p-1.5 min-w-[290px] max-w-[320px] bg-white text-slate-900 font-sans space-y-2.5">
                 <ParcelDiagramSvg pin={selectedPin} />
 
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-sm text-slate-950 whitespace-nowrap truncate">{selectedPin.label}</h3>
+                  <h3 className="font-bold text-sm text-slate-900 truncate">{selectedPin.label}</h3>
                   <button
                     type="button"
                     onClick={() => toggleWatchlist(selectedPin)}
@@ -431,22 +463,36 @@ export function MapView({
                       "flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold shrink-0 cursor-pointer",
                       watchlist.includes(selectedPin.id)
                         ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                        : "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
+                        : "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
                     )}
                   >
-                    {watchlist.includes(selectedPin.id) ? <><Check className="h-3 w-3" /> Added</> : <><BookmarkPlus className="h-3 w-3" /> + Watchlist</>}
+                    {watchlist.includes(selectedPin.id) ? (
+                      <>
+                        <Check className="h-3 w-3" /> Added
+                      </>
+                    ) : (
+                      <>
+                        <BookmarkPlus className="h-3 w-3" /> + Watchlist
+                      </>
+                    )}
                   </button>
                 </div>
 
                 <table className="w-full text-left border-collapse text-xs border-t border-slate-200">
                   <tbody>
                     <tr className="border-b border-slate-100">
-                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">ZONING CONTEXT</th>
+                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        ZONING CONTEXT
+                      </th>
                       <td className="py-1.5 text-right font-medium text-slate-800">{selectedPin.rights}</td>
                     </tr>
                     <tr>
-                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">METRIC</th>
-                      <td className="py-1.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">{selectedPin.impact}</td>
+                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        METRIC
+                      </th>
+                      <td className="py-1.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
+                        {selectedPin.impact}
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -460,7 +506,7 @@ export function MapView({
 
   if (!isFullScreen) {
     return (
-      <div className="flex flex-col h-full w-full overflow-hidden bg-slate-950">
+      <div className="flex flex-col h-full w-full overflow-hidden bg-white">
         {Toolbar}
         {MapOrFallbackCanvas}
       </div>
@@ -469,42 +515,53 @@ export function MapView({
 
   // Full-Screen Zoning Map: Toolbar above + Left Data Panel + Map Canvas
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden bg-[#0B1120]">
+    <div className="flex flex-col h-full w-full overflow-hidden bg-slate-50">
       {Toolbar}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Data Panel */}
-        <aside className="w-[340px] shrink-0 border-r border-slate-800 bg-slate-900 flex flex-col overflow-hidden hidden md:flex">
-          <div className="p-3.5 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+        <aside className="w-[340px] shrink-0 border-r border-slate-200 bg-white flex-col overflow-hidden hidden md:flex">
+          <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-800">
               Site Index ({filteredPins.length})
             </span>
-            {onOpenDecisionDesk && (
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={onOpenDecisionDesk}
-                className="h-7 px-2.5 text-[11px] border-slate-700 bg-slate-950 text-blue-400 hover:bg-slate-800 gap-1 cursor-pointer"
-              >
-                <Calculator className="h-3 w-3" strokeWidth={1.75} />
-                FAR Calculator
-                <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
-              </Button>
-            )}
           </div>
 
           {/* Selected Site Details */}
           {selectedPin && (
-            <div className="p-3.5 border-b border-slate-800 bg-slate-950 space-y-2.5">
+            <div className="p-3.5 border-b border-slate-200 bg-slate-50 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-xs font-bold text-slate-900 truncate">{selectedPin.label}</h4>
+                <button
+                  type="button"
+                  onClick={() => toggleWatchlist(selectedPin)}
+                  className={cn(
+                    "flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold shrink-0 cursor-pointer",
+                    watchlist.includes(selectedPin.id)
+                      ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
+                  )}
+                >
+                  {watchlist.includes(selectedPin.id) ? (
+                    <>
+                      <Check className="h-3 w-3" /> Added
+                    </>
+                  ) : (
+                    <>
+                      <BookmarkPlus className="h-3 w-3" /> + Watchlist
+                    </>
+                  )}
+                </button>
+              </div>
               <ParcelDiagramSvg pin={selectedPin} />
               <table className="w-full text-left border-collapse text-xs">
                 <tbody>
-                  <tr className="border-b border-slate-800/80">
-                    <th className="py-1 text-[10px] uppercase text-slate-400 font-semibold">ZONING CONTEXT</th>
-                    <td className="py-1 text-right text-slate-200">{selectedPin.rights}</td>
+                  <tr className="border-b border-slate-200/80">
+                    <th className="py-1 text-[10px] uppercase text-slate-500 font-semibold">ZONING CONTEXT</th>
+                    <td className="py-1 text-right text-slate-800 font-medium">{selectedPin.rights}</td>
                   </tr>
                   <tr>
-                    <th className="py-1 text-[10px] uppercase text-slate-400 font-semibold">METRIC</th>
-                    <td className="py-1 text-right font-mono font-semibold text-emerald-400">{selectedPin.impact}</td>
+                    <th className="py-1 text-[10px] uppercase text-slate-500 font-semibold">METRIC</th>
+                    <td className="py-1 text-right font-mono font-semibold text-emerald-700">{selectedPin.impact}</td>
                   </tr>
                 </tbody>
               </table>
@@ -521,27 +578,32 @@ export function MapView({
                 className={cn(
                   "w-full text-left p-2.5 rounded-md border transition-colors cursor-pointer",
                   selectedPin?.id === pin.id
-                    ? "bg-blue-600/15 border-blue-500/50 text-white"
-                    : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"
+                    ? "bg-emerald-50 border-emerald-500 text-slate-900"
+                    : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-slate-50"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold truncate flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: getPinColor(pin.type) }} />
+                    <span
+                      className="h-2 w-2 rounded-full shrink-0"
+                      style={{ backgroundColor: getPinColor(pin.type) }}
+                    />
                     {pin.label}
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-400 shrink-0">{pin.impact.split(": ")[1] || pin.impact}</span>
+                  <span className="text-[11px] font-mono text-emerald-700 shrink-0">
+                    {pin.impact.split(": ")[1] || pin.impact}
+                  </span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5 font-mono">{pin.bbl} • {pin.neighborhood}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 font-mono">
+                  {pin.bbl} • {pin.neighborhood}
+                </div>
               </button>
             ))}
           </div>
         </aside>
 
         {/* Map Canvas */}
-        <div className="flex-1 flex flex-col min-w-0 min-h-0">
-          {MapOrFallbackCanvas}
-        </div>
+        <div className="flex-1 flex flex-col min-w-0 min-h-0">{MapOrFallbackCanvas}</div>
       </div>
     </div>
   )

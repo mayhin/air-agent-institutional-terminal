@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { 
-  Radio, 
+import {
+  Radio,
   ChevronRight,
   Zap,
   FileText,
@@ -17,7 +17,7 @@ import {
   Download,
   Printer,
   RotateCcw,
-  MapPin
+  MapPin,
 } from "lucide-react"
 import {
   Dialog,
@@ -85,8 +85,10 @@ const signals: SignalItem[] = [
     totalSiteValue: "Total site value: $109M",
     sourceDoc: "City Record Filing 2024-LIC-01 (Adopted Feb 2026)",
     categories: ["CITYWIDE", "FAR & ZONING"],
-    whatItMeans: "Proposed C6-4 to C6-5 density corridor in Court Square expands buildable floor area by +3.0 FAR across 45 tax lots (~380k sq ft).",
-    howDeskUsesIt: "Flags Block 100 generating parcels for preliminary counterparty outreach and alpha sensitivity underwriting.",
+    whatItMeans:
+      "Proposed C6-4 to C6-5 density corridor in Court Square expands buildable floor area by +3.0 FAR across 45 tax lots (~380k sq ft).",
+    howDeskUsesIt:
+      "Flags Block 100 generating parcels for preliminary counterparty outreach and alpha sensitivity underwriting.",
     whatToVerify: [
       "Confirm Community Board 2 MIH set-aside requirements",
       "Verify ACRIS title chain for any pre-1990 ZLDA restrictions",
@@ -118,8 +120,10 @@ const signals: SignalItem[] = [
     totalSiteValue: "Total site value: $72.5M",
     sourceDoc: "DOB / DCP Transfer App 2026-WCH-695 (Feb 2026)",
     categories: ["MIDTOWN", "FAR & ZONING"],
-    whatItMeans: "Special West Chelsea District transfer mechanism enables +2.5 FAR density injection for Block 695 assemblage (~185k sq ft at $392 / BSF).",
-    howDeskUsesIt: "Matches active High Line transfer inventory with marketed West Chelsea receiving sites.",
+    whatItMeans:
+      "Special West Chelsea District transfer mechanism enables +2.5 FAR density injection for Block 695 assemblage (~185k sq ft at $392 / BSF).",
+    howDeskUsesIt:
+      "Matches active High Line transfer inventory with marketed West Chelsea receiving sites.",
     whatToVerify: [
       "Confirm High Line Transfer Corridor eligibility under ZR 98-33",
       "Check prior easement filings on W 26th St frontage",
@@ -151,8 +155,10 @@ const signals: SignalItem[] = [
     totalSiteValue: "Total site value: $201.6M",
     sourceDoc: "CB6 Hearing Notice 2026-MTE-C55 (Feb 2026)",
     categories: ["MIDTOWN"],
-    whatItMeans: "Scheduled CB6 review for C5-3 to C5-5 district upgrade expands commercial receiving-site capacity along 3rd Ave.",
-    howDeskUsesIt: "Tracks landmark TDR absorption capacity and transit-improvement bonus eligibility under Special Midtown District.",
+    whatItMeans:
+      "Scheduled CB6 review for C5-3 to C5-5 district upgrade expands commercial receiving-site capacity along 3rd Ave.",
+    howDeskUsesIt:
+      "Tracks landmark TDR absorption capacity and transit-improvement bonus eligibility under Special Midtown District.",
     whatToVerify: [
       "Confirm MTA transit improvement easement scope",
       "Verify LPC landmark status on adjacent granting parcels",
@@ -184,8 +190,10 @@ const signals: SignalItem[] = [
     totalSiteValue: "Total site value: $275.4M",
     sourceDoc: "City Council Subcommittee Deferral 2026-HY-WRY",
     categories: ["CITYWIDE"],
-    whatItMeans: "Subcommittee deferral introduces timeline friction on Western Rail Yard commercial-to-mixed-use text amendment.",
-    howDeskUsesIt: "Adjusts underwriting timeline assumptions and flags political-risk discount in client memos.",
+    whatItMeans:
+      "Subcommittee deferral introduces timeline friction on Western Rail Yard commercial-to-mixed-use text amendment.",
+    howDeskUsesIt:
+      "Adjusts underwriting timeline assumptions and flags political-risk discount in client memos.",
     whatToVerify: [
       "Confirm rescheduled City Council Land Use Committee docket date",
       "Review updated affordable housing percentage negotiations",
@@ -217,8 +225,10 @@ const signals: SignalItem[] = [
     totalSiteValue: "Total site value: $111.7M",
     sourceDoc: "BSA Variance Denial 2026-UWS-200A",
     categories: [],
-    whatItMeans: "BSA denial removes contested upper-story height waiver, capping developable envelope at as-of-right zoning limits.",
-    howDeskUsesIt: "Demonstrates why specialist verification prevents underwriting unapproved variance upside.",
+    whatItMeans:
+      "BSA denial removes contested upper-story height waiver, capping developable envelope at as-of-right zoning limits.",
+    howDeskUsesIt:
+      "Demonstrates why specialist verification prevents underwriting unapproved variance upside.",
     whatToVerify: [
       "Confirm whether Article 78 appeal window has expired",
       "Verify zoning lot merger boundaries for tax lots 1–6",
@@ -245,25 +255,25 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   const [showThesis, setShowThesis] = useState(false)
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>("ALL")
   const [selectedSignalId, setSelectedSignalId] = useState<string>("sig-1")
-  
+
   const [farBonus, setFarBonus] = useState([3.0])
   const [exitPrice, setExitPrice] = useState([450])
-  
+
   const filteredSignals = useMemo(() => {
     if (selectedFilter === "ALL") return signals
     if (selectedFilter === "DOB & PERMITS" || selectedFilter === "PRESS & CITY") return []
-    return signals.filter(sig => sig.categories.includes(selectedFilter))
+    return signals.filter((sig) => sig.categories.includes(selectedFilter))
   }, [selectedFilter])
 
   const displaySignals = maxItems ? filteredSignals.slice(0, maxItems) : filteredSignals
 
   const activeSignal = useMemo(() => {
-    return signals.find(s => s.id === selectedSignalId) || signals[0]
+    return signals.find((s) => s.id === selectedSignalId) || signals[0]
   }, [selectedSignalId])
 
   const baseSqFt = 380000
   const baseValue = baseSqFt * 285
-  const simulatedSqFt = baseSqFt * (1 + (farBonus[0] / 10))
+  const simulatedSqFt = baseSqFt * (1 + farBonus[0] / 10)
   const simulatedValue = simulatedSqFt * exitPrice[0]
   const profitDelta = simulatedValue - baseValue
   const scaleFactor = Math.max(0.1, profitDelta / 114000000)
@@ -313,15 +323,15 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   // Compact Dashboard Mode
   if (!isFullPage) {
     return (
-      <div className="flex flex-col h-full w-full min-h-0 bg-slate-900 font-sans">
-        <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between shrink-0">
+      <div className="flex flex-col h-full w-full min-h-0 bg-white font-sans">
+        <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between shrink-0 bg-slate-50/70">
           <div className="flex items-center gap-2">
-            <Radio className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
-            <h2 className="text-xs font-semibold tracking-wider uppercase text-slate-100">
+            <Radio className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-slate-900">
               Demo Signals - Feb 2026
             </h2>
           </div>
-          <Badge variant="outline" className="border-slate-700 text-slate-300 text-[10px] font-medium">
+          <Badge variant="outline" className="border-slate-200 bg-white text-slate-600 text-[10px] font-medium">
             {signals.length} Signals
           </Badge>
         </div>
@@ -330,19 +340,21 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           {displaySignals.map((signal) => (
             <div
               key={signal.id}
-              onClick={() => onCardClick ? onCardClick(signal) : onSeeMore?.()}
-              className="rounded-lg border border-slate-800 bg-slate-950 p-3.5 hover:border-blue-500/60 transition-colors cursor-pointer space-y-2"
+              onClick={() => (onCardClick ? onCardClick(signal) : onSeeMore?.())}
+              className="rounded-lg border border-slate-200 bg-white p-3.5 hover:border-emerald-500 hover:bg-emerald-50/30 transition-colors cursor-pointer space-y-2 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-white truncate">{signal.location}</span>
-                <Badge variant="outline" className="text-[10px] border-slate-700 text-slate-300 shrink-0">
+                <span className="text-xs font-semibold text-slate-900">{signal.location}</span>
+                <Badge variant="outline" className="text-[10px] border-slate-200 bg-slate-50 text-slate-700 shrink-0">
                   {signal.type}
                 </Badge>
               </div>
-              <p className="text-xs text-slate-300 leading-snug">{signal.description}</p>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
-                <span className="text-slate-400">Confidence: <span className="font-mono text-slate-200">{signal.confidence}</span></span>
-                <span className={`font-semibold ${signal.trend === "up" ? "text-emerald-400" : "text-red-400"}`}>
+              <p className="text-xs text-slate-600 leading-snug">{signal.description}</p>
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                <span className="text-slate-500">
+                  Confidence: <span className="font-mono text-slate-800">{signal.confidence}</span>
+                </span>
+                <span className={`font-semibold ${signal.trend === "up" ? "text-emerald-700" : "text-red-600"}`}>
                   {signal.impact}
                 </span>
               </div>
@@ -352,7 +364,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           {onSeeMore && (
             <Button
               variant="outline"
-              className="w-full text-xs font-semibold border-slate-700 bg-slate-950 text-blue-400 hover:bg-slate-800 hover:text-blue-300 cursor-pointer"
+              className="w-full text-xs font-semibold border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 cursor-pointer"
               onClick={onSeeMore}
             >
               See More on Signal Feed
@@ -366,9 +378,9 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
 
   // Full-Page Signal Feed: Side-by-Side Feed (left) + Analysis Panel (right)
   return (
-    <div className="flex flex-col h-full w-full min-h-0 bg-[#0B1120] font-sans">
+    <div className="flex flex-col w-full bg-slate-50/60 font-sans overflow-x-hidden">
       {/* Filter Bar */}
-      <div className="px-6 py-3 border-b border-slate-800 bg-slate-950 flex items-center gap-2.5 flex-wrap shrink-0">
+      <div className="px-6 py-3.5 border-b border-slate-200 bg-white flex items-center gap-2.5 flex-wrap shrink-0">
         {FILTER_PILLS.map((pill) => {
           const isActive = selectedFilter === pill.key
           return (
@@ -379,10 +391,10 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
               onClick={() => setSelectedFilter(isActive ? "ALL" : pill.key)}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
                 pill.disabled
-                  ? "bg-slate-900/40 border-slate-800/70 text-slate-600 cursor-not-allowed"
+                  ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed opacity-70"
                   : isActive
-                  ? "bg-blue-600 border-blue-500 text-white cursor-pointer"
-                  : "bg-slate-900 border-slate-700 text-slate-300 hover:text-white hover:border-slate-600 cursor-pointer"
+                  ? "bg-emerald-600 border-emerald-600 text-white cursor-pointer shadow-xs"
+                  : "bg-white border-slate-200 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800 cursor-pointer"
               }`}
             >
               {pill.label}
@@ -391,33 +403,33 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
         })}
       </div>
 
-      {/* Side-by-Side Workspace */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 overflow-hidden">
+      {/* Side-by-Side Workspace (no narrow inner scroll, fits viewport cleanly) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 items-start">
         {/* Left: Signal Cards */}
-        <div className="lg:col-span-5 overflow-y-auto pr-1 space-y-3 min-h-0">
+        <div className="lg:col-span-5 space-y-3 min-w-0">
           {displaySignals.map((signal) => {
             const isSelected = selectedSignalId === signal.id
             return (
               <Card
                 key={signal.id}
                 onClick={() => setSelectedSignalId(signal.id)}
-                className={`bg-slate-900 border transition-colors cursor-pointer ${
-                  isSelected ? "border-blue-500 ring-1 ring-blue-500/40" : "border-slate-800 hover:border-slate-700"
+                className={`bg-white border transition-all cursor-pointer shadow-xs ${
+                  isSelected
+                    ? "border-emerald-600 ring-1 ring-emerald-500/30 bg-emerald-50/20"
+                    : "border-slate-200 hover:border-emerald-300"
                 }`}
               >
-                <CardContent className="p-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-white truncate">{signal.location} — {signal.type}</h3>
-                    <span className="text-xs font-mono text-slate-400 shrink-0">{signal.date}</span>
+                <CardContent className="p-4 flex flex-col gap-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-slate-900 leading-snug">
+                      {signal.location} — {signal.type}
+                    </h3>
+                    <span className="text-xs font-mono text-slate-500 shrink-0 pt-0.5">{signal.date}</span>
                   </div>
-                  <div className="text-xs text-slate-400 font-medium">
-                    {signal.sourceLine}
-                  </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    {signal.description}
-                  </p>
-                  <div className="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <div className="text-xs text-slate-500 font-medium">{signal.sourceLine}</div>
+                  <p className="text-xs text-slate-700 leading-relaxed">{signal.description}</p>
+                  <div className="pt-3 mt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
                       <Button
                         size="sm"
                         variant="outline"
@@ -425,7 +437,11 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                           e.stopPropagation()
                           setSelectedSignalId(signal.id)
                         }}
-                        className="h-7 px-2.5 text-xs border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800 cursor-pointer"
+                        className={`h-7 px-2.5 text-xs font-medium cursor-pointer ${
+                          isSelected
+                            ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white"
+                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        }`}
                       >
                         Read Analysis
                       </Button>
@@ -436,13 +452,13 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                           e.stopPropagation()
                           onCardClick?.(signal)
                         }}
-                        className="h-7 px-2.5 text-xs border-slate-700 bg-slate-950 text-blue-400 hover:bg-slate-800 gap-1 cursor-pointer"
+                        className="h-7 px-2.5 text-xs font-medium border-slate-200 bg-white text-blue-600 hover:bg-blue-50 hover:border-blue-200 gap-1 cursor-pointer"
                       >
                         <MapPin className="h-3 w-3" strokeWidth={1.75} />
                         View on Zoning Map
                       </Button>
                     </div>
-                    <span className="text-xs font-semibold text-slate-200 whitespace-nowrap">
+                    <span className="text-xs font-medium text-slate-700 whitespace-nowrap">
                       {signal.impact}
                     </span>
                   </div>
@@ -452,22 +468,22 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           })}
         </div>
 
-        {/* Right: Analysis Panel (Visible on first glance) */}
-        <div className="lg:col-span-7 overflow-y-auto min-h-0">
-          <Card className="bg-slate-900 border-slate-800">
-            <CardHeader className="pb-3 border-b border-slate-800">
+        {/* Right: Analysis Panel (Visible on first glance, sticky on desktop) */}
+        <div className="lg:col-span-7 min-w-0 lg:sticky lg:top-4">
+          <Card className="bg-white border-slate-200 shadow-xs">
+            <CardHeader className="pb-3.5 border-b border-slate-200 bg-slate-50/60">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
-                  <CardTitle className="text-base font-bold text-white uppercase tracking-tight">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Zap className="h-4 w-4 text-emerald-600 shrink-0" strokeWidth={1.75} />
+                  <CardTitle className="text-base font-bold text-slate-900 tracking-tight">
                     Signal Analysis: {activeSignal.location} ({activeSignal.type})
                   </CardTitle>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="border-slate-700 text-slate-300 text-xs font-mono">
+                <div className="flex items-center gap-2 shrink-0">
+                  <Badge variant="outline" className="border-slate-200 bg-white text-slate-700 text-xs font-mono">
                     {activeSignal.subdistrict}
                   </Badge>
-                  <Badge variant="outline" className="border-slate-700 text-slate-200 text-xs">
+                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-sans font-medium">
                     Confidence: {activeSignal.confidence}
                   </Badge>
                 </div>
@@ -475,43 +491,47 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             </CardHeader>
 
             <CardContent className="p-5 space-y-5 text-xs">
-              {/* Key Metrics Grid */}
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 p-3.5 bg-slate-950 border border-slate-800 rounded-lg">
+              {/* Key Metrics Grid - labels on one line */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg">
                 {[
-                  { label: "Current FAR", val: activeSignal.currentFar },
-                  { label: "Proposed FAR", val: activeSignal.proposedFar },
-                  { label: "FAR Delta", val: activeSignal.farDelta },
-                  { label: "Tax Lots", val: activeSignal.taxLots },
-                  { label: "Sq Ft", val: activeSignal.sqFt },
-                  { label: "Avg $/BSF", val: activeSignal.avgBsf },
+                  { label: "CURRENT FAR", val: activeSignal.currentFar },
+                  { label: "PROPOSED FAR", val: activeSignal.proposedFar },
+                  { label: "FAR DELTA", val: activeSignal.farDelta },
+                  { label: "TAX LOTS", val: activeSignal.taxLots },
+                  { label: "SQ FT", val: activeSignal.sqFt },
+                  { label: "AVG $/BSF", val: activeSignal.avgBsf },
                 ].map((stat, i) => (
-                  <div key={i} className="flex flex-col">
-                    <span className="text-[10px] uppercase font-semibold text-slate-400">{stat.label}</span>
-                    <span className="text-sm font-bold font-mono text-white mt-0.5">{stat.val}</span>
+                  <div key={i} className="flex flex-col min-w-0">
+                    <span className="text-[10px] uppercase font-semibold text-slate-500 whitespace-nowrap">
+                      {stat.label}
+                    </span>
+                    <span className="text-sm font-bold font-mono text-slate-900 mt-0.5 whitespace-nowrap">
+                      {stat.val}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 pb-2 border-b border-slate-800">
-                <span>Impact: {activeSignal.impact}</span>
-                <span>{activeSignal.totalSiteValue}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 pb-2.5 border-b border-slate-200 font-sans">
+                <span className="font-medium">Impact: {activeSignal.impact}</span>
+                <span className="font-medium">{activeSignal.totalSiteValue}</span>
               </div>
 
               {/* Structured Headings */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400">What it means</h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">{activeSignal.whatItMeans}</p>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700">What it means</h4>
+                  <p className="text-xs text-slate-700 leading-relaxed">{activeSignal.whatItMeans}</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400">How the desk uses it</h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">{activeSignal.howDeskUsesIt}</p>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700">How the desk uses it</h4>
+                  <p className="text-xs text-slate-700 leading-relaxed">{activeSignal.howDeskUsesIt}</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400">What to verify</h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-200">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700">What to verify</h4>
+                  <ul className="list-disc pl-4 space-y-1 text-slate-700">
                     {activeSignal.whatToVerify.map((v, i) => (
                       <li key={i}>{v}</li>
                     ))}
@@ -519,8 +539,8 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400">Suggested actions</h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-200">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700">Suggested actions</h4>
+                  <ul className="list-disc pl-4 space-y-1 text-slate-700">
                     {activeSignal.suggestedActions.map((a, i) => (
                       <li key={i}>{a}</li>
                     ))}
@@ -528,10 +548,10 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sources</h4>
-                  <p className="text-xs text-slate-200 flex items-center gap-1.5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sources</h4>
+                  <p className="text-xs text-slate-700 flex items-center gap-1.5">
                     <FileText className="h-3.5 w-3.5 text-slate-400 shrink-0" strokeWidth={1.75} />
                     {activeSignal.sourceDoc}
                   </p>
@@ -540,7 +560,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 <Button
                   onClick={() => setIsSimulatorOpen(true)}
                   size="sm"
-                  className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold gap-2 cursor-pointer shrink-0"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-2 cursor-pointer shrink-0"
                 >
                   <LineChart className="h-3.5 w-3.5" strokeWidth={1.75} />
                   RUN ALPHA SENSITIVITY SIMULATOR
@@ -552,19 +572,25 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
       </div>
 
       {/* ================= ALPHA SIMULATOR & ONE-PAGER DIALOG ================= */}
-      <Dialog open={isSimulatorOpen} onOpenChange={(val) => { setIsSimulatorOpen(val); if (!val) setShowThesis(false); }}>
-        <DialogContent className="sm:max-w-[760px] max-h-[90vh] overflow-y-auto bg-[#0F172A] border-slate-700 text-slate-200">
-          <DialogHeader className="border-b border-slate-800 pb-3">
+      <Dialog
+        open={isSimulatorOpen}
+        onOpenChange={(val) => {
+          setIsSimulatorOpen(val)
+          if (!val) setShowThesis(false)
+        }}
+      >
+        <DialogContent className="sm:max-w-[760px] max-h-[90vh] overflow-y-auto bg-white border-slate-200 text-slate-900">
+          <DialogHeader className="border-b border-slate-200 pb-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-lg bg-blue-600/20 flex items-center justify-center border border-blue-500/30">
-                  <Zap className="h-5 w-5 text-blue-400" strokeWidth={1.75} />
+                <div className="h-9 w-9 rounded-lg bg-emerald-50 flex items-center justify-center border border-emerald-200">
+                  <Zap className="h-5 w-5 text-emerald-600" strokeWidth={1.75} />
                 </div>
                 <div>
-                  <DialogTitle className="text-lg font-bold text-white uppercase tracking-tight">
+                  <DialogTitle className="text-lg font-bold text-slate-900 tracking-tight">
                     Cushman Alpha Sensitivity Simulator
                   </DialogTitle>
-                  <DialogDescription className="text-slate-400 text-xs">
+                  <DialogDescription className="text-slate-500 text-xs">
                     Dynamic valuation &amp; advisory underwriting • Block 100, Long Island City (Total site value: $109M base)
                   </DialogDescription>
                 </div>
@@ -574,7 +600,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   size="sm"
                   variant="outline"
                   onClick={handleResetSliders}
-                  className="border-slate-700 text-slate-300 hover:bg-slate-800 text-xs font-semibold gap-1 cursor-pointer"
+                  className="border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold gap-1 cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" strokeWidth={1.75} /> Reset Default
                 </Button>
@@ -582,9 +608,9 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             </div>
           </DialogHeader>
 
-          <div className="mt-2 p-3 bg-slate-900 border border-slate-800 rounded-lg flex items-start gap-2.5">
-            <Info className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" strokeWidth={1.75} />
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="mt-2 p-3 bg-emerald-50/60 border border-emerald-200 rounded-lg flex items-start gap-2.5">
+            <Info className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.75} />
+            <p className="text-xs text-slate-700 leading-relaxed">
               Adjust the Zoning Bonus to simulate municipal rezoning outcomes and translate text amendments into transferable development rights (TDR).
             </p>
           </div>
@@ -592,79 +618,81 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           {!showThesis ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
               <div className="space-y-5">
-                <div className="space-y-3 bg-slate-950 p-4 rounded-lg border border-slate-800">
+                <div className="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
                       Zoning Bonus (FAR)
                     </label>
-                    <span className="text-sm font-mono font-bold text-white">+{farBonus[0].toFixed(1)} FAR</span>
+                    <span className="text-sm font-mono font-bold text-slate-900">+{farBonus[0].toFixed(1)} FAR</span>
                   </div>
                   <Slider value={farBonus} onValueChange={setFarBonus} max={6.0} step={0.1} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                  <div className="flex justify-between text-[11px] text-slate-500 font-mono">
                     <span>Base: 0.0</span>
                     <span>Max Bonus: +6.0</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 bg-slate-950 p-4 rounded-lg border border-slate-800">
+                <div className="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
                       Market Exit ($/BSF)
                     </label>
-                    <span className="text-sm font-mono font-bold text-white">${exitPrice[0]}/BSF</span>
+                    <span className="text-sm font-mono font-bold text-slate-900">${exitPrice[0]}/BSF</span>
                   </div>
                   <Slider value={exitPrice} onValueChange={setExitPrice} min={250} max={650} step={10} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                  <div className="flex justify-between text-[11px] text-slate-500 font-mono">
                     <span>$250/BSF</span>
                     <span>$650/BSF</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-400">
+                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1">
+                  <div className="flex items-center gap-1.5 text-amber-800">
                     <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span className="text-[11px] font-semibold uppercase tracking-wider">Cushman Specialist Review Flag</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider">
+                      Cushman Specialist Review Flag
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-300 leading-snug">
+                  <p className="text-xs text-slate-700 leading-snug">
                     Community Board 2 commentary confirms support for Court Square density bonuses with mandatory inclusionary housing (MIH) set-asides.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between bg-slate-950 p-5 rounded-lg border border-slate-800">
+              <div className="flex flex-col justify-between bg-slate-50 p-5 rounded-lg border border-slate-200">
                 <div>
-                  <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
+                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                     Simulator Delta (Gross Site Upside)
                   </span>
-                  <p className="text-3xl font-bold font-mono text-white tracking-tight mt-1">
+                  <p className="text-3xl font-bold font-mono text-slate-900 tracking-tight mt-1">
                     ${(profitDelta / 1000000).toFixed(2)}M
                   </p>
-                  <p className="text-xs text-emerald-400 font-semibold mt-0.5">
+                  <p className="text-xs text-emerald-700 font-semibold mt-0.5">
                     +{Math.round((profitDelta / baseValue) * 100)}% over $109M base site value
                   </p>
                 </div>
 
-                <div className="space-y-3 my-4 py-3 border-y border-slate-800 text-xs">
+                <div className="space-y-3 my-4 py-3 border-y border-slate-200 text-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-300">Yield on Cost</span>
-                    <span className="font-mono font-bold text-white">{yieldOnCost}%</span>
+                    <span className="text-slate-600">Yield on Cost</span>
+                    <span className="font-mono font-bold text-slate-900">{yieldOnCost}%</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-300">Equity Multiple</span>
-                    <span className="font-mono font-bold text-white">{equityMultiple}x</span>
+                    <span className="text-slate-600">Equity Multiple</span>
+                    <span className="font-mono font-bold text-slate-900">{equityMultiple}x</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-300">IRR Delta</span>
-                    <span className="font-mono font-bold text-emerald-400">+{irrDeltaBps} bps</span>
+                    <span className="text-slate-600">IRR Delta</span>
+                    <span className="font-mono font-bold text-emerald-700">+{irrDeltaBps} bps</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 font-mono leading-snug pt-1">
+                  <p className="text-[11px] text-slate-500 font-mono leading-snug pt-1">
                     Formula: Yield = 8.4% × (0.5 + 0.5 × Delta/$114M) • Multiple = 2.1x × (0.5 + 0.5 × Delta/$114M)
                   </p>
                 </div>
 
                 <Button
                   onClick={() => setShowThesis(true)}
-                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold uppercase tracking-wider text-xs py-2.5 gap-2 cursor-pointer"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold uppercase tracking-wider text-xs py-2.5 gap-2 cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4" strokeWidth={1.75} />
                   Generate Alpha One-Pager
@@ -673,73 +701,76 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             </div>
           ) : (
             <div className="space-y-5 py-3">
-              <div className="bg-slate-950 p-5 rounded-lg border border-slate-800 space-y-4 text-xs">
-                <div className="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-4 text-xs">
+                <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400 block">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 block">
                       Cushman &amp; Wakefield • NYC Development-Site Practice
                     </span>
-                    <h3 className="text-base font-bold text-white uppercase tracking-tight mt-0.5">
+                    <h3 className="text-base font-bold text-slate-900 tracking-tight mt-0.5">
                       Alpha Investment One-Pager: LIC Core
                     </h3>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono text-slate-400 block">
+                    <span className="text-[10px] font-mono text-slate-500 block">
                       {isDefaultInputs ? "Snapshot Ref: CW-LIC-2026" : "Based on current simulator inputs"}
                     </span>
-                    <span className="text-xs font-semibold text-emerald-400">
-                      {isDefaultInputs ? "Underwriting Validated" : `+${farBonus[0].toFixed(1)} FAR • $${exitPrice[0]}/BSF`}
+                    <span className="text-xs font-semibold text-emerald-700">
+                      {isDefaultInputs
+                        ? "Underwriting Validated"
+                        : `+${farBonus[0].toFixed(1)} FAR • $${exitPrice[0]}/BSF`}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Transfer Price</span>
-                    <span className="text-base font-bold text-white font-mono">{onePagerMetrics.transferPrice}</span>
-                    <span className="text-[10px] text-slate-400 block">/ sq ft</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Transfer Price</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.transferPrice}</span>
+                    <span className="text-[10px] text-slate-500 block">/ sq ft</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Development Cost</span>
-                    <span className="text-base font-bold text-white font-mono">{onePagerMetrics.devCost}</span>
-                    <span className="text-[10px] text-slate-400 block">/ sq ft</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Development Cost</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.devCost}</span>
+                    <span className="text-[10px] text-slate-500 block">/ sq ft</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Exit Cap</span>
-                    <span className="text-base font-bold text-white font-mono">{onePagerMetrics.exitCap}</span>
-                    <span className="text-[10px] text-slate-400 block">Terminal cap</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Exit Cap</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.exitCap}</span>
+                    <span className="text-[10px] text-slate-500 block">Terminal cap</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">JV Structure</span>
-                    <span className="text-base font-bold text-white font-mono">{onePagerMetrics.jvSplit}</span>
-                    <span className="text-[10px] text-slate-400 block">Sponsor / Capital</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">JV Structure</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.jvSplit}</span>
+                    <span className="text-[10px] text-slate-500 block">Sponsor / Capital</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Gross Value</span>
-                    <span className="text-lg font-bold text-white font-mono">{onePagerMetrics.grossValue}</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Gross Value</span>
+                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.grossValue}</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Net Profit</span>
-                    <span className="text-lg font-bold text-emerald-400 font-mono">{onePagerMetrics.netProfit}</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Net Profit</span>
+                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.netProfit}</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">ROI</span>
-                    <span className="text-lg font-bold text-blue-400 font-mono">{onePagerMetrics.roi}</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">ROI</span>
+                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.roi}</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Project IRR</span>
-                    <span className="text-lg font-bold text-emerald-400 font-mono">{onePagerMetrics.irr}</span>
+                  <div className="bg-white p-3 rounded border border-slate-200">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Project IRR</span>
+                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.irr}</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-slate-900 rounded border border-slate-800 text-xs leading-relaxed text-slate-200">
-                  <span className="font-semibold text-white uppercase text-[10px] tracking-wider block mb-1">
+                <div className="p-3 bg-white rounded border border-slate-200 text-xs leading-relaxed text-slate-700">
+                  <span className="font-semibold text-slate-900 uppercase text-[10px] tracking-wider block mb-1">
                     Advisory Desk Assessment ({isDefaultInputs ? "Baseline Snapshot" : "Based on current simulator inputs"}):
                   </span>
-                  Proposed C6-4 to C6-5 rezoning on Block 100 in Court Square creates an optimal air rights assemblage. At a transfer basis of {onePagerMetrics.transferPrice}/BSF and total development budget of {onePagerMetrics.devCost}/BSF, the site supports an institutional exit at {onePagerMetrics.exitCap} cap rate yielding Net profit: <span className="font-mono font-bold text-emerald-400">{onePagerMetrics.netProfit}</span> ({onePagerMetrics.roi} ROI, {onePagerMetrics.irr} IRR).
+                  Proposed C6-4 to C6-5 rezoning on Block 100 in Court Square creates an optimal air rights assemblage. At a transfer basis of {onePagerMetrics.transferPrice}/BSF and total development budget of {onePagerMetrics.devCost}/BSF, the site supports an institutional exit at {onePagerMetrics.exitCap} cap rate yielding Net profit:{" "}
+                  <span className="font-mono font-bold text-emerald-700">{onePagerMetrics.netProfit}</span> ({onePagerMetrics.roi} ROI, {onePagerMetrics.irr} IRR).
                 </div>
               </div>
 
@@ -747,7 +778,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 <Button
                   variant="outline"
                   onClick={() => setShowThesis(false)}
-                  className="w-full sm:w-auto border-slate-700 text-slate-300 hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+                  className="w-full sm:w-auto border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
                 >
                   ← Back to Simulator
                 </Button>
@@ -755,13 +786,13 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   <Button
                     onClick={() => window.print()}
                     variant="outline"
-                    className="flex-1 sm:flex-none border-slate-700 text-slate-200 hover:bg-slate-800 text-xs font-semibold gap-2 cursor-pointer"
+                    className="flex-1 sm:flex-none border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold gap-2 cursor-pointer"
                   >
                     <Printer className="h-4 w-4" strokeWidth={1.75} />
                     Print
                   </Button>
                   <a href="/downloads/alpha-one-pager.pdf" download="alpha-one-pager.pdf" className="flex-1 sm:flex-none">
-                    <Button className="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold gap-2 cursor-pointer">
+                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-2 cursor-pointer">
                       <Download className="h-4 w-4" strokeWidth={1.75} />
                       Download PDF
                     </Button>
