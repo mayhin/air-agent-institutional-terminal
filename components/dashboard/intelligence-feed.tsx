@@ -416,8 +416,8 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   <p className="text-xs text-slate-200 leading-relaxed">
                     {signal.description}
                   </p>
-                  <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                  <div className="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <Button
                         size="sm"
                         variant="outline"
@@ -442,7 +442,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                         View on Zoning Map
                       </Button>
                     </div>
-                    <span className="text-xs font-semibold text-slate-200 shrink-0">
+                    <span className="text-xs font-semibold text-slate-200 whitespace-nowrap">
                       {signal.impact}
                     </span>
                   </div>

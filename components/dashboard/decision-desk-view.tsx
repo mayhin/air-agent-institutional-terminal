@@ -641,8 +641,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
         </div>
       </div>
 
-      {/* 4-PANEL LAYOUT (Aligned Equal Height Columns) */}
-      <div className="p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch print:hidden">
+      {/* 4-PANEL LAYOUT (2x2 at 1280px/720p, 4-col at >=1536px/1080p) */}
+      <div className="p-5 grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-5 items-stretch print:hidden">
         
         {/* ================= PANEL 1: EVIDENCE ================= */}
         <Card className="h-full bg-slate-900 border-slate-800 flex flex-col">
@@ -783,10 +783,10 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
 
               {selectedCaseId === "case-1" ? (
                 <div className="space-y-3">
-                  <div className="grid grid-cols-12 gap-2 items-end">
-                    <div className="col-span-4">
+                  <div className="grid grid-cols-2 gap-2.5 items-end">
+                    <div>
                       <label htmlFor="far-lot-area" className="text-xs text-slate-300 block mb-1 font-medium">
-                        Lot Area
+                        Lot Area (sq ft)
                       </label>
                       <input
                         id="far-lot-area"
@@ -797,22 +797,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                         className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
-                    <div className="col-span-3">
-                      <label htmlFor="far-input" className="text-xs text-slate-300 block mb-1 font-medium">
-                        FAR
-                      </label>
-                      <input
-                        id="far-input"
-                        type="number"
-                        min={0}
-                        max={24}
-                        step={0.5}
-                        value={calcFar}
-                        onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
-                        className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                    </div>
-                    <div className="col-span-3">
+                    <div>
                       <label htmlFor="far-built" className="text-xs text-slate-300 block mb-1 font-medium">
                         Built Sq Ft
                       </label>
@@ -825,13 +810,28 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                         className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
-                    <div className="col-span-2">
+                    <div>
+                      <label htmlFor="far-input" className="text-xs text-slate-300 block mb-1 font-medium">
+                        FAR (0.0 – 24.0)
+                      </label>
+                      <input
+                        id="far-input"
+                        type="number"
+                        min={0}
+                        max={24}
+                        step={0.5}
+                        value={calcFar}
+                        onChange={(e) => setCalcFar(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
+                        className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-900 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                    <div>
                       <Button
                         type="button"
                         size="sm"
                         variant="outline"
                         onClick={handleResetFarCalc}
-                        className="w-full h-[30px] px-1.5 border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-[11px] font-semibold cursor-pointer"
+                        className="w-full h-[30px] border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 text-xs font-semibold cursor-pointer"
                         title="Reset FAR calculator"
                       >
                         Reset
@@ -1059,11 +1059,11 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                   <div className="space-y-2.5 flex-1 flex flex-col">
                     {activeCase.adjacentLots.map((lot, idx) => (
                       <div key={idx} className="flex-1 p-3 rounded-lg bg-slate-950 border border-slate-800 flex flex-col justify-between gap-2">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
                           <span className="font-mono font-semibold text-white text-xs">{lot.lot}</span>
                           <Badge
                             variant="outline"
-                            className="w-[178px] justify-center text-center text-[9.5px] font-semibold border-slate-700 bg-slate-900 text-slate-200 uppercase shrink-0"
+                            className="px-2 py-0.5 text-[9px] font-semibold border-slate-700 bg-slate-900 text-slate-200 uppercase shrink-0 whitespace-nowrap"
                           >
                             {lot.status}
                           </Badge>

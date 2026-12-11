@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
@@ -225,9 +226,9 @@ export function ReportsView() {
             <div className="flex flex-wrap items-center justify-between gap-3 pr-6">
               <div>
                 <DialogTitle className="text-base font-bold text-white">{selectedReport?.title}</DialogTitle>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <DialogDescription className="text-xs text-slate-400 mt-0.5">
                   {selectedReport?.pill} • {selectedReport?.date} • {selectedReport?.shortImpact}
-                </p>
+                </DialogDescription>
               </div>
               {selectedReport && (
                 <a href={selectedReport.path} target="_blank" rel="noopener noreferrer">

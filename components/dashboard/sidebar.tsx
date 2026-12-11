@@ -43,18 +43,18 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
     <aside
       className={cn(
         "flex h-full shrink-0 flex-col bg-sidebar border-r border-sidebar-border select-none print:hidden transition-all duration-200",
-        collapsed ? "w-[68px]" : "w-[360px]"
+        collapsed ? "w-[68px]" : "w-[396px]"
       )}
     >
       {/* Brand Header */}
-      <div className="flex items-center justify-between gap-2 px-4 py-4 border-b border-sidebar-border">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-4 border-b border-sidebar-border">
+        <div className="flex items-center gap-2 min-w-0">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-600/15 border border-blue-500/30">
             <Building2 className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0">
-              <span className="text-[12px] font-bold tracking-tight text-slate-100 whitespace-nowrap">
+              <span className="text-[11.5px] font-bold tracking-tight text-slate-100 whitespace-nowrap">
                 Cushman &amp; Wakefield - Air Rights Decision Desk
               </span>
               <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap mt-0.5">
@@ -113,13 +113,13 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-sidebar-border px-3.5 pt-3 pb-10 bg-slate-950/40">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600/20 border border-blue-500/30 text-[11px] font-bold text-blue-400">
+      <div className="border-t border-sidebar-border px-3 pt-3 pb-10 bg-slate-950/40">
+        <div className="flex items-center gap-2">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600/20 border border-blue-500/30 text-[10px] font-bold text-blue-400">
             CW
           </div>
           {!collapsed && (
-            <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap">
+            <span className="text-[9.5px] font-medium text-slate-400 whitespace-nowrap">
               Cushman &amp; Wakefield - NYC Development-Site Practice - Group 38 - Demo
             </span>
           )}
