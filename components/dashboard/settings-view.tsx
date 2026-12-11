@@ -251,7 +251,7 @@ export function SettingsView() {
               </TableRow>
               <TableRow className="border-[#A7F3D0]/60 bg-[#F0FDF4]">
                 <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">Case 2 (Long Island City)</TableCell>
-                <TableCell className="px-6 py-2.5 text-xs font-mono text-red-700">BBL 1-00073-0001 • $0 • Red: Stop this route (no TDR documented)</TableCell>
+                <TableCell className="px-6 py-2.5 text-xs font-mono text-red-700">BBL 4-00073-0001 • $0 • Red: Stop this route (no TDR documented)</TableCell>
               </TableRow>
               <TableRow className="border-[#A7F3D0]/60">
                 <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">Case 3 (West Chelsea)</TableCell>

@@ -38,7 +38,7 @@ const PINS_DATA: WatchlistPin[] = [
   { id: "y3", label: "Court Square TDR", area: "Long Island City", bbl: "4-00078-0022", permits: 4, status: "Monitoring", marketComp: 210, note: "High-density M1-5/R9 assemblage; excess FAR available." },
   { id: "y4", label: "UES Development Site", area: "Upper East Side", bbl: "1-01407-0015", permits: 1, status: "Monitoring", marketComp: 320, note: "E 72nd St unused FAR confirmed; 18.5k sq ft available." },
   { id: "y5", label: "DUMBO Waterfront", area: "Brooklyn", bbl: "3-00019-0001", permits: 3, status: "Monitoring", marketComp: 290, note: "Air rights easement detected for waterfront over-build." },
-  { id: "y6", label: "Long Island City (Case 2)", area: "Long Island City", bbl: "1-00073-0001", permits: 5, status: "Red - Stop", marketComp: 0, note: "DOB Alt-1 Filing #12398402 does not create TDR." },
+  { id: "y6", label: "Long Island City (Case 2)", area: "Long Island City", bbl: "4-00073-0001", permits: 5, status: "Red - Stop", marketComp: 0, note: "DOB Alt-1 Filing #12398402 does not create TDR." },
   { id: "y7", label: "Meatpacking TDR", area: "West Village", bbl: "1-00628-0001", permits: 4, status: "Monitoring", marketComp: 410, note: "Special West Chelsea District commercial air rights inventory." },
   { id: "y8", label: "Downtown BK Alpha", area: "Brooklyn", bbl: "3-00149-0001", permits: 8, status: "High Volatility", marketComp: 260, note: "Albee Square West excess tower capacity; C6-4 validation." },
   { id: "g1", label: "West Chelsea (Case 3)", area: "West Chelsea", bbl: "1-00376-0011/0013", permits: 4, status: "Amber - Withheld", marketComp: 0, note: "BBL 1-00376-0011/0013 • Amber: Prior agreement review pending. Withheld - pending evidence." },

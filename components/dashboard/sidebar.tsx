@@ -120,7 +120,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
             <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">Canonical Numbers</div>
               <div className="text-gray-800 font-mono">Case 1: 1-01280-0014 • 48k sf • $938/BSF • $45.0M</div>
-              <div className="text-red-700 font-mono">Case 2: 1-00073-0001 • $0 (No TDR)</div>
+              <div className="text-red-700 font-mono">Case 2: 4-00073-0001 • $0 (No TDR)</div>
               <div className="text-amber-900 font-mono">Case 3: 1-00376-0011/0013 • Withheld</div>
             </div>
 
@@ -135,7 +135,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
             <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">How to Present This Demo</div>
               <div className="text-gray-800">
-                1. Case 1: Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal 1988 ZLDA (Withheld).
+                1. Case 1: Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal prior agreement (Withheld).
               </div>
             </div>
           </div>

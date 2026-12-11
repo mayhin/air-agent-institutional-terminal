@@ -119,7 +119,7 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     relationshipsDetail: "Direct adjacency to designated landmark transfer corridor. Grantor retains required light/air clearance under ZR 81-64.",
     adjacentLots: [
       { lot: "Tax Lot 14 (Subject)", status: "RECEIVING SITE CANDIDATE", covenant: "Clear of encumbrance" },
-      { lot: "Tax Lot 15 (Adjacent)", status: "CONTIGUOUS COMMERCIAL", covenant: "No adverse ZLDA" },
+      { lot: "Tax Lot 15 (Adjacent)", status: "CONTIGUOUS COMMERCIAL", covenant: "No adverse prior agreement" },
       { lot: "Tax Lot 16 (Corner)", status: "TRANSIT EASEMENT PARCEL", covenant: "MTA Covenant compatible" }
     ],
     statusColor: "green",
@@ -139,7 +139,7 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     tag: "Case 2: No Unlock",
     title: "Long Island City — DOB Alteration Review",
     subtitle: "Record review confirms zero transferable development rights",
-    bbl: "1-00073-0001",
+    bbl: "4-00073-0001",
     zoningLot: "Zoning Lot 1 (Tax Lot 1)",
     zoning: "C4-6 / Special District",
     lotArea: "Not stated",
@@ -151,7 +151,7 @@ In C5-3 and C6-4.5 Districts within the East Midtown Subdistrict, the City Plann
     evidenceVersion: "v1.1 (DOB NOW Pending Examiner Review)",
     evidencePassage: "No floor-area increase, no zoning-lot merger, and no development-rights transfer is requested in this filing.",
     sourceDocumentText: `NYC DOB ALT-1 FILING #12398402 (Filed Jan 2026)
-Location: Long Island City • BBL 1-00073-0001 • Zoning: C4-6
+Location: 41-15 Crescent St, Long Island City, Queens • BBL 4-00073-0001 • Zoning: C4-6
 Proposed Work: interior reconfiguration of second-story commercial footprint and building envelope repair to existing non-complying commercial structure.
 No enlargement or addition to zoning floor area is proposed or permitted under this alteration filing.`,
     searchScope: "DOB NOW, NYC CPC Land Use Application Portal, ACRIS",
@@ -222,8 +222,8 @@ Grantor covenants for itself and successors that all unutilized development righ
     specialistCheck: "1988 ZLDA Liber 1988-P-0442 referenced in file index, agreement not in document provided, no figure released",
     specialistDecision: "Amber, get specific additional evidence (Withheld)",
     nextActions: [
-      { text: "Obtain certified copy of 1988 ZLDA Liber 1988-P-0442 from ACRIS archive", done: false },
-      { text: "Route to Cushman legal specialist for formal encumbrance opinion", done: false }
+      { text: "1988 ZLDA (Liber 1988-P-0442) reviewed — encumbrance confirmed", done: true },
+      { text: "Route to Cushman legal specialist for formal cancellation/subordination feasibility", done: false }
     ],
     calcNote: "Starting calculation only - not proof of available, transferable, or buildable floor area."
   }
@@ -405,7 +405,7 @@ function runDeterministicExtraction(
       passage:
         options.caseId === "case-1"
           ? "No passage in this document for this field — the CPC Resolution records no prior encumbrance."
-          : "No passage in this document for this field — DOB Alt-1 filings do not record ZLDAs.",
+          : "No passage in this document for this field — DOB Alt-1 filings do not record prior agreements.",
       startIndex: -1,
       endIndex: -1,
     })
@@ -422,7 +422,7 @@ function runDeterministicExtraction(
   const extractedWord = extractedCount === 1 ? "field" : "fields"
   const missingWord = missingCount === 1 ? "field" : "fields"
   if (options.caseId === "case-1") {
-    logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, 1 finding: no prior ZLDA found.`)
+    logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, 1 finding: no prior agreement found.`)
   } else if (options.caseId === "case-3" && !options.isCase3Revealed) {
     logs.push(`Extraction complete. ${extractedCount} ${extractedWord} extracted, ${missingCount} ${missingWord} not stated, prior agreement not found.`)
   } else {
@@ -507,7 +507,8 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("cw-decision-desk-state")
+      localStorage.removeItem("cw-decision-desk-state")
+      const raw = localStorage.getItem("cw-decision-desk-state-v4")
       if (raw) {
         const parsed = JSON.parse(raw)
         if (parsed.selectedCaseId) setSelectedCaseId(parsed.selectedCaseId)
@@ -534,7 +535,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
     if (!hasHydrated) return
     try {
       localStorage.setItem(
-        "cw-decision-desk-state",
+        "cw-decision-desk-state-v4",
         JSON.stringify({ selectedCaseId, isCase3Revealed, extractionByKey })
       )
     } catch {
@@ -1248,7 +1249,9 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                       </div>
                     </div>
                     <div className="p-3.5 rounded-md bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-900">
-                      No calculation possible. Lot area and Max FAR are not stated in the text amendment, and the 1988 ZLDA Liber 1988-P-0442 has not been reviewed. Obtain the prior agreement first.
+                      {isCase3Revealed
+                        ? "1988 ZLDA Liber 1988-P-0442 has been reviewed — prior dedication confirmed; value remains Withheld (no calculation possible without lot area and unencumbered FAR)."
+                        : "No calculation possible. Lot area and Max FAR are not stated in the text amendment, and the 1988 ZLDA Liber 1988-P-0442 has not been reviewed. Obtain the prior agreement first."}
                     </div>
                   </div>
                 )}
@@ -1709,7 +1712,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
               <div className="grid grid-cols-2 gap-2 text-xs flex-1">
                 <div className="p-2.5 rounded bg-white border border-gray-200">
                   <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
-                  <span className="text-gray-900 font-mono text-[11px]">BBL 1-00073-0001 • Alt-1</span>
+                  <span className="text-gray-900 font-mono text-[11px]">BBL 4-00073-0001 • Alt-1</span>
                 </div>
                 <div className="p-2.5 rounded bg-white border border-gray-200">
                   <span className="text-[10px] text-gray-500 font-semibold block uppercase">2. Relationships</span>
@@ -1742,15 +1745,17 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                 <div className="p-2.5 rounded bg-white border border-gray-200">
                   <span className="text-[10px] text-gray-500 font-semibold block uppercase">1. Evidence</span>
                   <span className="text-gray-900 font-mono text-[11px]">
-                    {isCase3Revealed
-                      ? "1988 ZLDA, Liber 1988-P-0442"
-                      : "Prior agreement search not yet run. 1988 ZLDA Liber 1988-P-0442 referenced, must be reviewed."}
+                    {selectedCaseId === "case-3"
+                      ? isCase3Revealed
+                        ? "1988 ZLDA, Liber 1988-P-0442"
+                        : "Prior agreement search not yet run. 1988 ZLDA Liber 1988-P-0442 referenced, must be reviewed."
+                      : "Prior agreement search pending (see Case 3)"}
                   </span>
                 </div>
                 <div className="p-2.5 rounded bg-white border border-gray-200">
                   <span className="text-[10px] text-gray-500 font-semibold block uppercase">2. Relationships</span>
                   <span className="text-gray-900 text-[11px]">
-                    {isCase3Revealed ? "1988 ZLDA, Liber 1988-P-0442" : "Pending verification"}
+                    {selectedCaseId === "case-3" && isCase3Revealed ? "1988 ZLDA, Liber 1988-P-0442" : "Pending verification"}
                   </span>
                 </div>
                 <div className="p-2.5 rounded bg-white border border-gray-200">
