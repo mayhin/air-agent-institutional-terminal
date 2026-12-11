@@ -1358,6 +1358,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     </p>
                     <Button
                       onClick={() => setIsCase3Revealed(!isCase3Revealed)}
+                      title={isCase3Revealed ? "Return Case 3 to its unreviewed state (no figure released)" : undefined}
                       className={`w-full font-semibold text-xs uppercase tracking-wider py-2 cursor-pointer ${
                         isCase3Revealed
                           ? "bg-white hover:bg-slate-50 text-amber-900 border border-amber-400"
@@ -1368,7 +1369,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     </Button>
                     {isCase3Revealed && (
                       <p className="text-[11px] text-amber-900 leading-snug">
-                        Unreviewed (provisional) state means: the desk has not yet reviewed the prior agreement, no figure is released.
+                        1988 ZLDA Liber 1988-P-0442 reviewed — encumbrance confirmed; value remains Withheld.
                       </p>
                     )}
                   </div>
@@ -1383,7 +1384,7 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
                     AI suggests, specialist decides. No Green is released without specialist review.
                   </p>
                   <ol className="space-y-2 text-xs leading-relaxed">
-                    {!isExtractionComplete ? (
+                    {!isExtractionComplete && !(isCase3Active && isCase3Revealed) ? (
                       <li className="text-gray-800">
                         <span className="font-mono text-gray-500 mr-1.5">
                           [{selectedCaseId === "case-1" ? "10:14:02" : selectedCaseId === "case-2" ? "10:22:05" : "10:31:10"}]

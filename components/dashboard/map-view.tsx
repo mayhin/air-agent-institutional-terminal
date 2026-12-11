@@ -65,7 +65,7 @@ export const pins: MapPin[] = [
   { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$21.4M" },
 
   // APPROVED UNLOCKS (BLUE)
-  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "West Chelsea (Case 3)", address: "West Chelsea Assemblage", bbl: "1-00376-0011/0013", neighborhood: "West Chelsea", detail: "Case 3 subject site. 1988 ZLDA review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld", zoning: "C6-4M", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Withheld", valueLabel: "Withheld, no figure released" },
+  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "West Chelsea (Case 3)", address: "West Chelsea Assemblage", bbl: "1-00376-0011/0013", neighborhood: "West Chelsea", detail: "Case 3 subject site. Prior agreement review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld", zoning: "C6-4M", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Withheld", valueLabel: "Withheld, no figure released" },
   { id: "g2", position: { lat: 40.7128, lng: -74.0060 }, type: "unlock", label: "Civic Center Validation", address: "250 Broadway", bbl: "1-00121-0001", neighborhood: "Civic Center", detail: "Realized financial upside.", rights: "Commercial (C6-4)", impact: "Approved unlock: +$9.2M", statusLabel: "Approved Unlock", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$9.2M" },
   { id: "g3", position: { lat: 40.7725, lng: -73.9835 }, type: "unlock", label: "Lincoln Center North", address: "1880 Broadway", bbl: "1-01140-0020", neighborhood: "Upper West Side", detail: "Broadway Transit Bonus. +25k sq ft validated.", rights: "R10 Inclusionary Housing", impact: "Approved unlock: +$10.2M", statusLabel: "Approved Unlock", zoning: "R10 / C4-7", lotArea: "Not stated", far: "Not stated", transferableSqFt: "25,000 sq ft", valueLabel: "Approved unlock: +$10.2M" },
   { id: "g4", position: { lat: 40.6925, lng: -73.9903 }, type: "unlock", label: "Brooklyn Heights Upside", address: "100 Pierrepont St", bbl: "3-00240-0005", neighborhood: "Brooklyn Heights", detail: "Height increase approval confirmed.", rights: "Landmarks Variance", impact: "Approved unlock: +$7.8M", statusLabel: "Approved Unlock", zoning: "R6 / LH-1", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$7.8M" },
@@ -204,7 +204,8 @@ export function MapView({
   }, [])
 
   useEffect(() => {
-    const saved = localStorage.getItem("air-agent-watchlist")
+    localStorage.removeItem("air-agent-watchlist")
+    const saved = localStorage.getItem("cw-watchlist-v2")
     if (saved) setWatchlist(JSON.parse(saved))
   }, [])
 
@@ -227,12 +228,12 @@ export function MapView({
   }, [isTilesLoaded])
 
   const toggleWatchlist = (pin: MapPin) => {
-    const currentWatchlist = JSON.parse(localStorage.getItem("air-agent-watchlist") || "[]")
+    const currentWatchlist = JSON.parse(localStorage.getItem("cw-watchlist-v2") || "[]")
     const updated = currentWatchlist.includes(pin.id)
       ? currentWatchlist.filter((id: string) => id !== pin.id)
       : [...currentWatchlist, pin.id]
     setWatchlist(updated)
-    localStorage.setItem("air-agent-watchlist", JSON.stringify(updated))
+    localStorage.setItem("cw-watchlist-v2", JSON.stringify(updated))
     window.dispatchEvent(new Event("storage"))
   }
 

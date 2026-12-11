@@ -132,10 +132,14 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
               <div className="text-gray-800"><strong className="font-mono text-[#065F46]">CORE</strong> Main decision view.</div>
             </div>
 
-            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-snug">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">How to Present This Demo</div>
-              <div className="text-gray-800">
-                1. Case 1: Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal prior agreement (Withheld).
+              <div className="text-gray-800 break-words">
+                1. Case 1: Live Extraction ($45.0M).
+                <br />
+                2. Case 2: $0 stop.
+                <br />
+                3. Case 3: Reveal prior agreement (Withheld).
               </div>
             </div>
           </div>

@@ -58,7 +58,8 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
 
   const loadWatchlist = () => {
     try {
-      const savedIds: string[] = JSON.parse(localStorage.getItem("air-agent-watchlist") || "[]")
+      localStorage.removeItem("air-agent-watchlist")
+      const savedIds: string[] = JSON.parse(localStorage.getItem("cw-watchlist-v2") || "[]")
       const enrichedData = savedIds.map(
         (id) =>
           PINS_DATA.find((p) => p.id === id) || {
@@ -85,9 +86,9 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
   }, [])
 
   const removeItem = (id: string) => {
-    const currentIds: string[] = JSON.parse(localStorage.getItem("air-agent-watchlist") || "[]")
+    const currentIds: string[] = JSON.parse(localStorage.getItem("cw-watchlist-v2") || "[]")
     const updatedIds = currentIds.filter((itemId) => itemId !== id)
-    localStorage.setItem("air-agent-watchlist", JSON.stringify(updatedIds))
+    localStorage.setItem("cw-watchlist-v2", JSON.stringify(updatedIds))
     loadWatchlist()
     window.dispatchEvent(new Event("storage"))
   }
