@@ -25,9 +25,9 @@ interface CompRow {
 }
 
 const COMP_DATA: CompRow[] = [
-  { site: "Alpha", address: "5 East 55th St", pricePerBsf: "$315" },
-  { site: "Midtown East comps (average)", address: "Midtown East", pricePerBsf: "$300" },
-  { site: "Beta", address: "9 East 53rd St", pricePerBsf: "$850" },
+  { site: "Alpha comp", address: "5 East 55th St", pricePerBsf: "$315" },
+  { site: "Midtown East average comp", address: "Midtown East", pricePerBsf: "$300" },
+  { site: "Beta comp (high-end outlier, not used in Case 1 $45.0M)", address: "9 East 53rd St (no date/source)", pricePerBsf: "$850" },
 ]
 
 const columnHelper = createColumnHelper<CompRow>()
@@ -96,7 +96,7 @@ export function TopCompsTable() {
             {table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} className="border-[#A7F3D0]/60 even:bg-[#F0FDF4] hover:bg-[#ECFDF5]">
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="py-2 px-3 text-xs whitespace-normal">
+                  <TableCell key={cell.id} className="py-1.5 px-3 text-xs whitespace-normal">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

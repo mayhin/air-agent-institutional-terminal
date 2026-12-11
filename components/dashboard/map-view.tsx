@@ -40,17 +40,17 @@ export interface MapPin {
 
 export const pins: MapPin[] = [
   // REZONING SIGNALS (RED)
-  { id: "r1", position: { lat: 40.7484, lng: -74.0019 }, type: "rezoning", label: "West Chelsea Rezoning", address: "540 W 26th St", bbl: "1-00695-0001", neighborhood: "Chelsea", detail: "Block 695. Active regulatory volatility.", rights: "M1-5 to C6-3 Transition", impact: "Transfer value: +$8.2M", statusLabel: "Rezoning Risk" },
+  { id: "r1", position: { lat: 40.7484, lng: -74.0019 }, type: "rezoning", label: "West Chelsea site 2 (Block 695)", address: "540 W 26th St", bbl: "1-00695-0001", neighborhood: "Chelsea", detail: "Different site from Case 3. Active regulatory volatility.", rights: "M1-5 to C6-3 Transition", impact: "$8.2M at risk", statusLabel: "Rezoning Risk" },
   { id: "r2", position: { lat: 40.7061, lng: -74.0092 }, type: "rezoning", label: "FiDi East", address: "80 Pine St", bbl: "1-00041-0001", neighborhood: "Financial District", detail: "80 Pine St. Commercial-to-residential pivot.", rights: "Article 7-B Credits", impact: "Est. unlock: +$15.5M", statusLabel: "Rezoning Risk" },
   { id: "r3", position: { lat: 40.7194, lng: -73.9512 }, type: "rezoning", label: "Williamsburg North", address: "145 N 7th St", bbl: "3-02324-0010", neighborhood: "Williamsburg", detail: "N 7th St. Mixed-use text amendment.", rights: "R6B to R7A Upzoning", impact: "Est. unlock: +$8.2M", statusLabel: "Rezoning Risk" },
   { id: "r4", position: { lat: 40.8075, lng: -73.9465 }, type: "rezoning", label: "Harlem Corridor", address: "215 W 125th St", bbl: "1-01962-0020", neighborhood: "Harlem", detail: "125th St. Density alignment shift.", rights: "C4-4D Density Bonus", impact: "Est. unlock: +$10.4M", statusLabel: "Rezoning Risk" },
   { id: "r5", position: { lat: 40.7549, lng: -73.9941 }, type: "rezoning", label: "Hudson Yards Phase 2", address: "500 11th Ave", bbl: "1-00705-0005", neighborhood: "Hudson Yards", detail: "11th Ave. High-impact FAR shift.", rights: "Special Hudson Yards District", impact: "Est. unlock: +$54.0M", statusLabel: "Rezoning Risk" },
   { id: "r6", position: { lat: 40.6765, lng: -73.9882 }, type: "rezoning", label: "Gowanus Canal", address: "365 4th Ave", bbl: "3-00462-0012", neighborhood: "Gowanus", detail: "4th Ave Corridor. Implementation phase.", rights: "Mandatory Housing (MIH)", impact: "Est. unlock: +$22.1M", statusLabel: "Rezoning Risk" },
   { id: "r7", position: { lat: 40.7247, lng: -73.9977 }, type: "rezoning", label: "SoHo/NoHo Plan", address: "560 Broadway", bbl: "1-00512-0008", neighborhood: "SoHo", detail: "Broadway & Prince. Institutional density shift.", rights: "Quality Housing Program", impact: "Est. unlock: +$19.8M", statusLabel: "Rezoning Risk" },
-  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown", address: "650 3rd Ave", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "3rd Ave. Landmark TDR receiving site (Case 1).", rights: "C5-3 • FAR 12.0", impact: "Clean unlock: +$45.0M", statusLabel: "Rezoning Risk" },
+  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown (Case 1)", address: "200 Park Avenue", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "Case 1 subject site. 48,000 sq ft transferable @ $938/BSF.", rights: "C5-3 • Max FAR 12.0", impact: "Subject value: $45.0M", statusLabel: "Rezoning Risk" },
 
   // TRANSFER INVENTORY (AMBER / GOLD)
-  { id: "y1", position: { lat: 40.7488, lng: -73.9446 }, type: "transfer", label: "LIC Air Rights", address: "24-02 44th Rd", bbl: "4-00100-0001", neighborhood: "Long Island City", detail: "Block 100. 32,010 sq ft transfer inventory.", rights: "TDR / Inclusionary Rights", impact: "Transfer value: +$12.0M", statusLabel: "Transfer Inventory" },
+  { id: "y1", position: { lat: 40.7488, lng: -73.9446 }, type: "transfer", label: "LIC site 2 (REP-001)", address: "24-02 44th Rd", bbl: "4-00100-0001", neighborhood: "Long Island City", detail: "Different site from Case 2. 32,010 sq ft × $375/BSF spread.", rights: "TDR / Inclusionary Rights", impact: "Spread gain: +$12.0M", statusLabel: "Transfer Inventory" },
   { id: "y2", position: { lat: 40.7527, lng: -73.9772 }, type: "transfer", label: "Grand Central Terminal", address: "89 E 42nd St", bbl: "1-01280-0001", neighborhood: "Midtown East", detail: "Park Ave landmark lot (separate from 1-01280-0014).", rights: "C5-3 • FAR 12.0", impact: "Transfer value: +$42.1M", statusLabel: "Transfer Inventory" },
   { id: "y3", position: { lat: 40.7478, lng: -73.9438 }, type: "transfer", label: "Court Square TDR", address: "44-16 23rd St", bbl: "4-00078-0022", neighborhood: "Long Island City", detail: "44-16 23rd St. High-density assemblage.", rights: "M1-5/R9 Excess FAR", impact: "Transfer value: +$13.5M", statusLabel: "Transfer Inventory" },
   { id: "y4", position: { lat: 40.7749, lng: -73.9654 }, type: "transfer", label: "UES Development Site", address: "135 E 72nd St", bbl: "1-01407-0015", neighborhood: "Upper East Side", detail: "E 72nd St. Unused FAR: 18.5k sq ft.", rights: "Excess Floor Area", impact: "Transfer value: +$11.2M", statusLabel: "Transfer Inventory" },
@@ -60,7 +60,7 @@ export const pins: MapPin[] = [
   { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory" },
 
   // APPROVED UNLOCKS (BLUE)
-  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "Flatiron District - Needs a human", address: "175 5th Ave", bbl: "1-00850-0012", neighborhood: "Flatiron", detail: "Amber: Prior agreement review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld" },
+  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "West Chelsea (Case 3)", address: "West Chelsea Assemblage", bbl: "1-00376-0011/0013", neighborhood: "West Chelsea", detail: "Case 3 subject site. 1988 ZLDA review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld" },
   { id: "g2", position: { lat: 40.7128, lng: -74.0060 }, type: "unlock", label: "Civic Center Validation", address: "250 Broadway", bbl: "1-00121-0001", neighborhood: "Civic Center", detail: "Realized financial upside.", rights: "Commercial (C6-4)", impact: "Approved unlock: +$9.2M", statusLabel: "Approved Unlock" },
   { id: "g3", position: { lat: 40.7725, lng: -73.9835 }, type: "unlock", label: "Lincoln Center North", address: "1880 Broadway", bbl: "1-01140-0020", neighborhood: "Upper West Side", detail: "Broadway Transit Bonus. +25k sq ft validated.", rights: "R10 Inclusionary Housing", impact: "Approved unlock: +$10.2M", statusLabel: "Approved Unlock" },
   { id: "g4", position: { lat: 40.6925, lng: -73.9903 }, type: "unlock", label: "Brooklyn Heights Upside", address: "100 Pierrepont St", bbl: "3-00240-0005", neighborhood: "Brooklyn Heights", detail: "Height increase approval confirmed.", rights: "Landmarks Variance", impact: "Approved unlock: +$7.8M", statusLabel: "Approved Unlock" },
@@ -75,9 +75,13 @@ type FilterType = "all" | "transfer" | "unlock" | "rezoning"
 function MapController({
   targetPin,
   onTargetHandled,
+  filteredPins,
+  activeFilter,
 }: {
   targetPin: MapPin | null
   onTargetHandled: () => void
+  filteredPins: MapPin[]
+  activeFilter: FilterType
 }) {
   const map = useMap()
   useEffect(() => {
@@ -87,34 +91,31 @@ function MapController({
       onTargetHandled()
     }
   }, [map, targetPin, onTargetHandled])
+
+  useEffect(() => {
+    if (!map || targetPin || filteredPins.length === 0) return
+    if (activeFilter !== "all" && typeof google !== "undefined" && google.maps) {
+      const bounds = new google.maps.LatLngBounds()
+      filteredPins.forEach((p) => bounds.extend(p.position))
+      map.fitBounds(bounds, 48)
+    }
+  }, [map, activeFilter, filteredPins, targetPin])
   return null
 }
 
-function ParcelDiagramSvg({ pin }: { pin: MapPin }) {
+function ParcelDetailsTable({ pin }: { pin: MapPin }) {
   return (
     <div className="w-full rounded-md bg-emerald-50/70 border border-emerald-200 p-2.5 text-slate-900">
-      <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
         <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
-          PARCEL DIAGRAM
+          PARCEL RECORD
         </span>
         <span className="text-[10px] font-mono text-slate-700">BBL: {pin.bbl}</span>
       </div>
-      <div className="flex items-center gap-3">
-        <svg width="88" height="48" viewBox="0 0 88 48" className="shrink-0" aria-label="Parcel schematic diagram">
-          <rect x="2" y="4" width="24" height="40" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
-          <rect x="30" y="4" width="28" height="40" rx="2" fill="#D1FAE5" stroke="#059669" strokeWidth="1.5" />
-          <rect x="62" y="4" width="24" height="40" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
-          <line x1="26" y1="24" x2="30" y2="24" stroke="#D97706" strokeWidth="1.5" strokeDasharray="2 1" />
-          <text x="44" y="27" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="600" fontFamily="monospace">
-            LOT
-          </text>
-        </svg>
-        <div className="text-[11px] leading-snug min-w-0">
-          <div className="font-semibold text-slate-900 truncate">{pin.address}</div>
-          <div className="text-slate-600 truncate">
-            {pin.neighborhood} • {pin.statusLabel}
-          </div>
-        </div>
+      <div className="text-[11px] leading-snug space-y-0.5">
+        <div className="font-semibold text-slate-900">{pin.address}</div>
+        <div className="text-slate-600">{pin.neighborhood} • {pin.statusLabel}</div>
+        <div className="text-slate-700">{pin.detail}</div>
       </div>
     </div>
   )
@@ -309,15 +310,19 @@ export function MapView({
         }}
         className="h-9 px-3 rounded-md bg-[#F0FDF4] border border-[#A7F3D0] text-xs font-semibold text-[#065F46] focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
       >
-        <option value="all">Filtered to 3 sites • All ({pins.length})</option>
-        <option value="transfer">Transfer Inventory</option>
-        <option value="unlock">Approved Unlocks</option>
-        <option value="rezoning">Rezoning Risk</option>
+        <option value="all">All ({pins.length})</option>
+        <option value="transfer">Transfer Inventory ({pins.filter((p) => p.type === "transfer").length})</option>
+        <option value="rezoning">Rezoning Risk ({pins.filter((p) => p.type === "rezoning").length})</option>
+        <option value="unlock">Approved ({pins.filter((p) => p.type === "unlock").length})</option>
       </select>
+
+      <span className="text-[11px] font-medium text-[#065F46] bg-[#D1FAE5] border border-[#A7F3D0] px-2 py-1 rounded">
+        3 active sites in demo • {filteredPins.length}/{pins.length} shown
+      </span>
 
       {/* Intelligence Legend in Toolbar */}
       <div className="flex items-center gap-3 text-[11px] text-slate-700 font-medium shrink-0">
-        <span className="text-slate-500 uppercase font-semibold tracking-wider">Intelligence:</span>
+        <span className="text-slate-500 uppercase font-semibold tracking-wider">Districts / Signals:</span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Rezoning
         </span>
@@ -394,7 +399,7 @@ export function MapView({
               >
                 {watchlist.includes(pin.id) ? (
                   <>
-                    <Check className="h-3 w-3" /> Added
+                    <Check className="h-3 w-3" /> Added to Watchlist
                   </>
                 ) : (
                   <>
@@ -415,7 +420,7 @@ export function MapView({
             <div className="h-12 w-12 rounded-full border-2 border-emerald-200 border-t-emerald-600 animate-spin" />
             <Building className="h-5 w-5 text-emerald-600 absolute inset-0 m-auto" strokeWidth={1.75} />
           </div>
-          <p className="text-sm font-semibold text-slate-900 uppercase tracking-tight">Loading map tiles...</p>
+          <p className="text-sm font-semibold text-slate-900 tracking-tight">Loading map</p>
         </div>
       )}
 
@@ -428,14 +433,23 @@ export function MapView({
 
       <APIProvider apiKey={API_KEY}>
         <Map
-          defaultCenter={{ lat: 40.745, lng: -73.98 }}
+          defaultCenter={{ lat: 40.752, lng: -73.978 }}
           defaultZoom={13}
           mapId="light-map-explorer"
-          disableDefaultUI={true}
+          disableDefaultUI={false}
+          zoomControl={true}
+          streetViewControl={false}
+          mapTypeControl={false}
+          fullscreenControl={false}
           gestureHandling={isFullScreen ? "greedy" : "auto"}
           onTilesLoaded={() => setIsTilesLoaded(true)}
         >
-          <MapController targetPin={targetPin} onTargetHandled={() => setTargetPin(null)} />
+          <MapController
+            targetPin={targetPin}
+            onTargetHandled={() => setTargetPin(null)}
+            filteredPins={filteredPins}
+            activeFilter={activeFilter}
+          />
 
           {(isTilesLoaded || loadTimedOut) &&
             filteredPins.map((pin) => (
@@ -452,7 +466,7 @@ export function MapView({
           {selectedPin && (
             <InfoWindow position={selectedPin.position} onCloseClick={() => setSelectedPin(null)}>
               <div className="p-1.5 min-w-[290px] max-w-[320px] bg-white text-slate-900 font-sans space-y-2.5">
-                <ParcelDiagramSvg pin={selectedPin} />
+                <ParcelDetailsTable pin={selectedPin} />
 
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-bold text-sm text-slate-900 truncate">{selectedPin.label}</h3>
@@ -468,7 +482,7 @@ export function MapView({
                   >
                     {watchlist.includes(selectedPin.id) ? (
                       <>
-                        <Check className="h-3 w-3" /> Added
+                        <Check className="h-3 w-3" /> Added to Watchlist
                       </>
                     ) : (
                       <>
@@ -488,7 +502,7 @@ export function MapView({
                     </tr>
                     <tr>
                       <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                        METRIC
+                        VALUE / RISK
                       </th>
                       <td className="py-1.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
                         {selectedPin.impact}
@@ -543,7 +557,7 @@ export function MapView({
                 >
                   {watchlist.includes(selectedPin.id) ? (
                     <>
-                      <Check className="h-3 w-3" /> Added
+                      <Check className="h-3 w-3" /> Added to Watchlist
                     </>
                   ) : (
                     <>
@@ -552,7 +566,7 @@ export function MapView({
                   )}
                 </button>
               </div>
-              <ParcelDiagramSvg pin={selectedPin} />
+              <ParcelDetailsTable pin={selectedPin} />
               <table className="w-full text-left border-collapse text-xs">
                 <tbody>
                   <tr className="border-b border-slate-200/80">

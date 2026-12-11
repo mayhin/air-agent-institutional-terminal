@@ -135,12 +135,12 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-semibold text-gray-900">West Chelsea Rezoning — Block 695</p>
+                    <p className="font-semibold text-gray-900">West Chelsea site 2 — Block 695</p>
                     <p className="text-gray-600 mt-1">540 W 26th St • <span className="font-mono">BBL 1-00695-0001</span></p>
                   </div>
                   <div className="pt-2.5 border-t border-gray-200 flex items-center justify-between">
-                    <span className="text-gray-600">Transfer value</span>
-                    <span className="font-mono font-bold text-red-600">+$8.2M</span>
+                    <span className="text-gray-600">Rezoning exposure (risk)</span>
+                    <span className="font-mono font-bold text-red-600">$8.2M at risk</span>
                   </div>
                 </CardContent>
               </Card>

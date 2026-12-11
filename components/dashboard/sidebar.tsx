@@ -98,7 +98,10 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
                   <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   {!collapsed && <span className="whitespace-nowrap">{item.label}</span>}
                   {!collapsed && item.id === "decision-desk" && (
-                    <span className="ml-auto text-[10px] bg-[#059669] text-white px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider">
+                    <span
+                      title="CORE means the main decision view."
+                      className="ml-auto text-[10px] bg-[#059669] text-white px-1.5 py-0.5 rounded font-semibold uppercase tracking-wider"
+                    >
                       Core
                     </span>
                   )}
@@ -110,18 +113,50 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
             )
           })}
         </ul>
+
+        {/* Sidebar Reference Cards (Fill lower space above footer) */}
+        {!collapsed && (
+          <div className="mt-4 space-y-2.5 pb-3">
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+              <div className="font-bold uppercase tracking-wider text-[#065F46]">Canonical Numbers</div>
+              <div className="text-gray-800 font-mono">Case 1: 1-01280-0014 • 48k sf • $938/BSF • $45.0M</div>
+              <div className="text-red-700 font-mono">Case 2: 1-00073-0001 • $0 (No TDR)</div>
+              <div className="text-amber-900 font-mono">Case 3: 1-00376-0011/0013 • Withheld</div>
+            </div>
+
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+              <div className="font-bold uppercase tracking-wider text-[#065F46]">Glossary</div>
+              <div className="text-gray-800"><strong className="font-mono text-[#065F46]">BBL</strong> Tax parcel ID (not a zoning lot).</div>
+              <div className="text-gray-800"><strong className="font-mono text-[#065F46]">FAR</strong> Allowed floor area ÷ lot area.</div>
+              <div className="text-gray-800"><strong className="font-mono text-[#065F46]">BSF / TDR</strong> Buildable sq ft / Transferable rights.</div>
+              <div className="text-gray-800"><strong className="font-mono text-[#065F46]">CORE</strong> Main decision view.</div>
+            </div>
+
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+              <div className="font-bold uppercase tracking-wider text-[#065F46]">How to Present This Demo</div>
+              <div className="text-gray-800 leading-snug">
+                1. Case 1: Run Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal 1988 ZLDA (Withheld).
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
-      {/* Footer */}
-      <div className="border-t border-[#A7F3D0] px-3 pt-3 pb-10 bg-[#ECFDF5]">
-        <div className="flex items-center gap-2">
+      {/* Footer (Two clean lines) */}
+      <div className="border-t border-[#A7F3D0] px-3 py-3 bg-[#ECFDF5]">
+        <div className="flex items-center gap-2.5">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D1FAE5] border border-[#A7F3D0] text-[10px] font-bold text-[#065F46]">
             CW
           </div>
           {!collapsed && (
-            <span className="text-[9.5px] font-medium text-[#065F46] whitespace-nowrap">
-              Cushman &amp; Wakefield - NYC Development-Site Practice - Group 38 - Demo
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="text-[11px] font-bold text-[#065F46]">
+                Cushman &amp; Wakefield
+              </span>
+              <span className="text-[10px] font-medium text-[#065F46]/90">
+                NYC Development-Site Practice, Group 38, Demo
+              </span>
+            </div>
           )}
         </div>
       </div>

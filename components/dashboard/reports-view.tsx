@@ -29,62 +29,62 @@ const SAVED_REPORTS = [
   {
     id: "ALPHA-01",
     pill: "CASE 1 / ALPHA",
-    title: "Alpha One-Pager: LIC Core Underwriting",
-    date: "Generated 2026-02-16",
+    title: "Alpha One-Pager: 200 Park Avenue (Case 1)",
+    date: "Feb 2026 • Group 38",
     status: "Ready",
-    impact: "Net profit +$22.5M Potential",
-    shortImpact: "Net profit +$22.5M",
+    impact: "Subject value $45.0M ($938/BSF)",
+    shortImpact: "Subject value $45.0M",
     path: "/downloads/alpha-one-pager.pdf",
     downloadFilename: "alpha-one-pager.pdf",
     summary:
-      "Underwriting one-pager for LIC Block 100: $315/BSF transfer, $850/BSF dev cost, 4.75% exit cap, 50/50 JV ($67.5M gross, $22.5M net, 68.4% ROI, 34.1% IRR).",
+      "Case 1 reconciled underwriting for 200 Park Avenue (BBL 1-01280-0014, C5-3, Max FAR 12.0): 15,000 sq ft lot × 12.0 = 180,000 allowed − 132,000 built = 48,000 sq ft transferable × $938/BSF = $45.0M.",
   },
   {
     id: "REP-001",
     pill: "REP-001",
-    title: "Long Island City Core Analysis",
-    date: "Generated 2026-02-16",
+    title: "Long Island City Site 2 Analysis",
+    date: "Feb 2026 • Group 38",
     status: "Ready",
-    impact: "Transfer value +$12.0M Potential",
-    shortImpact: "Transfer value +$12.0M",
+    impact: "Spread gain +$12.0M (REP-001)",
+    shortImpact: "Spread gain +$12.0M",
     path: "/downloads/REP-001.pdf",
     downloadFilename: "REP-001_Analysis.pdf",
     summary:
-      "Court Square C6-4 to C6-5 rezoning (+3.0 FAR). Calculation: 32,010 sq ft × $375/BSF spread = +$12.0M transfer value ($109M total site value).",
+      "REP-001, Long Island City site (separate from Case 1 $45.0M and Case 2 $0): 32,010 sq ft × $375 per BSF spread = +$12.0M gain.",
   },
   {
     id: "REP-002",
     pill: "REP-002",
     title: "West Chelsea Block 695 Transfer",
-    date: "Generated 2026-02-14",
+    date: "Feb 2026 • Group 38",
     status: "Ready",
-    impact: "Capital gain +$1.78M Potential",
+    impact: "Capital gain $1,777,000",
     shortImpact: "Capital gain $1,777,000",
     path: "/downloads/REP-002.pdf",
     downloadFilename: "REP-002_Analysis.pdf",
     summary:
-      "Special West Chelsea 18,500 sq ft TDR transfer. Resale value $8,252,000 minus $6,475,000 acquisition = $1,777,000 capital gain.",
+      "Special West Chelsea 18,500 sq ft TDR transfer (separate from Case 3). Resale value $8,252,000 minus $6,475,000 acquisition = $1,777,000 capital gain.",
   },
   {
     id: "REP-003",
     pill: "REP-003",
-    title: "Midtown East Zoning Pivot",
-    date: "Generated 2026-02-12",
+    title: "200 Park Avenue — Case 1 Packet",
+    date: "Feb 2026 • Group 38",
     status: "Ready",
-    impact: "Transfer unlock +$15.5M Potential",
-    shortImpact: "Transfer unlock +$15.5M",
+    impact: "Subject value $45.0M ($938/BSF)",
+    shortImpact: "Subject value $45.0M",
     path: "/downloads/REP-003.pdf",
     downloadFilename: "REP-003_Analysis.pdf",
     summary:
-      "650 3rd Ave C5-3 to C5-5 upgrade (Single-site base value: $186.0M). Unlocks 140,000 sq ft TDR volume (+$15.5M transfer unlock).",
+      "Case 1, 200 Park Avenue (BBL 1-01280-0014, C5-3, Zoning Max FAR 12.0). Transfers 48,000 sq ft @ $938/BSF implied = $45.0M decision value.",
   },
 ]
 
 const REPORT_CHART_DATA = [
-  { name: "Alpha One-Pager", value: 22.5, label: "$22.5M", fill: "#059669" },
+  { name: "Alpha (Case 1)", value: 45.0, label: "$45.0M", fill: "#059669" },
   { name: "REP-001 (LIC)", value: 12.0, label: "$12.0M", fill: "#10B981" },
   { name: "REP-002 (Chelsea)", value: 1.78, label: "$1.78M", fill: "#D97706" },
-  { name: "REP-003 (Midtown)", value: 15.5, label: "$15.5M", fill: "#0284C7" },
+  { name: "REP-003 (200 Park)", value: 45.0, label: "$45.0M", fill: "#0284C7" },
 ]
 
 export function ReportsView() {
@@ -129,11 +129,11 @@ export function ReportsView() {
           <div className="flex items-center gap-2">
             <BarChart3 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
             <h2 className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
-              COMBINED VALUE ACROSS CASES ($M)
+              VALUE BY CASE ($M)
             </h2>
           </div>
           <span className="text-xs text-[#065F46]/80">
-            Feb 2026 Demo Snapshot • Single-site &amp; transfer metrics shown separately
+            Feb 2026 Demo Snapshot • Distinct site &amp; transfer metrics shown separately
           </span>
         </div>
         <CardContent className="p-5 space-y-3">
@@ -143,7 +143,7 @@ export function ReportsView() {
               <BarChart data={REPORT_CHART_DATA} margin={{ top: 24, right: 16, left: 6, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="name" tick={{ fill: "#334155", fontSize: 11 }} tickMargin={6} axisLine={{ stroke: "#CBD5E1" }} tickLine={false} />
-                <YAxis width={46} tick={{ fill: "#64748B", fontSize: 10 }} unit="M" domain={[0, 26]} axisLine={false} tickLine={false} />
+                <YAxis width={46} tick={{ fill: "#64748B", fontSize: 10 }} unit="M" domain={[0, 50]} ticks={[0, 10, 20, 30, 40, 50]} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "#FFFFFF",
@@ -234,38 +234,58 @@ export function ReportsView() {
         ))}
       </div>
 
-      {/* Real PDF Viewer Modal (100% zoom, navpanes=0 so no tiny thumbnail sidebar) */}
+      {/* Native PDF Viewer Modal (fits 100% page width, no Drive chrome, no clipping) */}
       <Dialog open={!!selectedReport} onOpenChange={() => setSelectedReport(null)}>
-        <DialogContent className="sm:max-w-[880px] bg-white border-slate-200 text-slate-900">
-          <DialogHeader className="border-b border-slate-200 pb-3">
+        <DialogContent className="sm:max-w-[880px] max-h-[90vh] bg-white border-[#A7F3D0] text-slate-900">
+          <DialogHeader className="border-b border-[#A7F3D0] pb-3">
             <div className="flex flex-wrap items-center justify-between gap-3 pr-6">
               <div>
                 <DialogTitle className="text-base font-bold text-slate-900">{selectedReport?.title}</DialogTitle>
-                <DialogDescription className="text-xs text-slate-600 mt-0.5 font-sans">
+                <DialogDescription className="text-xs text-[#065F46] mt-0.5 font-sans">
                   {selectedReport?.pill} • {selectedReport?.date} • {selectedReport?.shortImpact}
                 </DialogDescription>
               </div>
               {selectedReport && (
-                <a href={selectedReport.path} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="sm"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    OPEN FULL PDF
-                  </Button>
-                </a>
+                <div className="flex items-center gap-2">
+                  <a href={selectedReport.path} download={selectedReport.downloadFilename}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-xs font-semibold gap-1.5 cursor-pointer"
+                    >
+                      <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      Download
+                    </Button>
+                  </a>
+                  <a href={selectedReport.path} target="_blank" rel="noopener noreferrer">
+                    <Button
+                      size="sm"
+                      className="bg-[#059669] hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5 cursor-pointer"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      OPEN FULL PDF
+                    </Button>
+                  </a>
+                </div>
               )}
             </div>
           </DialogHeader>
 
           {selectedReport && (
             <div className="pt-2">
-              <iframe
-                src={`${selectedReport.path}#zoom=100&navpanes=0`}
-                title={selectedReport.title}
-                className="w-full h-[600px] rounded border border-slate-200 bg-white"
-              />
+              <object
+                data={`${selectedReport.path}#view=FitH&navpanes=0`}
+                type="application/pdf"
+                aria-label={selectedReport.title}
+                className="w-full h-[65vh] max-h-[600px] rounded border border-[#A7F3D0] bg-white"
+              >
+                <p className="p-4 text-xs text-slate-700">
+                  PDF preview unavailable in this browser.{" "}
+                  <a href={selectedReport.path} download={selectedReport.downloadFilename} className="text-[#059669] underline font-semibold">
+                    Download {selectedReport.downloadFilename}
+                  </a>
+                </p>
+              </object>
             </div>
           )}
         </DialogContent>

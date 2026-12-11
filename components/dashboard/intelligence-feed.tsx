@@ -69,33 +69,33 @@ const signals: SignalItem[] = [
     date: "Feb 16, 2026",
     type: "ULURP Filing",
     location: "Long Island City",
-    subdistrict: "Block 100 • Queens",
-    sourceLine: "NYC DCP / DOB NOW / ACRIS",
-    description: "Department of City Planning proposes text amendment for LIC core.",
+    subdistrict: "Block 100 • Queens (REP-001 site)",
+    sourceLine: "City Record Filing 2024-LIC-01",
+    description: "Department of City Planning proposes text amendment for LIC core (32,010 sq ft transfer @ $375/BSF spread).",
     confidence: "92%",
-    impact: "Transfer value: +$12.0M",
+    impact: "Spread gain: +$12.0M (REP-001)",
     trend: "up",
     pinId: "y1",
     currentFar: "5.0",
     proposedFar: "8.0",
     farDelta: "+3.0",
-    taxLots: "45",
-    sqFt: "~380k",
-    avgBsf: "$285",
-    totalSiteValue: "Total site value: $109M",
+    taxLots: "32,010 sq ft (TDR)",
+    sqFt: "32,010 sq ft",
+    avgBsf: "$285 (5-card avg)",
+    totalSiteValue: "Spread gain: +$12.0M (32,010 sq ft × $375/BSF)",
     sourceDoc: "City Record Filing 2024-LIC-01 (Adopted Feb 2026)",
     categories: ["CITYWIDE", "FAR & ZONING"],
     whatItMeans:
-      "Proposed C6-4 to C6-5 density corridor in Court Square expands buildable floor area by +3.0 FAR across 45 tax lots (~380k sq ft).",
+      "Proposed C6-4 to C6-5 density corridor in Court Square (separate from Case 2) models a 32,010 sq ft TDR transfer at $375/BSF spread = +$12.0M.",
     howDeskUsesIt:
-      "Flags Block 100 generating parcels for preliminary counterparty outreach and alpha sensitivity underwriting.",
+      "Flags Block 100 generating parcels for preliminary counterparty outreach. Note: $285/BSF is the 5-card Signal Feed average, not the Case 1 subject price ($938/BSF).",
     whatToVerify: [
       "Confirm Community Board 2 MIH set-aside requirements",
       "Verify ACRIS title chain for any pre-1990 ZLDA restrictions",
     ],
     suggestedActions: [
-      "Run Alpha Sensitivity Simulator on Block 100 parameters",
-      "Add Block 100 receiving candidates to Portfolio Watchlist",
+      "Run Alpha Sensitivity Simulator on reconciled Case 1 parameters",
+      "Inspect REP-001 (Long Island City site) in Reports",
     ],
   },
   {
@@ -104,24 +104,24 @@ const signals: SignalItem[] = [
     date: "Feb 14, 2026",
     type: "Air Rights Transfer",
     location: "West Chelsea",
-    subdistrict: "Block 695 • Manhattan",
-    sourceLine: "NYC DCP / DOB NOW / ACRIS",
-    description: "New transfer application filed for Block 695. Development site actively marketed.",
+    subdistrict: "Block 695 • Manhattan (Site 2)",
+    sourceLine: "DOB / DCP App 2026-WCH-695",
+    description: "New transfer application filed for Block 695 (different site from Case 3). Development site actively marketed.",
     confidence: "87%",
-    impact: "Transfer value: +$8.2M",
+    impact: "Exposure: $8.2M at risk",
     trend: "up",
     pinId: "r1",
     currentFar: "5.0",
     proposedFar: "7.5",
     farDelta: "+2.5",
-    taxLots: "12",
-    sqFt: "~185k",
-    avgBsf: "$392",
-    totalSiteValue: "Total site value: $72.5M",
+    taxLots: "12 lots",
+    sqFt: "18,500 sq ft (REP-002)",
+    avgBsf: "$392 (Comp)",
+    totalSiteValue: "Resale $8,252,000 (REP-002)",
     sourceDoc: "DOB / DCP Transfer App 2026-WCH-695 (Feb 2026)",
     categories: ["MIDTOWN", "FAR & ZONING"],
     whatItMeans:
-      "Special West Chelsea District transfer mechanism enables +2.5 FAR density injection for Block 695 assemblage (~185k sq ft at $392 / BSF).",
+      "Special West Chelsea District transfer mechanism enables +2.5 FAR density injection for Block 695 (REP-002: 18,500 sq ft TDR, $8,252,000 resale vs $6,475,000 acquisition = $1,777,000 gain).",
     howDeskUsesIt:
       "Matches active High Line transfer inventory with marketed West Chelsea receiving sites.",
     whatToVerify: [
@@ -139,24 +139,24 @@ const signals: SignalItem[] = [
     date: "Feb 12, 2026",
     type: "Zoning Amendment",
     location: "Midtown East",
-    subdistrict: "3rd Ave Corridor • Manhattan",
-    sourceLine: "NYC DCP / DOB NOW / ACRIS",
-    description: "CB6 hearing scheduled for proposed C5-3 to C5-5 upgrade along 3rd Ave corridor.",
+    subdistrict: "200 Park Ave Corridor • Manhattan",
+    sourceLine: "CB6 Notice 2026-MTE-C53",
+    description: "CB6 hearing scheduled for Special Midtown District C5-3 landmark TDR receiving framework (12.0 Max FAR).",
     confidence: "78%",
-    impact: "Est. unlock: +$5.1M",
+    impact: "Subject unlock: $45.0M (Case 1)",
     trend: "up",
     pinId: "r8",
-    currentFar: "15.0",
-    proposedFar: "18.0",
-    farDelta: "+3.0",
-    taxLots: "18",
-    sqFt: "~420k",
-    avgBsf: "$480",
-    totalSiteValue: "Total site value: $201.6M",
-    sourceDoc: "CB6 Hearing Notice 2026-MTE-C55 (Feb 2026)",
+    currentFar: "12.0",
+    proposedFar: "12.0 (Max)",
+    farDelta: "0.0",
+    taxLots: "3 lots (14, 15, 16)",
+    sqFt: "48,000 sq ft TDR",
+    avgBsf: "$938 (Case 1)",
+    totalSiteValue: "Case 1 Subject: $45.0M ($938/BSF)",
+    sourceDoc: "CB6 Hearing Notice 2026-MTE-C53 (Feb 2026)",
     categories: ["MIDTOWN"],
     whatItMeans:
-      "Scheduled CB6 review for C5-3 to C5-5 district upgrade expands commercial receiving-site capacity along 3rd Ave.",
+      "Special Midtown District C5-3 framework (Zoning Max FAR 12.0) supports 48,000 sq ft transferable floor area at 200 Park Avenue ($45.0M / 48,000 sq ft = $938 per BSF).",
     howDeskUsesIt:
       "Tracks landmark TDR absorption capacity and transit-improvement bonus eligibility under Special Midtown District.",
     whatToVerify: [
@@ -164,8 +164,8 @@ const signals: SignalItem[] = [
       "Verify LPC landmark status on adjacent granting parcels",
     ],
     suggestedActions: [
-      "Cross-check against Decision Desk Case 1 (East Midtown)",
-      "Monitor CB6 hearing minutes for height-variance conditions",
+      "Cross-check against Decision Desk Case 1 (200 Park Avenue)",
+      "Monitor CB6 hearing minutes for daylight conditions",
     ],
   },
   {
@@ -175,19 +175,19 @@ const signals: SignalItem[] = [
     type: "Council Review",
     location: "Hudson Yards",
     subdistrict: "Western Rail Yard • Manhattan",
-    sourceLine: "NYC DCP / DOB NOW / ACRIS",
+    sourceLine: "Council Deferral 2026-HY-WRY",
     description: "City Council subcommittee deferred vote on Western Rail Yard text amendment.",
     confidence: "65%",
     impact: "Risk impact: -$2.4M",
     trend: "down",
     pinId: "r5",
-    currentFar: "18.0",
-    proposedFar: "18.0",
+    currentFar: "15.0",
+    proposedFar: "15.0",
     farDelta: "0.0",
-    taxLots: "8",
-    sqFt: "~510k",
-    avgBsf: "$540",
-    totalSiteValue: "Total site value: $275.4M",
+    taxLots: "8 lots",
+    sqFt: "Illustrative corridor",
+    avgBsf: "$300 (Comp)",
+    totalSiteValue: "Deferral risk flag",
     sourceDoc: "City Council Subcommittee Deferral 2026-HY-WRY",
     categories: ["CITYWIDE"],
     whatItMeans:
@@ -210,7 +210,7 @@ const signals: SignalItem[] = [
     type: "BSA Variance",
     location: "Upper West Side",
     subdistrict: "200 Amsterdam • Manhattan",
-    sourceLine: "NYC DCP / DOB NOW / ACRIS",
+    sourceLine: "BSA Denial 2026-UWS-200A",
     description: "Application for height waiver at 200 Amsterdam denied. Immediate valuation impact.",
     confidence: "94%",
     impact: "Risk impact: -$14.2M",
@@ -219,10 +219,10 @@ const signals: SignalItem[] = [
     currentFar: "10.0",
     proposedFar: "10.0",
     farDelta: "0.0",
-    taxLots: "6",
-    sqFt: "~290k",
-    avgBsf: "$385",
-    totalSiteValue: "Total site value: $111.7M",
+    taxLots: "6 lots",
+    sqFt: "As-of-right cap",
+    avgBsf: "$385 (Comp)",
+    totalSiteValue: "Height waiver denied",
     sourceDoc: "BSA Variance Denial 2026-UWS-200A",
     categories: [],
     whatItMeans:
@@ -240,14 +240,13 @@ const signals: SignalItem[] = [
   },
 ]
 
-type FilterKey = "ALL" | "CITYWIDE" | "MIDTOWN" | "FAR & ZONING" | "DOB & PERMITS" | "PRESS & CITY"
+type FilterKey = "ALL" | "CITYWIDE" | "MIDTOWN" | "FAR & ZONING"
 
-const FILTER_PILLS: { key: FilterKey; label: string; count: number; disabled?: boolean }[] = [
+const FILTER_PILLS: { key: FilterKey; label: string; count: number }[] = [
+  { key: "ALL", label: "ALL • 5", count: 5 },
   { key: "CITYWIDE", label: "CITYWIDE • 2", count: 2 },
   { key: "MIDTOWN", label: "MIDTOWN • 2", count: 2 },
   { key: "FAR & ZONING", label: "FAR & ZONING • 2", count: 2 },
-  { key: "DOB & PERMITS", label: "DOB & PERMITS • 0", count: 0, disabled: true },
-  { key: "PRESS & CITY", label: "PRESS & CITY • 0", count: 0, disabled: true },
 ]
 
 export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, maxItems }: IntelligenceFeedProps) {
@@ -256,12 +255,11 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>("ALL")
   const [selectedSignalId, setSelectedSignalId] = useState<string>("sig-1")
 
-  const [farBonus, setFarBonus] = useState([3.0])
-  const [exitPrice, setExitPrice] = useState([450])
+  const [farBonus, setFarBonus] = useState([0.0])
+  const [exitPrice, setExitPrice] = useState([938])
 
   const filteredSignals = useMemo(() => {
     if (selectedFilter === "ALL") return signals
-    if (selectedFilter === "DOB & PERMITS" || selectedFilter === "PRESS & CITY") return []
     return signals.filter((sig) => sig.categories.includes(selectedFilter))
   }, [selectedFilter])
 
@@ -271,53 +269,38 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
     return signals.find((s) => s.id === selectedSignalId) || signals[0]
   }, [selectedSignalId])
 
-  const baseSqFt = 380000
-  const baseValue = baseSqFt * 285
-  const simulatedSqFt = baseSqFt * (1 + farBonus[0] / 10)
-  const simulatedValue = simulatedSqFt * exitPrice[0]
-  const profitDelta = simulatedValue - baseValue
-  const scaleFactor = Math.max(0.1, profitDelta / 114000000)
-  const yieldOnCost = (8.4 * (0.5 + 0.5 * scaleFactor)).toFixed(1)
-  const equityMultiple = (2.1 * (0.5 + 0.5 * scaleFactor)).toFixed(1)
-  const irrDeltaBps = Math.floor(farBonus[0] * 140)
+  // Non-circular sensitivity model anchored to Case 1 (15,000 sq ft lot, 132,000 sq ft built)
+  const lotAreaSqFt = 15000
+  const builtSqFt = 132000
+  const totalFar = 12.0 + farBonus[0]
+  const simulatedAllowedSqFt = Math.round(lotAreaSqFt * totalFar)
+  const simulatedTdrSqFt = Math.max(0, simulatedAllowedSqFt - builtSqFt)
+  const simulatedUnlockValue = simulatedTdrSqFt * exitPrice[0]
+  const baselineUnlockValue = 48000 * 937.5 // Case 1 canonical: $45.0M (48,000 sq ft * $938/BSF)
+  const devCostPerSqFt = 850
+  const totalDevCost = Math.max(1, simulatedTdrSqFt * devCostPerSqFt)
+  const estAnnualNoi = simulatedUnlockValue * 0.0475
+  const yieldOnCost = ((estAnnualNoi / totalDevCost) * 100).toFixed(1)
+  const equityMultiple = (simulatedUnlockValue / totalDevCost).toFixed(2)
 
-  const isDefaultInputs = farBonus[0] === 3.0 && exitPrice[0] === 450
+  const isDefaultInputs = farBonus[0] === 0.0 && exitPrice[0] === 938
   const onePagerMetrics = useMemo(() => {
-    if (isDefaultInputs) {
-      return {
-        transferPrice: "$315",
-        devCost: "$850",
-        exitCap: "4.75%",
-        jvSplit: "50/50",
-        grossValue: "$67.5M",
-        netProfit: "$22.5M",
-        roi: "68.4%",
-        irr: "34.1%",
-      }
-    }
-    const bonusRatio = (1 + farBonus[0] / 10) / 1.3
-    const priceRatio = exitPrice[0] / 450
-    const grossM = 67.5 * bonusRatio * priceRatio
-    const costM = 45.0 * bonusRatio
-    const netM = grossM - costM
-    const roiVal = (netM / costM) * 100 * 1.368
-    const irrVal = 34.1 + (farBonus[0] - 3.0) * 1.4 + (exitPrice[0] - 450) * 0.02
-    const transferBasis = Math.round(315 * priceRatio)
     return {
-      transferPrice: `$${transferBasis}`,
-      devCost: "$850",
-      exitCap: "4.75%",
-      jvSplit: "50/50",
-      grossValue: `$${grossM.toFixed(1)}M`,
-      netProfit: `$${netM.toFixed(1)}M`,
-      roi: `${roiVal.toFixed(1)}%`,
-      irr: `${irrVal.toFixed(1)}%`,
+      address: "200 Park Avenue, NY 10166",
+      bbl: "1-01280-0014",
+      zoning: "C5-3 (Zoning Max FAR 12.0)",
+      lotArea: "15,000 sq ft",
+      allowedSqFt: `${simulatedAllowedSqFt.toLocaleString()} sq ft`,
+      builtSqFt: "132,000 sq ft",
+      transferableSqFt: `${simulatedTdrSqFt.toLocaleString()} sq ft`,
+      impliedBsf: `$${exitPrice[0]} / BSF`,
+      decisionValue: `$${(simulatedUnlockValue / 1000000).toFixed(1)}M`,
     }
-  }, [isDefaultInputs, farBonus, exitPrice])
+  }, [simulatedAllowedSqFt, simulatedTdrSqFt, exitPrice, simulatedUnlockValue])
 
   const handleResetSliders = () => {
-    setFarBonus([3.0])
-    setExitPrice([450])
+    setFarBonus([0.0])
+    setExitPrice([938])
   }
 
   // Compact Dashboard Mode
@@ -380,27 +363,32 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   return (
     <div className="flex flex-col w-full bg-[#F0FDF4] font-sans overflow-x-hidden">
       {/* Filter Bar */}
-      <div className="px-6 py-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] flex items-center gap-2.5 flex-wrap shrink-0">
-        {FILTER_PILLS.map((pill) => {
-          const isActive = selectedFilter === pill.key
-          return (
-            <button
-              key={pill.key}
-              type="button"
-              disabled={pill.disabled}
-              onClick={() => setSelectedFilter(isActive ? "ALL" : pill.key)}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
-                pill.disabled
-                  ? "bg-white/60 border-gray-200 text-gray-400 cursor-not-allowed opacity-70"
-                  : isActive
-                  ? "bg-[#059669] border-[#059669] text-white cursor-pointer shadow-xs"
-                  : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5] cursor-pointer"
-              }`}
-            >
-              {pill.label}
-            </button>
-          )
-        })}
+      <div className="px-6 py-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {FILTER_PILLS.map((pill) => {
+            const isActive = selectedFilter === pill.key
+            return (
+              <button
+                key={pill.key}
+                type="button"
+                onClick={() => setSelectedFilter(isActive && pill.key !== "ALL" ? "ALL" : pill.key)}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
+                  isActive
+                    ? "bg-[#059669] border-[#059669] text-white cursor-pointer shadow-xs"
+                    : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46] hover:bg-[#D1FAE5] cursor-pointer"
+                }`}
+              >
+                {pill.label}
+              </button>
+            )
+          })}
+          <span className="text-[11px] text-[#065F46]/80 font-medium">
+            Cards can have more than one tag, counts overlap.
+          </span>
+        </div>
+        <span className="text-[11px] font-medium text-[#065F46]">
+          Sources: NYC DCP / DOB NOW / ACRIS, Feb 2026 demo data.
+        </span>
       </div>
 
       {/* Side-by-Side Workspace (no narrow inner scroll, fits viewport cleanly) */}
@@ -571,6 +559,18 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
         </div>
       </div>
 
+      {/* Glossary Strip */}
+      <div className="px-5 pb-5">
+        <div className="rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] p-3.5 text-xs text-slate-800 flex flex-wrap gap-x-6 gap-y-1.5">
+          <span className="font-bold text-[#065F46] uppercase tracking-wider">Glossary:</span>
+          <span><strong className="font-mono text-[#065F46]">BBL</strong> Borough-Block-Lot tax parcel ID (not a zoning lot).</span>
+          <span><strong className="font-mono text-[#065F46]">FAR</strong> Floor Area Ratio (allowed building sq ft ÷ lot area).</span>
+          <span><strong className="font-mono text-[#065F46]">BSF</strong> Buildable Square Feet (price basis per transferable sq ft).</span>
+          <span><strong className="font-mono text-[#065F46]">TDR</strong> Transferable Development Rights between qualifying lots.</span>
+          <span><strong className="font-mono text-[#065F46]">ULURP</strong> Uniform Land Use Review Procedure (NYC public rezoning).</span>
+        </div>
+      </div>
+
       {/* ================= ALPHA SIMULATOR & ONE-PAGER DIALOG ================= */}
       <Dialog
         open={isSimulatorOpen}
@@ -611,38 +611,38 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           <div className="mt-2 p-3 bg-emerald-50/60 border border-emerald-200 rounded-lg flex items-start gap-2.5">
             <Info className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.75} />
             <p className="text-xs text-slate-700 leading-relaxed">
-              Adjust the Zoning Bonus to simulate municipal rezoning outcomes and translate text amendments into transferable development rights (TDR).
+              What-if sensitivity anchored to Case 1 (200 Park Avenue, 15,000 sq ft lot, 132,000 sq ft built, Zoning Max FAR 12.0).
             </p>
           </div>
 
           {!showThesis ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
               <div className="space-y-5">
-                <div className="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <div className="space-y-3 bg-[#ECFDF5] p-4 rounded-lg border border-[#A7F3D0]">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                      Zoning Bonus (FAR)
+                    <label className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
+                      What-If Bonus Above 12.0 FAR
                     </label>
-                    <span className="text-sm font-mono font-bold text-slate-900">+{farBonus[0].toFixed(1)} FAR</span>
+                    <span className="text-sm font-mono font-bold text-slate-900">+{farBonus[0].toFixed(1)} FAR (Total {totalFar.toFixed(1)})</span>
                   </div>
-                  <Slider value={farBonus} onValueChange={setFarBonus} max={6.0} step={0.1} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-slate-500 font-mono">
-                    <span>Base: 0.0</span>
-                    <span>Max Bonus: +6.0</span>
+                  <Slider value={farBonus} onValueChange={setFarBonus} max={6.0} step={0.5} className="py-1" />
+                  <div className="flex justify-between text-[11px] text-[#065F46] font-mono">
+                    <span>Zoning Max: 12.0 (+0.0)</span>
+                    <span>What-if: +6.0</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <div className="space-y-3 bg-[#ECFDF5] p-4 rounded-lg border border-[#A7F3D0]">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                      Market Exit ($/BSF)
+                    <label className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
+                      Transfer Rate ($/BSF)
                     </label>
                     <span className="text-sm font-mono font-bold text-slate-900">${exitPrice[0]}/BSF</span>
                   </div>
-                  <Slider value={exitPrice} onValueChange={setExitPrice} min={250} max={650} step={10} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-slate-500 font-mono">
+                  <Slider value={exitPrice} onValueChange={setExitPrice} min={250} max={1100} step={10} className="py-1" />
+                  <div className="flex justify-between text-[11px] text-[#065F46] font-mono">
                     <span>$250/BSF</span>
-                    <span>$650/BSF</span>
+                    <span>$1,100/BSF</span>
                   </div>
                 </div>
 
@@ -650,49 +650,45 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   <div className="flex items-center gap-1.5 text-amber-800">
                     <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span className="text-[11px] font-semibold uppercase tracking-wider">
-                      Cushman Specialist Review Flag
+                      Cushman Specialist Review Note
                     </span>
                   </div>
                   <p className="text-xs text-slate-700 leading-snug">
-                    Community Board 2 commentary confirms support for Court Square density bonuses with mandatory inclusionary housing (MIH) set-asides.
+                    Baseline uses Case 1 (48,000 sq ft transferable × $938/BSF = $45.0M). Values above 12.0 FAR are what-if only.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between bg-slate-50 p-5 rounded-lg border border-slate-200">
+              <div className="flex flex-col justify-between bg-[#ECFDF5] p-5 rounded-lg border border-[#A7F3D0]">
                 <div>
-                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-                    Simulator Delta (Gross Site Upside)
+                  <span className="text-xs font-semibold text-[#065F46] uppercase tracking-wider block">
+                    Simulated Transfer Value ({simulatedTdrSqFt.toLocaleString()} sq ft)
                   </span>
                   <p className="text-3xl font-bold font-mono text-slate-900 tracking-tight mt-1">
-                    ${(profitDelta / 1000000).toFixed(2)}M
+                    ${(simulatedUnlockValue / 1000000).toFixed(1)}M
                   </p>
                   <p className="text-xs text-emerald-700 font-semibold mt-0.5">
-                    +{Math.round((profitDelta / baseValue) * 100)}% over $109M base site value
+                    Baseline Case 1: ${(baselineUnlockValue / 1000000).toFixed(1)}M (48,000 sq ft × $938/BSF)
                   </p>
                 </div>
 
-                <div className="space-y-3 my-4 py-3 border-y border-slate-200 text-xs">
+                <div className="space-y-3 my-4 py-3 border-y border-[#A7F3D0] text-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-600">Yield on Cost</span>
+                    <span className="text-slate-700">Implied Yield on $850/sq ft Dev Cost</span>
                     <span className="font-mono font-bold text-slate-900">{yieldOnCost}%</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-600">Equity Multiple</span>
+                    <span className="text-slate-700">Value / Dev Cost Ratio</span>
                     <span className="font-mono font-bold text-slate-900">{equityMultiple}x</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-600">IRR Delta</span>
-                    <span className="font-mono font-bold text-emerald-700">+{irrDeltaBps} bps</span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 font-mono leading-snug pt-1">
-                    Formula: Yield = 8.4% × (0.5 + 0.5 × Delta/$114M) • Multiple = 2.1x × (0.5 + 0.5 × Delta/$114M)
+                  <p className="text-[11px] text-[#065F46] font-mono leading-snug pt-1">
+                    Formula: TDR = (15,000 × FAR) − 132,000 • Value = TDR × $/BSF • Yield = (Value × 4.75% Cap) ÷ (TDR × $850)
                   </p>
                 </div>
 
                 <Button
                   onClick={() => setShowThesis(true)}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold uppercase tracking-wider text-xs py-2.5 gap-2 cursor-pointer"
+                  className="w-full bg-[#059669] hover:bg-emerald-700 text-white font-semibold uppercase tracking-wider text-xs py-2.5 gap-2 cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4" strokeWidth={1.75} />
                   Generate Alpha One-Pager
@@ -701,76 +697,62 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             </div>
           ) : (
             <div className="space-y-5 py-3">
-              <div className="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-4 text-xs">
-                <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="bg-[#ECFDF5] p-5 rounded-lg border border-[#A7F3D0] space-y-4 text-xs">
+                <div className="border-b border-[#A7F3D0] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 block">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#065F46] block">
                       Cushman &amp; Wakefield • NYC Development-Site Practice
                     </span>
                     <h3 className="text-base font-bold text-slate-900 tracking-tight mt-0.5">
-                      Alpha Investment One-Pager: LIC Core
+                      Alpha One-Pager: 200 Park Avenue (Case 1)
                     </h3>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono text-slate-500 block">
-                      {isDefaultInputs ? "Snapshot Ref: CW-LIC-2026" : "Based on current simulator inputs"}
+                    <span className="text-[10px] font-mono text-[#065F46] block">
+                      {isDefaultInputs ? "Canonical Baseline • BBL 1-01280-0014" : "Based on current what-if inputs"}
                     </span>
                     <span className="text-xs font-semibold text-emerald-700">
-                      {isDefaultInputs
-                        ? "Underwriting Validated"
-                        : `+${farBonus[0].toFixed(1)} FAR • $${exitPrice[0]}/BSF`}
+                      {onePagerMetrics.zoning}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Transfer Price</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.transferPrice}</span>
-                    <span className="text-[10px] text-slate-500 block">/ sq ft</span>
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Lot Area</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.lotArea}</span>
                   </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Development Cost</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.devCost}</span>
-                    <span className="text-[10px] text-slate-500 block">/ sq ft</span>
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Allowed Sq Ft</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.allowedSqFt}</span>
                   </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Exit Cap</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.exitCap}</span>
-                    <span className="text-[10px] text-slate-500 block">Terminal cap</span>
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Built Sq Ft</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.builtSqFt}</span>
                   </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">JV Structure</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.jvSplit}</span>
-                    <span className="text-[10px] text-slate-500 block">Sponsor / Capital</span>
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Transferable</span>
+                    <span className="text-base font-bold text-emerald-700 font-mono">{onePagerMetrics.transferableSqFt}</span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Gross Value</span>
-                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.grossValue}</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Implied Transfer Rate</span>
+                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.impliedBsf}</span>
                   </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Net Profit</span>
-                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.netProfit}</span>
-                  </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">ROI</span>
-                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.roi}</span>
-                  </div>
-                  <div className="bg-white p-3 rounded border border-slate-200">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Project IRR</span>
-                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.irr}</span>
+                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Subject Decision Value</span>
+                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.decisionValue}</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white rounded border border-slate-200 text-xs leading-relaxed text-slate-700">
-                  <span className="font-semibold text-slate-900 uppercase text-[10px] tracking-wider block mb-1">
-                    Advisory Desk Assessment ({isDefaultInputs ? "Baseline Snapshot" : "Based on current simulator inputs"}):
+                <div className="p-3 bg-white rounded border border-[#A7F3D0] text-xs leading-relaxed text-slate-700">
+                  <span className="font-semibold text-[#065F46] uppercase text-[10px] tracking-wider block mb-1">
+                    Reconciled Formula:
                   </span>
-                  Proposed C6-4 to C6-5 rezoning on Block 100 in Court Square creates an optimal air rights assemblage. At a transfer basis of {onePagerMetrics.transferPrice}/BSF and total development budget of {onePagerMetrics.devCost}/BSF, the site supports an institutional exit at {onePagerMetrics.exitCap} cap rate yielding Net profit:{" "}
-                  <span className="font-mono font-bold text-emerald-700">{onePagerMetrics.netProfit}</span> ({onePagerMetrics.roi} ROI, {onePagerMetrics.irr} IRR).
+                  {onePagerMetrics.transferableSqFt} transferable × {onePagerMetrics.impliedBsf} ={" "}
+                  <span className="font-mono font-bold text-emerald-700">{onePagerMetrics.decisionValue}</span> (200 Park Avenue, BBL 1-01280-0014, C5-3, Zoning Max FAR 12.0).
                 </div>
               </div>
 

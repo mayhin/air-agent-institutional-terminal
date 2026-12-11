@@ -32,7 +32,7 @@ const PINS_DATA: WatchlistPin[] = [
   { id: "r5", label: "Hudson Yards Phase 2", area: "Midtown West", bbl: "1-00705-0005", permits: 12, status: "High Volatility", marketComp: 540, note: "High-impact FAR shift for 11th Ave assemblage." },
   { id: "r6", label: "Gowanus Canal", area: "Brooklyn", bbl: "3-00462-0012", permits: 18, status: "High Volatility", marketComp: 220, note: "MIH implementation phase; significant ground-up NB volume." },
   { id: "r7", label: "SoHo/NoHo Plan", area: "Downtown", bbl: "1-00512-0008", permits: 7, status: "Monitoring", marketComp: 410, note: "Institutional density shift; Quality Housing Program validation." },
-  { id: "r8", label: "East Midtown", area: "Midtown East", bbl: "1-01280-0014", permits: 9, status: "Monitoring", marketComp: 480, note: "Special Midtown District landmark TDR receiving site." },
+  { id: "r8", label: "East Midtown (Case 1 — 200 Park Ave)", area: "Midtown East", bbl: "1-01280-0014", permits: 9, status: "Green - Pursue", marketComp: 938, note: "200 Park Avenue • 48,000 sq ft transferable × $938/BSF = $45.0M." },
   { id: "y1", label: "LIC Air Rights", area: "Long Island City", bbl: "4-00100-0001", permits: 2, status: "Monitoring", marketComp: 185, note: "32,010 sq ft transfer inventory identified on Block 100 (Transfer value: +$12.0M)." },
   { id: "y2", label: "Grand Central Terminal", area: "Midtown East", bbl: "1-01280-0001", permits: 42, status: "High Volatility", marketComp: 587, note: "Landmark transfer; high TDR value-unlock in Manhattan." },
   { id: "y3", label: "Court Square TDR", area: "Long Island City", bbl: "4-00078-0022", permits: 4, status: "Monitoring", marketComp: 210, note: "High-density M1-5/R9 assemblage; excess FAR available." },
@@ -41,7 +41,7 @@ const PINS_DATA: WatchlistPin[] = [
   { id: "y6", label: "Seaport District", area: "Financial District", bbl: "1-00073-0001", permits: 5, status: "Monitoring", marketComp: 340, note: "Pier 17 DOB Alt-1 filing does not create TDR." },
   { id: "y7", label: "Meatpacking TDR", area: "West Village", bbl: "1-00628-0001", permits: 4, status: "Monitoring", marketComp: 410, note: "Special West Chelsea District commercial air rights inventory." },
   { id: "y8", label: "Downtown BK Alpha", area: "Brooklyn", bbl: "3-00149-0001", permits: 8, status: "High Volatility", marketComp: 260, note: "Albee Square West excess tower capacity; C6-4 validation." },
-  { id: "g1", label: "Flatiron District - Needs a human", area: "Flatiron", bbl: "1-00850-0012", permits: 4, status: "Amber - Withheld", marketComp: 0, note: "BBL 1-00850-0012 • Amber: Prior agreement review pending. Withheld - pending evidence." },
+  { id: "g1", label: "West Chelsea (Case 3)", area: "West Chelsea", bbl: "1-00376-0011/0013", permits: 4, status: "Amber - Withheld", marketComp: 0, note: "BBL 1-00376-0011/0013 • Amber: Prior agreement review pending. Withheld - pending evidence." },
   { id: "g2", label: "Civic Center Validation", area: "Financial District", bbl: "1-00121-0001", permits: 2, status: "Monitoring", marketComp: 275, note: "Realized financial upside from C6-4 commercial validation." },
   { id: "g3", label: "Lincoln Center North", area: "Upper West Side", bbl: "1-01140-0020", permits: 6, status: "High Volatility", marketComp: 440, note: "Broadway Transit Bonus confirmed; +25k sq ft validated." },
   { id: "g4", label: "Brooklyn Heights Upside", area: "Brooklyn", bbl: "3-00240-0005", permits: 3, status: "Monitoring", marketComp: 310, note: "Landmarks Variance height increase confirmed for residential use." },
@@ -168,7 +168,7 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
             <div className="space-y-1">
               <h2 className="text-base font-bold text-slate-900">No saved sites yet</h2>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Add parcels from the Zoning Map to track BBLs, transfer inventory, and specialist review statuses.
+                To add a site, go to Zoning Map, click a pin, then click Added to Watchlist.
               </p>
             </div>
             <Button
@@ -190,12 +190,12 @@ export function WatchlistView({ onAddSite }: { onAddSite?: () => void }) {
         <div>
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">Portfolio Watchlist</h1>
           <p className="text-xs text-[#065F46] mt-0.5">
-            Cushman Reviewed Advisory: Monitored Parcels &amp; Precedent History
+            To add a site, go to Zoning Map, click a pin, then click Added to Watchlist.
           </p>
         </div>
         <div className="flex items-center gap-2.5">
           <Badge variant="outline" className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] px-3 py-1 font-semibold text-xs">
-            {watchlistItems.length} {watchlistItems.length === 1 ? "Tracking Node" : "Tracking Nodes"} Active
+            {watchlistItems.length} {watchlistItems.length === 1 ? "Saved Site" : "Saved Sites"}
           </Badge>
           {onAddSite && (
             <Button

@@ -72,12 +72,20 @@ export function SettingsView() {
             Manage your Cushman Decision Desk profile, Group 38 roster, and demo-data toggles.
           </p>
         </div>
-        {savedNotice && (
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#D1FAE5] border border-[#A7F3D0] text-[#065F46] text-xs font-semibold">
-            <CheckCircle2 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
-            Preferences saved
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          {savedNotice && (
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#D1FAE5] border border-[#A7F3D0] text-[#065F46] text-xs font-semibold">
+              <CheckCircle2 className="h-4 w-4 text-[#059669]" strokeWidth={1.75} />
+              Preferences saved
+            </div>
+          )}
+          <Button
+            onClick={handleSave}
+            className="bg-[#059669] hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+          >
+            Save Preferences
+          </Button>
+        </div>
       </div>
 
       {/* Professional Profile (Label/Value Table) */}
@@ -168,7 +176,7 @@ export function SettingsView() {
                 <TableCell className="px-6 py-3">
                   <div className="text-xs font-semibold text-slate-900">New ULURP Filings</div>
                   <div className="text-xs text-slate-500">
-                    Notify when new land use applications are certified in NYC DCP portal.
+                    Uniform Land Use Review Procedure (ULURP) alerts when public rezoning applications are certified in NYC DCP.
                   </div>
                 </TableCell>
                 <TableCell className="px-6 py-3 text-right">
@@ -181,7 +189,7 @@ export function SettingsView() {
               <TableRow className="border-slate-100 hover:bg-transparent">
                 <TableCell className="px-6 py-3">
                   <div className="text-xs font-semibold text-slate-900">High-Impact TDR Signals</div>
-                  <div className="text-xs text-slate-500">Alert for air rights transfers exceeding 10,000 BSF.</div>
+                  <div className="text-xs text-slate-500">Flags Transferable Development Rights (TDR) transactions exceeding 10,000 sq ft in Signal Feed.</div>
                 </TableCell>
                 <TableCell className="px-6 py-3 text-right">
                   <Switch
@@ -194,7 +202,7 @@ export function SettingsView() {
                 <TableCell className="px-6 py-3">
                   <div className="text-xs font-semibold text-slate-900">Specialist Verification Gate</div>
                   <div className="text-xs text-slate-500">
-                    Require human specialist review before upgrading provisional signals to green.
+                    Blocks Green release until a specialist verifies tax/zoning lot separation and prior agreements.
                   </div>
                 </TableCell>
                 <TableCell className="px-6 py-3 text-right">
@@ -223,6 +231,51 @@ export function SettingsView() {
               Save Preferences
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Canonical Numbers Reference Card */}
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-[#A7F3D0] bg-[#ECFDF5]">
+          <CardTitle className="text-[#065F46] text-sm uppercase tracking-wider">Canonical Numbers Reference</CardTitle>
+          <CardDescription className="text-[#065F46]/80 text-xs">
+            Single source of truth across Decision Desk, Maps, Feed, Watchlist, and Reports.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <TableBody>
+              <TableRow className="border-[#A7F3D0]/60">
+                <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">Case 1 (200 Park Ave)</TableCell>
+                <TableCell className="px-6 py-2.5 text-xs font-mono text-[#065F46]">BBL 1-01280-0014 • C5-3 • 15,000 sf • Max FAR 12.0 • 48,000 sf TDR • $938/BSF • $45.0M</TableCell>
+              </TableRow>
+              <TableRow className="border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">Case 2 (Long Island City)</TableCell>
+                <TableCell className="px-6 py-2.5 text-xs font-mono text-red-700">BBL 1-00073-0001 • $0 • Red: Stop this route (no TDR documented)</TableCell>
+              </TableRow>
+              <TableRow className="border-[#A7F3D0]/60">
+                <TableCell className="px-6 py-2.5 text-xs font-semibold text-slate-900">Case 3 (West Chelsea)</TableCell>
+                <TableCell className="px-6 py-2.5 text-xs font-mono text-amber-800">BBL 1-00376-0011/0013 • 1988 ZLDA Liber 1988-P-0442 • Amber: Withheld</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+
+      {/* Glossary Card */}
+      <Card className="bg-[#F8FFFC] border-[#A7F3D0] shadow-xs overflow-hidden">
+        <CardHeader className="pb-3 border-b border-[#A7F3D0] bg-[#ECFDF5]">
+          <CardTitle className="text-[#065F46] text-sm uppercase tracking-wider">Glossary</CardTitle>
+        </CardHeader>
+        <CardContent className="p-5 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-800">
+          <div><strong className="font-mono text-[#065F46]">BBL</strong>: Borough-Block-Lot tax parcel ID (not a zoning lot).</div>
+          <div><strong className="font-mono text-[#065F46]">BSF</strong>: Buildable Square Feet (price basis per transferable sq ft).</div>
+          <div><strong className="font-mono text-[#065F46]">FAR</strong>: Floor Area Ratio (allowed building sq ft ÷ lot area).</div>
+          <div><strong className="font-mono text-[#065F46]">TDR</strong>: Transferable Development Rights between qualifying lots.</div>
+          <div><strong className="font-mono text-[#065F46]">ULURP</strong>: Uniform Land Use Review Procedure (NYC rezoning).</div>
+          <div><strong className="font-mono text-[#065F46]">CORE</strong>: Main decision view in the navigation sidebar.</div>
+          <div><strong className="font-mono text-[#065F46]">CLASSROOM MODE</strong>: Enlarges text and hides Settings for projector demos.</div>
+          <div><strong className="font-mono text-[#065F46]">Provisional Green 82%</strong>: Prior unreviewed model score held for specialist review.</div>
         </CardContent>
       </Card>
     </div>
