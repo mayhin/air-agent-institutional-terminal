@@ -10,195 +10,253 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 13 0 R /F2 14 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1179 >>
+<< /Length 3659 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 16 Tf
-54 742 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -18 Td
-/F1 11 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -14 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -26 Td
-/F1 13 Tf
-(REP-003: MIDTOWN EAST ZONING PIVOT) Tj
-0 -16 Td
-/F2 9.5 Tf
-(Subject: 650 3rd Ave / East Midtown Subdistrict | Date: Feb 2026 - Demo snapshot) Tj
-0 -24 Td
-/F1 10.5 Tf
-0 -18 Td
-(1. EXECUTIVE SUMMARY) Tj
-/F2 9.5 Tf
-0 -14 Td
-(Institutional-scale play centered on a scheduled CB6 hearing for C5-3 to C5-5 upgrade.) Tj
-/F2 9.5 Tf
-0 -14 Td
-(Unlocks a landmark height variance for 140,000 sq ft of qualifying TDR volume.) Tj
-/F1 10.5 Tf
-0 -18 Td
-(2. SITE VALUATION METRICS \(SINGLE-SITE BASIS\)) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- TDR Capacity: 140,000 BSF) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Site Base Value: $186.0M \(650 3rd Ave standalone parcel basis\)) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Target FAR: 18.0+ \(Special Midtown District Subdistrict\)) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Est. Transfer Unlock: +$15.5M \(Calculation: 140,000 BSF x $110.71/BSF net spread\)) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (REP-003 | MIDTOWN EAST ZONING PIVOT - 650 3rd Ave / East Midtown Subdistrict) Tj
 ET
-BT /F2 8.5 Tf 54 42 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Page 1 of 5) Tj ET
+
+BT 0.06 0.09 0.16 rg /F1 12 Tf 36 672 Td (1. EXECUTIVE SUMMARY & STRATEGIC FRAMING) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 36 654 Td (Cushman is growing today, but AI threatens the information advantage supporting parts of its advisory business.) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 36 640 Td (We propose a reviewed Air Rights Decision Desk to preserve its value as basic research becomes cheaper.) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 36 626 Td (Raw zoning data is public; Cushman's moat is judgement, counterparties, and a permissioned history of outcomes.) Tj ET
+BT 0.06 0.09 0.16 rg /F1 11 Tf 36 592 Td (2. VERIFIED UNDERWRITING & METRIC SUMMARY) Tj ET
+q 0.94 0.97 1.0 rg 36 536 540 42 re f 0.80 0.84 0.90 RG 0.5 w 36 536 540 42 re S Q
+BT 0.11 0.25 0.45 rg /F1 9.5 Tf 48 560 Td (Key Advisory Determination: Single-Site Base $186.0M | Transfer Unlock +$15.5M) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 545 Td (Reviewed by: Specialist - Group 38 | Status: Demo Snapshot Feb 2026) Tj ET
+q 0.059 0.090 0.165 rg 36 500 540 20 re f Q
+BT 1 1 1 rg /F1 8.5 Tf 44 507 Td (MIDTOWN EAST METRIC) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 234 507 Td (VALUE) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 384 507 Td (CALCULATION / BASIS) Tj ET
+q 0.973 0.980 0.988 rg 36 480 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 480 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 487 Td (TDR Capacity) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 487 Td (140,000 BSF) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 487 Td (Landmark height variance volume) Tj ET
+q 1 1 1 rg 36 460 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 460 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 467 Td (Site Base Value) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 467 Td ($186.0M) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 467 Td (650 3rd Ave standalone parcel basis) Tj ET
+q 0.973 0.980 0.988 rg 36 440 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 440 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 447 Td (Transfer Unlock) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 447 Td (+$15.5M) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 447 Td (140,000 BSF x $110.71 / BSF net spread) Tj ET
+q 1 1 1 rg 36 420 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 420 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 427 Td (Target FAR) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 427 Td (18.0+) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 427 Td (Special Midtown District \(C5-3 to C5-5\)) Tj ET
+q 0.973 0.980 0.988 rg 36 70 540 210 re f 0.80 0.84 0.90 RG 0.75 w 36 70 540 210 re S Q
+BT 0.06 0.09 0.16 rg /F1 9.5 Tf 48 262 Td (REP-003 SITE BASE & TRANSFER UNLOCK \($M\)) Tj ET
+q 0.39 0.45 0.55 rg 153.0 96 56.0 120.5 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 153.0 220.5 Td ($186.0M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 149.0 83 Td (Site Base Value) Tj ET
+q 0.11 0.31 0.85 rg 403.0 96 56.0 10.0 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 403.0 110.0 Td (+$15.5M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 399.0 83 Td (Transfer Unlock) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 1 of 5) Tj
+ET
 endstream
 endobj
 5 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 13 0 R /F2 14 0 R >> >> >>
 endobj
 6 0 obj
-<< /Length 781 >>
+<< /Length 2080 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 16 Tf
-54 742 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -18 Td
-/F1 11 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -14 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -26 Td
-/F1 13 Tf
-(REP-003: MIDTOWN EAST ZONING PIVOT) Tj
-0 -16 Td
-/F2 9.5 Tf
-(Subject: 650 3rd Ave / East Midtown Subdistrict | Date: Feb 2026 - Demo snapshot) Tj
-0 -24 Td
-/F1 10.5 Tf
-0 -18 Td
-(3. SPECIAL MIDTOWN DISTRICT FRAMEWORK) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Governing Resolution: CPC Resolution N 170186\(A\) ZRM \(Adopted Feb 2026 Snapshot\).) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Transit Improvement Requirement: MTA subway entrance easement certification.) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (REP-003 | MIDTOWN EAST ZONING PIVOT - 650 3rd Ave / East Midtown Subdistrict) Tj
 ET
-BT /F2 8.5 Tf 54 42 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Page 2 of 5) Tj ET
+
+BT 0.06 0.09 0.16 rg /F1 12 Tf 36 668 Td (3. SPECIAL MIDTOWN DISTRICT FRAMEWORK) Tj ET
+q 0.973 0.980 0.988 rg 36 598 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 598 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 630 Td (Governing Resolution) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 614 Td (CPC Resolution N 170186\(A\) ZRM \(Adopted Feb 2026 Snapshot\).) Tj ET
+q 0.973 0.980 0.988 rg 36 534 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 534 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 566 Td (CB6 Hearing) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 550 Td (Scheduled Community Board 6 review for C5-3 to C5-5 upgrade.) Tj ET
+q 0.973 0.980 0.988 rg 36 470 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 470 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 502 Td (Transit Improvement) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 486 Td (MTA subway entrance easement certification required.) Tj ET
+q 0.94 0.97 1.0 rg 36 74 540 96 re f 0.11 0.31 0.85 RG 1 w 36 74 540 96 re S Q
+BT 0.06 0.09 0.16 rg /F1 10 Tf 48 148 Td (SPECIALIST AUDIT NOTE) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 48 128 Td (Single-site base value \($186.0M\) is distinct from Dashboard portfolio total \($345M\).) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8.5 Tf 48 96 Td (Starting calculation only - not proof of available, transferable, or buildable floor area.) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 2 of 5) Tj
+ET
 endstream
 endobj
 7 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 13 0 R /F2 14 0 R >> >> >>
 endobj
 8 0 obj
-<< /Length 761 >>
+<< /Length 1805 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 16 Tf
-54 742 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -18 Td
-/F1 11 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -14 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -26 Td
-/F1 13 Tf
-(REP-003: MIDTOWN EAST ZONING PIVOT) Tj
-0 -16 Td
-/F2 9.5 Tf
-(Subject: 650 3rd Ave / East Midtown Subdistrict | Date: Feb 2026 - Demo snapshot) Tj
-0 -24 Td
-/F1 10.5 Tf
-0 -18 Td
-(4. ADJACENT LOT & LANDMARK RELATIONSHIPS) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Contiguous Tax Lots: 14, 15, 16 on Block 1280 \(BBL 1-01280-0014\).) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Landmarks Preservation Commission \(LPC\) light/air clearance verified.) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (REP-003 | MIDTOWN EAST ZONING PIVOT - 650 3rd Ave / East Midtown Subdistrict) Tj
 ET
-BT /F2 8.5 Tf 54 42 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Page 3 of 5) Tj ET
+
+BT 0.06 0.09 0.16 rg /F1 12 Tf 36 668 Td (4. ADJACENT LOT & LANDMARK RELATIONSHIPS) Tj ET
+q 0.973 0.980 0.988 rg 36 598 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 598 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 630 Td (Contiguous Tax Lots) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 614 Td (Tax Lots 14, 15, 16 on Block 1280 \(BBL 1-01280-0014\).) Tj ET
+q 0.973 0.980 0.988 rg 36 534 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 534 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 566 Td (LPC Clearance) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 550 Td (Landmarks Preservation Commission light & air clearance verified.) Tj ET
+q 0.94 0.97 1.0 rg 36 74 540 96 re f 0.11 0.31 0.85 RG 1 w 36 74 540 96 re S Q
+BT 0.06 0.09 0.16 rg /F1 10 Tf 48 148 Td (SPECIALIST AUDIT NOTE) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 48 128 Td (Reviewed by: Specialist - Group 38 | Cushman & Wakefield NYC Practice.) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8.5 Tf 48 96 Td (Starting calculation only - not proof of available, transferable, or buildable floor area.) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 3 of 5) Tj
+ET
 endstream
 endobj
 9 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 13 0 R /F2 14 0 R >> >> >>
 endobj
 10 0 obj
-<< /Length 743 >>
+<< /Length 1740 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 16 Tf
-54 742 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -18 Td
-/F1 11 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -14 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -26 Td
-/F1 13 Tf
-(REP-003: MIDTOWN EAST ZONING PIVOT) Tj
-0 -16 Td
-/F2 9.5 Tf
-(Subject: 650 3rd Ave / East Midtown Subdistrict | Date: Feb 2026 - Demo snapshot) Tj
-0 -24 Td
-/F1 10.5 Tf
-0 -18 Td
-(5. SPECIALIST REVIEW & RISK ASSESSMENT) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Community Board 6 Hearing: Scheduled review for 3rd Ave height variance.) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Reviewed by: Specialist - Group 38 | Status: Final) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (REP-003 | MIDTOWN EAST ZONING PIVOT - 650 3rd Ave / East Midtown Subdistrict) Tj
 ET
-BT /F2 8.5 Tf 54 42 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Page 4 of 5) Tj ET
+
+BT 0.06 0.09 0.16 rg /F1 12 Tf 36 668 Td (5. SPECIALIST REVIEW & RISK ASSESSMENT) Tj ET
+q 0.973 0.980 0.988 rg 36 598 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 598 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 630 Td (Height Variance Risk) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 614 Td (Monitor CB6 commentary on upper-story setback compliance.) Tj ET
+q 0.973 0.980 0.988 rg 36 534 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 534 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 566 Td (Status) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 550 Td (Final demo underwriting packet.) Tj ET
+q 0.94 0.97 1.0 rg 36 74 540 96 re f 0.11 0.31 0.85 RG 1 w 36 74 540 96 re S Q
+BT 0.06 0.09 0.16 rg /F1 10 Tf 48 148 Td (SPECIALIST AUDIT NOTE) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 48 128 Td (No agreement found does not mean none exists.) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8.5 Tf 48 96 Td (Starting calculation only - not proof of available, transferable, or buildable floor area.) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 4 of 5) Tj
+ET
 endstream
 endobj
 11 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 13 0 R /F2 14 0 R >> >> >>
 endobj
 12 0 obj
-<< /Length 751 >>
+<< /Length 1788 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 16 Tf
-54 742 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -18 Td
-/F1 11 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -14 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -26 Td
-/F1 13 Tf
-(REP-003: MIDTOWN EAST ZONING PIVOT) Tj
-0 -16 Td
-/F2 9.5 Tf
-(Subject: 650 3rd Ave / East Midtown Subdistrict | Date: Feb 2026 - Demo snapshot) Tj
-0 -24 Td
-/F1 10.5 Tf
-0 -18 Td
-(6. ADVISORY LOGS & NEXT STEPS) Tj
-/F2 9.5 Tf
-0 -14 Td
-(- Cushman Decision Desk Log: Confirmed single-site base value of $186.0M.) Tj
-/F2 9.5 Tf
-0 -14 Td
-([ ] Initiate preliminary counterparty outreach to landmark TDR holder.) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (REP-003 | MIDTOWN EAST ZONING PIVOT - 650 3rd Ave / East Midtown Subdistrict) Tj
 ET
-BT /F2 8.5 Tf 54 42 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Page 5 of 5) Tj ET
+
+BT 0.06 0.09 0.16 rg /F1 12 Tf 36 668 Td (6. NEXT REQUIRED ACTIONS) Tj ET
+q 0.973 0.980 0.988 rg 36 598 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 598 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 630 Td (1. Valuation Check) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 614 Td ([x] Confirmed $186.0M standalone site base and +$15.5M unlock.) Tj ET
+q 0.973 0.980 0.988 rg 36 534 540 50 re f 0.82 0.86 0.91 RG 0.5 w 36 534 540 50 re S Q
+BT 0.11 0.31 0.85 rg /F1 9.5 Tf 48 566 Td (2. Landmark Holder) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 550 Td ([ ] Initiate preliminary counterparty outreach to landmark TDR holder.) Tj ET
+q 0.94 0.97 1.0 rg 36 74 540 96 re f 0.11 0.31 0.85 RG 1 w 36 74 540 96 re S Q
+BT 0.06 0.09 0.16 rg /F1 10 Tf 48 148 Td (SPECIALIST AUDIT NOTE) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9.5 Tf 48 128 Td (Deliverable ready for Group 38 advisory presentation.) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8.5 Tf 48 96 Td (Starting calculation only - not proof of available, transferable, or buildable floor area.) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 5 of 5) Tj
+ET
 endstream
 endobj
 13 0 obj
@@ -214,18 +272,18 @@ xref
 0000000064 00000 n 
 0000000146 00000 n 
 0000000284 00000 n 
-0000001515 00000 n 
-0000001653 00000 n 
-0000002485 00000 n 
-0000002623 00000 n 
-0000003435 00000 n 
-0000003574 00000 n 
-0000004369 00000 n 
-0000004509 00000 n 
-0000005312 00000 n 
-0000005388 00000 n 
+0000003995 00000 n 
+0000004133 00000 n 
+0000006265 00000 n 
+0000006403 00000 n 
+0000008260 00000 n 
+0000008399 00000 n 
+0000010192 00000 n 
+0000010332 00000 n 
+0000012173 00000 n 
+0000012249 00000 n 
 trailer
 << /Size 15 /Root 1 0 R >>
 startxref
-5459
+12320
 %%EOF

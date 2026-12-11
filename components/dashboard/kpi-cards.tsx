@@ -1,94 +1,65 @@
+"use client"
+
 import {
-  Radio,
-  Maximize2,
   DollarSign,
-  AlertTriangle,
-  TrendingUp,
+  Maximize2,
+  Layers,
+  Building2,
 } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
 
 const kpis = [
   {
-    label: "Active Signals (Feb 2026)",
-    value: "14",
-    change: "+3 in snapshot window",
-    changeType: "positive" as const,
-    icon: Radio,
-    targetView: "signals",
-  },
-  {
-    label: "Identified Air Rights Sq Ft",
-    value: "1.2M",
-    unit: "sq ft",
-    change: "+85K snapshot delta",
-    changeType: "positive" as const,
-    icon: Maximize2,
-    targetView: "zoning-map",
-  },
-  {
-    label: "Portfolio Est. Value (All Parcels)",
-    value: "$345M",
-    change: "+$12M portfolio snapshot",
-    changeType: "positive" as const,
+    label: "Potential Value Unlock",
+    value: "$45.0M",
     icon: DollarSign,
     targetView: "decision-desk",
   },
   {
-    label: "Watchlist Alerts",
+    label: "Transferable Floor Area",
+    value: "48,000 sq ft",
+    icon: Maximize2,
+    targetView: "decision-desk",
+  },
+  {
+    label: "Max FAR (C5-3)",
+    value: "12.0",
+    icon: Layers,
+    targetView: "zoning-map",
+  },
+  {
+    label: "Active Sites",
     value: "3",
-    unit: "Critical",
-    change: "Requires review",
-    changeType: "warning" as const,
-    icon: AlertTriangle,
+    icon: Building2,
     targetView: "portfolio",
   },
 ]
 
 export function KpiCards({ onCardClick }: { onCardClick?: (viewId: string) => void }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
       {kpis.map((kpi) => (
         <button
           type="button"
           key={kpi.label}
           onClick={() => onCardClick?.(kpi.targetView)}
-          className="group relative overflow-hidden rounded-lg border border-border bg-card p-4 text-left transition-all hover:border-primary/50 hover:bg-card/80 hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="text-left h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
         >
-          <div className="flex items-start justify-between">
-            <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                {kpi.label}
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-bold tracking-tight text-foreground">
+          <Card className="h-full bg-slate-900 border-slate-800 hover:border-blue-500/50 transition-colors">
+            <CardContent className="p-4 flex items-center justify-between gap-3 h-full">
+              <div className="flex flex-col justify-between gap-1.5 min-w-0">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+                  {kpi.label}
+                </span>
+                <span className="text-2xl font-bold font-mono tracking-tight text-slate-100 leading-none">
                   {kpi.value}
                 </span>
-                {kpi.unit && (
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {kpi.unit}
-                  </span>
-                )}
               </div>
-            </div>
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/8">
-              <kpi.icon className="h-4.5 w-4.5 text-primary" />
-            </div>
-          </div>
-          <div className="mt-2.5 flex items-center gap-1.5">
-            {kpi.changeType === "positive" ? (
-              <TrendingUp className="h-3 w-3 text-success" />
-            ) : (
-              <AlertTriangle className="h-3 w-3 text-warning" />
-            )}
-            <span
-              className={`text-[11px] font-medium ${
-                kpi.changeType === "positive"
-                  ? "text-success"
-                  : "text-warning"
-              }`}
-            >
-              {kpi.change}
-            </span>
-          </div>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-600/15 border border-blue-500/25">
+                <kpi.icon className="h-4 w-4 text-blue-400" strokeWidth={1.75} />
+              </div>
+            </CardContent>
+          </Card>
         </button>
       ))}
     </div>

@@ -10,75 +10,100 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1946 >>
+<< /Length 5804 >>
 stream
+q
+0.059 0.090 0.165 rg
+0 704 612 88 re f
+0.114 0.306 0.847 rg
+36 724 38 38 re f
+0.231 0.510 0.965 rg
+0 701 612 3 re f
+Q
 BT
-/F1 18 Tf
-54 745 Td
-(CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
-0 -20 Td
-/F1 12 Tf
-(NYC Development-Site Practice - Group 38) Tj
-0 -15 Td
-/F2 9 Tf
-(DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE MARKET DATA) Tj
-0 -28 Td
-/F1 14 Tf
-(ALPHA INVESTMENT ONE-PAGER: LIC CORE REZONING) Tj
-0 -18 Td
-/F2 10 Tf
-(Target Asset: Block 100, Long Island City | Total site value: $109M | Transfer value: +$12.0M) Tj
-0 -24 Td
-/F1 11 Tf
-(STRATEGIC FRAMING & ADVISORY MOAT:) Tj
-0 -14 Td
-/F2 9.5 Tf
-(Cushman is growing today, but AI threatens the information advantage supporting parts of its) Tj
-0 -12 Td
-(advisory business. We propose a reviewed Air Rights Decision Desk to preserve its value as basic) Tj
-0 -12 Td
-(research becomes cheaper. Raw zoning is public; Cushman advantage is reviewed judgment.) Tj
-0 -24 Td
-/F1 11 Tf
-(TRANSACTION ASSUMPTIONS & UNDERWRITING PARAMETERS:) Tj
-0 -15 Td
-/F2 10 Tf
-(- Transfer Price:              $315 / sq ft) Tj
-0 -14 Td
-(- Development Cost:            $850 / sq ft) Tj
-0 -14 Td
-(- Exit Cap Rate:               4.75%) Tj
-0 -14 Td
-(- JV Equity Structure:         50/50 Split) Tj
-0 -14 Td
-(- Simulator Delta \(+3.0 FAR\):  $114.00M) Tj
-0 -24 Td
-/F1 11 Tf
-(MODEL OUTPUTS & FINANCIAL RETURNS:) Tj
-0 -15 Td
-/F1 12 Tf
-(  * Gross Value:               $67.5M) Tj
-0 -16 Td
-(  * Net Profit:                $22.5M) Tj
-0 -16 Td
-(  * ROI:                       68.4%) Tj
-0 -16 Td
-(  * Project IRR:               34.1%) Tj
-0 -26 Td
-/F1 11 Tf
-(SPECIALIST VERIFICATION & REVIEW AUTHORITY:) Tj
-0 -14 Td
-/F2 9.5 Tf
-(Status: Green - Pursue preliminary discussions \(not approved transfer\).) Tj
-0 -12 Td
-(Reviewed by: Specialist - Group 38) Tj
-0 -12 Td
-(Next action: Initiate counterparty outreach; verify receiving-site boundary easements.) Tj
-0 -30 Td
-/F2 8.5 Tf
-(NYU Stern TECH-UB 01 Info Tech in Bus & Society | Instructor: Jennifer Allen) Tj
-0 -11 Td
-(Group 38: Mayank Hinduja, Aryan Jain, Julian Luger, Yejun Park | Page 1 of 1) Tj
+1 1 1 rg /F1 13 Tf 44 738 Td (CW) Tj
+0.95 0.97 1.0 rg /F1 13 Tf 86 750 Td (CUSHMAN & WAKEFIELD - AIR RIGHTS DECISION DESK) Tj
+0.68 0.77 0.90 rg /F2 9.5 Tf 86 734 Td (NYC Development-Site Practice - Group 38 | DEMO SNAPSHOT - FEB 2026 DATA - NOT LIVE) Tj
+0.58 0.76 0.99 rg /F1 9 Tf 86 718 Td (ALPHA-01 | ALPHA INVESTMENT ONE-PAGER - LIC Core \(Block 100\)) Tj
+ET
+
+BT 0.06 0.09 0.16 rg /F1 11 Tf 36 678 Td (STRATEGIC FRAMING & ADVISORY MOAT) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 36 663 Td (Cushman is growing today, but AI threatens the information advantage supporting parts of its advisory business. We propose a) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 36 651 Td (reviewed Air Rights Decision Desk to preserve its value as basic research becomes cheaper. Raw zoning is public; advantage is judgement.) Tj ET
+q 0.059 0.090 0.165 rg 36 616 540 20 re f Q
+BT 1 1 1 rg /F1 8.5 Tf 44 623 Td (UNDERWRITING PARAMETER) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 234 623 Td (VALUE) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 384 623 Td (BASIS / NOTE) Tj ET
+q 0.973 0.980 0.988 rg 36 596 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 596 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 603 Td (Transfer Price) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 603 Td ($315 / sq ft) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 603 Td (Block 100 Court Square TDR basis) Tj ET
+q 1 1 1 rg 36 576 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 576 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 583 Td (Development Cost) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 583 Td ($850 / sq ft) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 583 Td (All-in construction & soft costs) Tj ET
+q 0.973 0.980 0.988 rg 36 556 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 556 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 563 Td (Exit Cap Rate) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 563 Td (4.75%) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 563 Td (Institutional core terminal cap) Tj ET
+q 1 1 1 rg 36 536 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 536 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 543 Td (JV Equity Structure) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 543 Td (50/50) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 543 Td (Sponsor / Capital partner split) Tj ET
+q 0.973 0.980 0.988 rg 36 516 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 516 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 523 Td (Simulator Delta \(+3.0 FAR\)) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 523 Td ($114.00M) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 523 Td (380k sq ft base \($109M total site\)) Tj ET
+q 0.059 0.090 0.165 rg 36 472 540 20 re f Q
+BT 1 1 1 rg /F1 8.5 Tf 44 479 Td (FINANCIAL OUTPUT) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 234 479 Td (RESULT) Tj ET
+BT 1 1 1 rg /F1 8.5 Tf 384 479 Td (ADVISORY CLASSIFICATION) Tj ET
+q 0.973 0.980 0.988 rg 36 452 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 452 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 459 Td (Gross Value) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 459 Td ($67.5M) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 459 Td (Underwritten exit capitalization) Tj ET
+q 1 1 1 rg 36 432 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 432 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 439 Td (Net Profit) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 439 Td ($22.5M) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 439 Td (Net equity profit unlock) Tj ET
+q 0.973 0.980 0.988 rg 36 412 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 412 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 419 Td (Return on Investment \(ROI\)) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 419 Td (68.4%) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 419 Td (Unlevered project basis) Tj ET
+q 1 1 1 rg 36 392 540 20 re f 0.85 0.88 0.92 RG 0.5 w 36 392 540 20 re S Q
+BT 0.06 0.09 0.16 rg /F2 9 Tf 44 399 Td (Project IRR) Tj ET
+BT 0.06 0.09 0.16 rg /F2 9 Tf 234 399 Td (34.1%) Tj ET
+BT 0.06 0.09 0.16 rg /F1 9 Tf 384 399 Td (Target institutional return) Tj ET
+q 0.973 0.980 0.988 rg 36 175 540 155 re f 0.80 0.84 0.90 RG 0.75 w 36 175 540 155 re S Q
+BT 0.06 0.09 0.16 rg /F1 9.5 Tf 48 312 Td (LIC BLOCK 100 VALUATION COMPARISON \($M\)) Tj ET
+q 0.11 0.31 0.85 rg 90.5 201 56.0 45.6 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 90.5 250.6 Td ($67.5M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 86.5 188 Td (Gross Value) Tj ET
+q 0.13 0.77 0.37 rg 215.5 201 56.0 15.2 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 215.5 220.2 Td ($22.5M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 211.5 188 Td (Net Profit) Tj ET
+q 0.39 0.45 0.55 rg 340.5 201 56.0 73.6 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 340.5 278.6 Td ($109M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 336.5 188 Td (Total Site) Tj ET
+q 0.96 0.62 0.04 rg 465.5 201 56.0 77.0 re f Q
+BT 0.06 0.09 0.16 rg /F1 8.5 Tf 465.5 281.9 Td ($114M) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8 Tf 461.5 188 Td (Sim. Delta) Tj ET
+q 0.94 0.97 1.0 rg 36 62 540 94 re f 0.11 0.31 0.85 RG 1 w 36 62 540 94 re S Q
+BT 0.06 0.09 0.16 rg /F1 10 Tf 48 138 Td (SPECIALIST VERIFICATION & NEXT ACTIONS) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 122 Td (- Decision Status: Green - Pursue preliminary discussions (not approved transfer).) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 108 Td (- Review Authority: Reviewed by: Specialist - Group 38 | Transfer value: +$12.0M | Total site: $109M) Tj ET
+BT 0.20 0.25 0.33 rg /F2 9 Tf 48 94 Td (- Next Action: Initiate counterparty outreach and verify receiving-site light/air easements.) Tj ET
+BT 0.28 0.33 0.41 rg /F2 8.5 Tf 48 76 Td (NYU Stern TECH-UB 01 | Instructor: Jennifer Allen | Group 38: Mayank Hinduja, Aryan Jain, Julian Luger, Yejun Park) Tj ET
+
+q
+0.945 0.961 0.976 rg
+0 0 612 42 re f
+0.80 0.84 0.90 RG 0.75 w
+36 42 m 576 42 l S
+Q
+BT
+0.28 0.33 0.41 rg /F2 8.5 Tf 36 18 Td (Cushman & Wakefield - NYC Development-Site Practice - Group 38 | Demo Snapshot Feb 2026) Tj
+0.11 0.25 0.45 rg /F1 8.5 Tf 515 18 Td (Page 1 of 1) Tj
 ET
 endstream
 endobj
@@ -95,10 +120,10 @@ xref
 0000000064 00000 n 
 0000000121 00000 n 
 0000000257 00000 n 
-0000002255 00000 n 
-0000002330 00000 n 
+0000006113 00000 n 
+0000006188 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-2400
+6258
 %%EOF
