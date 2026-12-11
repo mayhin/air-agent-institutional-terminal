@@ -36,38 +36,43 @@ export interface MapPin {
   rights: string
   impact: string
   statusLabel: string
+  zoning: string
+  lotArea: string
+  far: string
+  transferableSqFt: string
+  valueLabel: string
 }
 
 export const pins: MapPin[] = [
   // REZONING SIGNALS (RED)
-  { id: "r1", position: { lat: 40.7484, lng: -74.0019 }, type: "rezoning", label: "West Chelsea site 2 (Block 695)", address: "540 W 26th St", bbl: "1-00695-0001", neighborhood: "Chelsea", detail: "Different site from Case 3. Active regulatory volatility.", rights: "M1-5 to C6-3 Transition", impact: "$8.2M at risk", statusLabel: "Rezoning Risk" },
-  { id: "r2", position: { lat: 40.7061, lng: -74.0092 }, type: "rezoning", label: "FiDi East", address: "80 Pine St", bbl: "1-00041-0001", neighborhood: "Financial District", detail: "80 Pine St. Commercial-to-residential pivot.", rights: "Article 7-B Credits", impact: "Est. unlock: +$15.5M", statusLabel: "Rezoning Risk" },
-  { id: "r3", position: { lat: 40.7194, lng: -73.9512 }, type: "rezoning", label: "Williamsburg North", address: "145 N 7th St", bbl: "3-02324-0010", neighborhood: "Williamsburg", detail: "N 7th St. Mixed-use text amendment.", rights: "R6B to R7A Upzoning", impact: "Est. unlock: +$8.2M", statusLabel: "Rezoning Risk" },
-  { id: "r4", position: { lat: 40.8075, lng: -73.9465 }, type: "rezoning", label: "Harlem Corridor", address: "215 W 125th St", bbl: "1-01962-0020", neighborhood: "Harlem", detail: "125th St. Density alignment shift.", rights: "C4-4D Density Bonus", impact: "Est. unlock: +$10.4M", statusLabel: "Rezoning Risk" },
-  { id: "r5", position: { lat: 40.7549, lng: -73.9941 }, type: "rezoning", label: "Hudson Yards Phase 2", address: "500 11th Ave", bbl: "1-00705-0005", neighborhood: "Hudson Yards", detail: "11th Ave. High-impact FAR shift.", rights: "Special Hudson Yards District", impact: "Est. unlock: +$54.0M", statusLabel: "Rezoning Risk" },
-  { id: "r6", position: { lat: 40.6765, lng: -73.9882 }, type: "rezoning", label: "Gowanus Canal", address: "365 4th Ave", bbl: "3-00462-0012", neighborhood: "Gowanus", detail: "4th Ave Corridor. Implementation phase.", rights: "Mandatory Housing (MIH)", impact: "Est. unlock: +$22.1M", statusLabel: "Rezoning Risk" },
-  { id: "r7", position: { lat: 40.7247, lng: -73.9977 }, type: "rezoning", label: "SoHo/NoHo Plan", address: "560 Broadway", bbl: "1-00512-0008", neighborhood: "SoHo", detail: "Broadway & Prince. Institutional density shift.", rights: "Quality Housing Program", impact: "Est. unlock: +$19.8M", statusLabel: "Rezoning Risk" },
-  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown (Case 1)", address: "200 Park Avenue", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "Case 1 subject site. 48,000 sq ft transferable @ $938/BSF.", rights: "C5-3 • Max FAR 12.0", impact: "Subject value: $45.0M", statusLabel: "Rezoning Risk" },
+  { id: "r1", position: { lat: 40.7484, lng: -74.0019 }, type: "rezoning", label: "West Chelsea site 2 (Block 695)", address: "540 W 26th St", bbl: "1-00695-0001", neighborhood: "Chelsea", detail: "Different site from Case 3. Active regulatory volatility.", rights: "M1-5 to C6-3 Transition", impact: "$8.2M at risk", statusLabel: "Rezoning Risk", zoning: "M1-5 / C6-3", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "$8.2M at risk" },
+  { id: "r2", position: { lat: 40.7061, lng: -74.0092 }, type: "rezoning", label: "FiDi East", address: "80 Pine St", bbl: "1-00041-0001", neighborhood: "Financial District", detail: "80 Pine St. Commercial-to-residential pivot.", rights: "Article 7-B Credits", impact: "Est. unlock: +$15.5M", statusLabel: "Rezoning Risk", zoning: "C5-5", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$15.5M" },
+  { id: "r3", position: { lat: 40.7194, lng: -73.9512 }, type: "rezoning", label: "Williamsburg North", address: "145 N 7th St", bbl: "3-02324-0010", neighborhood: "Williamsburg", detail: "N 7th St. Mixed-use text amendment.", rights: "R6B to R7A Upzoning", impact: "Est. unlock: +$8.2M", statusLabel: "Rezoning Risk", zoning: "R6B / R7A", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$8.2M" },
+  { id: "r4", position: { lat: 40.8075, lng: -73.9465 }, type: "rezoning", label: "Harlem Corridor", address: "215 W 125th St", bbl: "1-01962-0020", neighborhood: "Harlem", detail: "125th St. Density alignment shift.", rights: "C4-4D Density Bonus", impact: "Est. unlock: +$10.4M", statusLabel: "Rezoning Risk", zoning: "C4-4D", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$10.4M" },
+  { id: "r5", position: { lat: 40.7549, lng: -73.9941 }, type: "rezoning", label: "Hudson Yards Phase 2", address: "500 11th Ave", bbl: "1-00705-0005", neighborhood: "Hudson Yards", detail: "11th Ave. High-impact FAR shift.", rights: "Special Hudson Yards District", impact: "Est. unlock: +$54.0M", statusLabel: "Rezoning Risk", zoning: "C6-4", lotArea: "Not stated", far: "15.0", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$54.0M" },
+  { id: "r6", position: { lat: 40.6765, lng: -73.9882 }, type: "rezoning", label: "Gowanus Canal", address: "365 4th Ave", bbl: "3-00462-0012", neighborhood: "Gowanus", detail: "4th Ave Corridor. Implementation phase.", rights: "Mandatory Housing (MIH)", impact: "Est. unlock: +$22.1M", statusLabel: "Rezoning Risk", zoning: "M2-1 / R7-2", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$22.1M" },
+  { id: "r7", position: { lat: 40.7247, lng: -73.9977 }, type: "rezoning", label: "SoHo/NoHo Plan", address: "560 Broadway", bbl: "1-00512-0008", neighborhood: "SoHo", detail: "Broadway & Prince. Institutional density shift.", rights: "Quality Housing Program", impact: "Est. unlock: +$19.8M", statusLabel: "Rezoning Risk", zoning: "M1-5/R9X", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Est. unlock: +$19.8M" },
+  { id: "r8", position: { lat: 40.7550, lng: -73.9710 }, type: "rezoning", label: "East Midtown (Case 1)", address: "200 Park Avenue, New York, NY 10166", bbl: "1-01280-0014", neighborhood: "Midtown East", detail: "Case 1 subject site. 48,000 sq ft transferable @ $938/BSF.", rights: "C5-3 • Max FAR 12.0", impact: "Subject value: $45.0M", statusLabel: "Rezoning Risk", zoning: "C5-3", lotArea: "15,000 sq ft", far: "12.0", transferableSqFt: "48,000 sq ft", valueLabel: "$45.0M" },
 
   // TRANSFER INVENTORY (AMBER / GOLD)
-  { id: "y1", position: { lat: 40.7488, lng: -73.9446 }, type: "transfer", label: "LIC site 2 (REP-001)", address: "24-02 44th Rd", bbl: "4-00100-0001", neighborhood: "Long Island City", detail: "Different site from Case 2. 32,010 sq ft × $375/BSF spread.", rights: "TDR / Inclusionary Rights", impact: "Spread gain: +$12.0M", statusLabel: "Transfer Inventory" },
-  { id: "y2", position: { lat: 40.7527, lng: -73.9772 }, type: "transfer", label: "Grand Central Terminal", address: "89 E 42nd St", bbl: "1-01280-0001", neighborhood: "Midtown East", detail: "Park Ave landmark lot (separate from 1-01280-0014).", rights: "C5-3 • FAR 12.0", impact: "Transfer value: +$42.1M", statusLabel: "Transfer Inventory" },
-  { id: "y3", position: { lat: 40.7478, lng: -73.9438 }, type: "transfer", label: "Court Square TDR", address: "44-16 23rd St", bbl: "4-00078-0022", neighborhood: "Long Island City", detail: "44-16 23rd St. High-density assemblage.", rights: "M1-5/R9 Excess FAR", impact: "Transfer value: +$13.5M", statusLabel: "Transfer Inventory" },
-  { id: "y4", position: { lat: 40.7749, lng: -73.9654 }, type: "transfer", label: "UES Development Site", address: "135 E 72nd St", bbl: "1-01407-0015", neighborhood: "Upper East Side", detail: "E 72nd St. Unused FAR: 18.5k sq ft.", rights: "Excess Floor Area", impact: "Transfer value: +$11.2M", statusLabel: "Transfer Inventory" },
-  { id: "y5", position: { lat: 40.7013, lng: -73.9888 }, type: "transfer", label: "DUMBO Waterfront", address: "55 Main St", bbl: "3-00019-0001", neighborhood: "DUMBO", detail: "Main St. Inventory for over-build.", rights: "Air Rights Easement", impact: "Transfer value: +$13.9M", statusLabel: "Transfer Inventory" },
-  { id: "y6", position: { lat: 40.7060, lng: -74.0030 }, type: "transfer", label: "Seaport District", address: "89 South St (Pier 17)", bbl: "1-00073-0001", neighborhood: "Seaport / FiDi", detail: "Pier 17. DOB Alt-1 does not create TDR.", rights: "C4-6 / South St Seaport", impact: "Verified unlock: $0", statusLabel: "Transfer Inventory" },
-  { id: "y7", position: { lat: 40.7412, lng: -74.0045 }, type: "transfer", label: "Meatpacking TDR", address: "415 W 13th St", bbl: "1-00628-0001", neighborhood: "Meatpacking", detail: "9th Ave & 14th St. Commercial air rights.", rights: "Special West Chelsea Dist.", impact: "Transfer value: +$18.2M", statusLabel: "Transfer Inventory" },
-  { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory" },
+  { id: "y1", position: { lat: 40.7488, lng: -73.9446 }, type: "transfer", label: "LIC site 2 (REP-001)", address: "24-02 44th Rd", bbl: "4-00100-0001", neighborhood: "Long Island City", detail: "Different site from Case 2. 32,010 sq ft × $375/BSF spread.", rights: "TDR / Inclusionary Rights", impact: "Spread gain: +$12.0M", statusLabel: "Transfer Inventory", zoning: "C6-4 / C6-5", lotArea: "Not stated", far: "5.0 to 8.0", transferableSqFt: "32,010 sq ft", valueLabel: "+$12.0M (Spread gain)" },
+  { id: "y2", position: { lat: 40.7527, lng: -73.9772 }, type: "transfer", label: "Grand Central Terminal", address: "89 E 42nd St", bbl: "1-01280-0001", neighborhood: "Midtown East", detail: "Park Ave landmark lot (separate from 1-01280-0014).", rights: "C5-3 • FAR 12.0", impact: "Transfer value: +$42.1M", statusLabel: "Transfer Inventory", zoning: "C5-3", lotArea: "Not stated", far: "12.0", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$42.1M" },
+  { id: "y3", position: { lat: 40.7478, lng: -73.9438 }, type: "transfer", label: "Court Square TDR", address: "44-16 23rd St", bbl: "4-00078-0022", neighborhood: "Long Island City", detail: "44-16 23rd St. High-density assemblage.", rights: "M1-5/R9 Excess FAR", impact: "Transfer value: +$13.5M", statusLabel: "Transfer Inventory", zoning: "M1-5/R9", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$13.5M" },
+  { id: "y4", position: { lat: 40.7749, lng: -73.9654 }, type: "transfer", label: "UES Development Site", address: "135 E 72nd St", bbl: "1-01407-0015", neighborhood: "Upper East Side", detail: "E 72nd St. Unused FAR: 18.5k sq ft.", rights: "Excess Floor Area", impact: "Transfer value: +$11.2M", statusLabel: "Transfer Inventory", zoning: "R10", lotArea: "Not stated", far: "Not stated", transferableSqFt: "18,500 sq ft", valueLabel: "Transfer value: +$11.2M" },
+  { id: "y5", position: { lat: 40.7013, lng: -73.9888 }, type: "transfer", label: "DUMBO Waterfront", address: "55 Main St", bbl: "3-00019-0001", neighborhood: "DUMBO", detail: "Main St. Inventory for over-build.", rights: "Air Rights Easement", impact: "Transfer value: +$13.9M", statusLabel: "Transfer Inventory", zoning: "M1-4/R8A", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$13.9M" },
+  { id: "y6", position: { lat: 40.7060, lng: -74.0030 }, type: "transfer", label: "Seaport District (Case 2)", address: "89 South St (Pier 17)", bbl: "1-00073-0001", neighborhood: "Seaport / FiDi", detail: "Pier 17. DOB Alt-1 does not create TDR.", rights: "C4-6 / South St Seaport", impact: "Verified unlock: $0", statusLabel: "Transfer Inventory", zoning: "C4-6", lotArea: "Not stated", far: "Not stated", transferableSqFt: "0 sq ft", valueLabel: "$0 (Stop, no TDR)" },
+  { id: "y7", position: { lat: 40.7412, lng: -74.0045 }, type: "transfer", label: "Meatpacking TDR", address: "415 W 13th St", bbl: "1-00628-0001", neighborhood: "Meatpacking", detail: "9th Ave & 14th St. Commercial air rights.", rights: "Special West Chelsea Dist.", impact: "Transfer value: +$18.2M", statusLabel: "Transfer Inventory", zoning: "M1-5", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$18.2M" },
+  { id: "y8", position: { lat: 40.6917, lng: -73.9836 }, type: "transfer", label: "Downtown BK Alpha", address: "1 Dekalb Ave", bbl: "3-00149-0001", neighborhood: "Downtown Brooklyn", detail: "Albee Square West. Excess tower capacity.", rights: "C6-4 General Residence", impact: "Transfer value: +$21.4M", statusLabel: "Transfer Inventory", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Transfer value: +$21.4M" },
 
   // APPROVED UNLOCKS (BLUE)
-  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "West Chelsea (Case 3)", address: "West Chelsea Assemblage", bbl: "1-00376-0011/0013", neighborhood: "West Chelsea", detail: "Case 3 subject site. 1988 ZLDA review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld" },
-  { id: "g2", position: { lat: 40.7128, lng: -74.0060 }, type: "unlock", label: "Civic Center Validation", address: "250 Broadway", bbl: "1-00121-0001", neighborhood: "Civic Center", detail: "Realized financial upside.", rights: "Commercial (C6-4)", impact: "Approved unlock: +$9.2M", statusLabel: "Approved Unlock" },
-  { id: "g3", position: { lat: 40.7725, lng: -73.9835 }, type: "unlock", label: "Lincoln Center North", address: "1880 Broadway", bbl: "1-01140-0020", neighborhood: "Upper West Side", detail: "Broadway Transit Bonus. +25k sq ft validated.", rights: "R10 Inclusionary Housing", impact: "Approved unlock: +$10.2M", statusLabel: "Approved Unlock" },
-  { id: "g4", position: { lat: 40.6925, lng: -73.9903 }, type: "unlock", label: "Brooklyn Heights Upside", address: "100 Pierrepont St", bbl: "3-00240-0005", neighborhood: "Brooklyn Heights", detail: "Height increase approval confirmed.", rights: "Landmarks Variance", impact: "Approved unlock: +$7.8M", statusLabel: "Approved Unlock" },
-  { id: "g5", position: { lat: 40.7458, lng: -73.9592 }, type: "unlock", label: "Gantry Plaza Alpha", address: "47-20 Center Blvd", bbl: "4-00021-0010", neighborhood: "Long Island City", detail: "Center Blvd. Waterfront density locked.", rights: "Special LIC District", impact: "Approved unlock: +$12.7M", statusLabel: "Approved Unlock" },
-  { id: "g6", position: { lat: 40.7030, lng: -74.0150 }, type: "unlock", label: "Battery Park West", address: "220 West St", bbl: "1-00016-0001", neighborhood: "Battery Park", detail: "Resiliency capitalization.", rights: "Public Plaza Bonus", impact: "Approved unlock: +$8.7M", statusLabel: "Approved Unlock" },
-  { id: "g7", position: { lat: 40.7460, lng: -74.0050 }, type: "unlock", label: "Chelsea High Line", address: "520 W 23rd St", bbl: "1-00700-0018", neighborhood: "Chelsea", detail: "Elevated park density bonus.", rights: "Special West Chelsea Dist.", impact: "Approved unlock: +$34.2M", statusLabel: "Approved Unlock" },
-  { id: "g8", position: { lat: 40.7830, lng: -73.9710 }, type: "unlock", label: "UWS Transit Unlock", address: "230 W 79th St", bbl: "1-01200-0030", neighborhood: "Upper West Side", detail: "Transit-oriented development.", rights: "Subway Improvement Bonus", impact: "Approved unlock: +$16.9M", statusLabel: "Approved Unlock" },
+  { id: "g1", position: { lat: 40.7411, lng: -73.9897 }, type: "transfer", label: "West Chelsea (Case 3)", address: "West Chelsea Assemblage", bbl: "1-00376-0011/0013", neighborhood: "West Chelsea", detail: "Case 3 subject site. 1988 ZLDA review pending.", rights: "C6-4M / Historic District", impact: "Withheld - pending evidence", statusLabel: "Amber - Withheld", zoning: "C6-4M", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Withheld", valueLabel: "Withheld, no figure released" },
+  { id: "g2", position: { lat: 40.7128, lng: -74.0060 }, type: "unlock", label: "Civic Center Validation", address: "250 Broadway", bbl: "1-00121-0001", neighborhood: "Civic Center", detail: "Realized financial upside.", rights: "Commercial (C6-4)", impact: "Approved unlock: +$9.2M", statusLabel: "Approved Unlock", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$9.2M" },
+  { id: "g3", position: { lat: 40.7725, lng: -73.9835 }, type: "unlock", label: "Lincoln Center North", address: "1880 Broadway", bbl: "1-01140-0020", neighborhood: "Upper West Side", detail: "Broadway Transit Bonus. +25k sq ft validated.", rights: "R10 Inclusionary Housing", impact: "Approved unlock: +$10.2M", statusLabel: "Approved Unlock", zoning: "R10 / C4-7", lotArea: "Not stated", far: "Not stated", transferableSqFt: "25,000 sq ft", valueLabel: "Approved unlock: +$10.2M" },
+  { id: "g4", position: { lat: 40.6925, lng: -73.9903 }, type: "unlock", label: "Brooklyn Heights Upside", address: "100 Pierrepont St", bbl: "3-00240-0005", neighborhood: "Brooklyn Heights", detail: "Height increase approval confirmed.", rights: "Landmarks Variance", impact: "Approved unlock: +$7.8M", statusLabel: "Approved Unlock", zoning: "R6 / LH-1", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$7.8M" },
+  { id: "g5", position: { lat: 40.7458, lng: -73.9592 }, type: "unlock", label: "Gantry Plaza Alpha", address: "47-20 Center Blvd", bbl: "4-00021-0010", neighborhood: "Long Island City", detail: "Center Blvd. Waterfront density locked.", rights: "Special LIC District", impact: "Approved unlock: +$12.7M", statusLabel: "Approved Unlock", zoning: "C6-3 / LIC", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$12.7M" },
+  { id: "g6", position: { lat: 40.7030, lng: -74.0150 }, type: "unlock", label: "Battery Park West", address: "220 West St", bbl: "1-00016-0001", neighborhood: "Battery Park", detail: "Resiliency capitalization.", rights: "Public Plaza Bonus", impact: "Approved unlock: +$8.7M", statusLabel: "Approved Unlock", zoning: "C6-4", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$8.7M" },
+  { id: "g7", position: { lat: 40.7460, lng: -74.0050 }, type: "unlock", label: "Chelsea High Line", address: "520 W 23rd St", bbl: "1-00700-0018", neighborhood: "Chelsea", detail: "Elevated park density bonus.", rights: "Special West Chelsea Dist.", impact: "Approved unlock: +$34.2M", statusLabel: "Approved Unlock", zoning: "C6-3 / WCH", lotArea: "Not stated", far: "Not stated", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$34.2M" },
+  { id: "g8", position: { lat: 40.7830, lng: -73.9710 }, type: "unlock", label: "UWS Transit Unlock", address: "230 W 79th St", bbl: "1-01200-0030", neighborhood: "Upper West Side", detail: "Transit-oriented development.", rights: "Subway Improvement Bonus", impact: "Approved unlock: +$16.9M", statusLabel: "Approved Unlock", zoning: "C4-6A", lotArea: "Not stated", far: "10.0", transferableSqFt: "Not stated", valueLabel: "Approved unlock: +$16.9M" },
 ]
 
 type FilterType = "all" | "transfer" | "unlock" | "rezoning"
@@ -101,6 +106,40 @@ function MapController({
     }
   }, [map, activeFilter, filteredPins, targetPin])
   return null
+}
+
+function SiteSatelliteThumbnail({ pin }: { pin: MapPin }) {
+  const [failedPinId, setFailedPinId] = useState<string | null>(null)
+  const markerColor = pin.type === "rezoning" ? "red" : pin.type === "transfer" ? "orange" : "blue"
+  const staticMapUrl = API_KEY
+    ? `https://maps.googleapis.com/maps/api/staticmap?center=${pin.position.lat},${pin.position.lng}&zoom=17&size=320x136&scale=2&maptype=satellite&markers=color:${markerColor}|${pin.position.lat},${pin.position.lng}&key=${API_KEY}`
+    : ""
+  const showFallback = !staticMapUrl || failedPinId === pin.id
+
+  return (
+    <div className="w-full rounded-md overflow-hidden border border-[#A7F3D0] bg-[#ECFDF5]">
+      {showFallback ? (
+        <div className="h-[116px] w-full flex flex-col items-center justify-center p-3 text-center bg-[#ECFDF5] text-[#065F46]">
+          <MapPinIcon className="h-5 w-5 text-[#059669] mb-1" strokeWidth={1.75} />
+          <div className="text-xs font-semibold text-slate-900 leading-snug">{pin.address}</div>
+          <div className="text-[10px] font-mono text-[#065F46] mt-0.5">
+            {pin.neighborhood} • {pin.position.lat.toFixed(4)}, {pin.position.lng.toFixed(4)}
+          </div>
+        </div>
+      ) : (
+        <img
+          src={staticMapUrl}
+          alt={`Satellite map view for ${pin.address}`}
+          onError={() => setFailedPinId(pin.id)}
+          className="w-full h-[128px] object-cover block"
+        />
+      )}
+      <div className="px-2.5 py-1 bg-[#ECFDF5] border-t border-[#A7F3D0] flex items-center justify-between text-[10px] text-[#065F46] font-medium">
+        <span>Map view, Feb 2026 demo data</span>
+        <span className="font-mono">{pin.position.lat.toFixed(4)}, {pin.position.lng.toFixed(4)}</span>
+      </div>
+    </div>
+  )
 }
 
 function ParcelDetailsTable({ pin }: { pin: MapPin }) {
@@ -465,16 +504,16 @@ export function MapView({
 
           {selectedPin && (
             <InfoWindow position={selectedPin.position} onCloseClick={() => setSelectedPin(null)}>
-              <div className="p-1.5 min-w-[290px] max-w-[320px] bg-white text-slate-900 font-sans space-y-2.5">
-                <ParcelDetailsTable pin={selectedPin} />
+              <div className="p-1 w-[300px] max-w-[300px] bg-white text-slate-900 font-sans space-y-2.5 overflow-hidden">
+                <SiteSatelliteThumbnail pin={selectedPin} />
 
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-sm text-slate-900 truncate">{selectedPin.label}</h3>
+                  <h3 className="font-bold text-xs text-slate-900 truncate">{selectedPin.label}</h3>
                   <button
                     type="button"
                     onClick={() => toggleWatchlist(selectedPin)}
                     className={cn(
-                      "flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold shrink-0 cursor-pointer",
+                      "flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold shrink-0 cursor-pointer whitespace-nowrap",
                       watchlist.includes(selectedPin.id)
                         ? "bg-emerald-50 border-emerald-300 text-emerald-700"
                         : "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
@@ -492,21 +531,35 @@ export function MapView({
                   </button>
                 </div>
 
-                <table className="w-full text-left border-collapse text-xs border-t border-slate-200">
+                <table className="w-full text-left border-collapse text-[11px] border border-[#A7F3D0] rounded overflow-hidden">
                   <tbody>
-                    <tr className="border-b border-slate-100">
-                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                        ZONING CONTEXT
-                      </th>
-                      <td className="py-1.5 text-right font-medium text-slate-800">{selectedPin.rights}</td>
+                    <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                      <th className="py-1 px-2 font-semibold text-[#065F46] w-24">Address</th>
+                      <td className="py-1 px-2 text-slate-900 font-medium break-words">{selectedPin.address}</td>
                     </tr>
-                    <tr>
-                      <th className="py-1.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                        VALUE / RISK
-                      </th>
-                      <td className="py-1.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
-                        {selectedPin.impact}
-                      </td>
+                    <tr className="border-b border-[#A7F3D0]/60">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">BBL</th>
+                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.bbl}</td>
+                    </tr>
+                    <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">Zoning</th>
+                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.zoning}</td>
+                    </tr>
+                    <tr className="border-b border-[#A7F3D0]/60">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">Lot Area</th>
+                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.lotArea}</td>
+                    </tr>
+                    <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">FAR</th>
+                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.far}</td>
+                    </tr>
+                    <tr className="border-b border-[#A7F3D0]/60">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">Transferable</th>
+                      <td className="py-1 px-2 font-mono text-slate-900">{selectedPin.transferableSqFt}</td>
+                    </tr>
+                    <tr className="bg-[#ECFDF5]">
+                      <th className="py-1 px-2 font-semibold text-[#065F46]">Value</th>
+                      <td className="py-1 px-2 font-mono font-bold text-[#065F46]">{selectedPin.valueLabel}</td>
                     </tr>
                   </tbody>
                 </table>
