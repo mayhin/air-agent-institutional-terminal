@@ -79,9 +79,9 @@ const signals: SignalItem[] = [
     currentFar: "5.0",
     proposedFar: "8.0",
     farDelta: "+3.0",
-    taxLots: "32,010 sq ft (TDR)",
+    taxLots: "Block 100",
     sqFt: "32,010 sq ft",
-    avgBsf: "$285 (5-card avg)",
+    avgBsf: "$285/BSF",
     totalSiteValue: "Spread gain: +$12.0M (32,010 sq ft × $375/BSF)",
     sourceDoc: "City Record Filing 2024-LIC-01 (Adopted Feb 2026)",
     categories: ["CITYWIDE", "FAR & ZONING"],
@@ -333,7 +333,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 </Badge>
               </div>
               <p className="text-xs text-slate-600 leading-snug">{signal.description}</p>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-100 text-xs">
                 <span className="text-slate-500">
                   Confidence: <span className="font-mono text-slate-800">{signal.confidence}</span>
                 </span>
@@ -480,20 +480,20 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
 
             <CardContent className="p-5 space-y-5 text-xs">
               {/* Key Metrics Grid - labels on one line */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg">
                 {[
                   { label: "CURRENT FAR", val: activeSignal.currentFar },
                   { label: "PROPOSED FAR", val: activeSignal.proposedFar },
                   { label: "FAR DELTA", val: activeSignal.farDelta },
-                  { label: "TAX LOTS", val: activeSignal.taxLots },
+                  { label: "TAX LOTS / SITE", val: activeSignal.taxLots },
                   { label: "SQ FT", val: activeSignal.sqFt },
                   { label: "AVG $/BSF", val: activeSignal.avgBsf },
                 ].map((stat, i) => (
                   <div key={i} className="flex flex-col min-w-0">
-                    <span className="text-[10px] uppercase font-semibold text-slate-500 whitespace-nowrap">
+                    <span className="text-[10px] uppercase font-semibold text-slate-500">
                       {stat.label}
                     </span>
-                    <span className="text-sm font-bold font-mono text-slate-900 mt-0.5 whitespace-nowrap">
+                    <span className="text-sm font-bold font-mono text-slate-900 mt-0.5 break-words">
                       {stat.val}
                     </span>
                   </div>

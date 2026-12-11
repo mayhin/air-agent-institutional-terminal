@@ -47,7 +47,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
       )}
     >
       {/* Brand Header */}
-      <div className="flex items-center justify-between gap-2 px-3.5 py-4 bg-[#ECFDF5] border-b border-[#A7F3D0]">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0]">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#D1FAE5] border border-[#A7F3D0]">
             <Building2 className="h-4 w-4 text-[#065F46]" strokeWidth={1.75} />
@@ -78,8 +78,8 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
       </div>
 
       {/* Navigation */}
-      <nav className="mt-3 flex flex-1 flex-col px-2.5 overflow-y-auto">
-        <ul className="flex flex-col gap-1" role="list">
+      <nav className="mt-2 flex flex-1 flex-col px-2.5 overflow-y-auto">
+        <ul className="flex flex-col gap-0.5" role="list">
           {visibleNavItems.map((item) => {
             const isActive = currentView === item.id
             return (
@@ -89,7 +89,7 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
                   onClick={() => onViewChange(item.id)}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "group flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors cursor-pointer",
+                    "group flex w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer",
                     isActive
                       ? "bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] font-semibold"
                       : "text-gray-700 hover:bg-[#ECFDF5] hover:text-[#065F46] border border-transparent"
@@ -116,15 +116,15 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
 
         {/* Sidebar Reference Cards (Fill lower space above footer) */}
         {!collapsed && (
-          <div className="mt-4 space-y-2.5 pb-3">
-            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+          <div className="mt-2.5 space-y-1.5 pb-2">
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">Canonical Numbers</div>
               <div className="text-gray-800 font-mono">Case 1: 1-01280-0014 • 48k sf • $938/BSF • $45.0M</div>
               <div className="text-red-700 font-mono">Case 2: 1-00073-0001 • $0 (No TDR)</div>
               <div className="text-amber-900 font-mono">Case 3: 1-00376-0011/0013 • Withheld</div>
             </div>
 
-            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">Glossary</div>
               <div className="text-gray-800"><strong className="font-mono text-[#065F46]">BBL</strong> Tax parcel ID (not a zoning lot).</div>
               <div className="text-gray-800"><strong className="font-mono text-[#065F46]">FAR</strong> Allowed floor area ÷ lot area.</div>
@@ -132,10 +132,10 @@ export function Sidebar({ currentView, onViewChange, classroomMode = false }: Si
               <div className="text-gray-800"><strong className="font-mono text-[#065F46]">CORE</strong> Main decision view.</div>
             </div>
 
-            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2.5 text-[10.5px] space-y-1">
+            <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] p-2 text-[10px] space-y-0.5 leading-tight">
               <div className="font-bold uppercase tracking-wider text-[#065F46]">How to Present This Demo</div>
-              <div className="text-gray-800 leading-snug">
-                1. Case 1: Run Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal 1988 ZLDA (Withheld).
+              <div className="text-gray-800">
+                1. Case 1: Live Extraction ($45.0M). 2. Case 2: $0 stop. 3. Case 3: Reveal 1988 ZLDA (Withheld).
               </div>
             </div>
           </div>
