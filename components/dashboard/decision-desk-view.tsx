@@ -508,40 +508,15 @@ export function DecisionDeskView({ classroomMode = false }: { classroomMode?: bo
   useEffect(() => {
     try {
       localStorage.removeItem("cw-decision-desk-state")
-      const raw = localStorage.getItem("cw-decision-desk-state-v4")
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed.selectedCaseId) setSelectedCaseId(parsed.selectedCaseId)
-        if (typeof parsed.isCase3Revealed === "boolean") setIsCase3Revealed(parsed.isCase3Revealed)
-        if (parsed.extractionByKey && typeof parsed.extractionByKey === "object") {
-          setExtractionByKey(parsed.extractionByKey)
-          const restoredCounts: Record<string, number> = {}
-          for (const [k, v] of Object.entries(parsed.extractionByKey)) {
-            restoredCounts[k] = (v as ExtractionResult).logs.length
-          }
-          setVisibleLogsByKey(restoredCounts)
-        }
-      }
+      localStorage.removeItem("cw-decision-desk-state-v4")
     } catch {
-      // Ignore invalid JSON
+      // Ignore storage errors
     }
     setHasHydrated(true)
     return () => {
       timerIdsRef.current.forEach(clearTimeout)
     }
   }, [])
-
-  useEffect(() => {
-    if (!hasHydrated) return
-    try {
-      localStorage.setItem(
-        "cw-decision-desk-state-v4",
-        JSON.stringify({ selectedCaseId, isCase3Revealed, extractionByKey })
-      )
-    } catch {
-      // Ignore storage errors
-    }
-  }, [hasHydrated, selectedCaseId, isCase3Revealed, extractionByKey])
 
   const activeCase = CASES[selectedCaseId]
   const isCase3Active = selectedCaseId === "case-3"
