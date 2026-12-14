@@ -321,7 +321,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   const fmtM = (dollars: number) => {
     const m = dollars / 1_000_000
     const absM = Math.abs(m)
-    const formatted = absM % 1 === 0 ? `${absM.toFixed(0)}M` : `${absM.toFixed(2)}M`
+    const formatted = `${parseFloat(absM.toFixed(2))}M`
     return m < 0 ? `-$${formatted}` : `$${formatted}`
   }
 
