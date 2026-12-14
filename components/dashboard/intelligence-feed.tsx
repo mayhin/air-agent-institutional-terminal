@@ -902,7 +902,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                     <Printer className="h-4 w-4" strokeWidth={1.75} />
                     Print
                   </Button>
-                  <a href="/downloads/alpha-one-pager.pdf" download="alpha-one-pager.pdf" className="flex-1 sm:flex-none">
+                  <a href="/downloads/deal-feasibility-one-pager.pdf" download="deal-feasibility-one-pager.pdf" className="flex-1 sm:flex-none">
                     <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-2 cursor-pointer">
                       <Download className="h-4 w-4" strokeWidth={1.75} />
                       Download PDF
