@@ -18,6 +18,9 @@ import {
   Printer,
   RotateCcw,
   MapPin,
+  CheckCircle2,
+  AlertOctagon,
+  AlertTriangle,
 } from "lucide-react"
 import {
   Dialog,
@@ -255,8 +258,12 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>("ALL")
   const [selectedSignalId, setSelectedSignalId] = useState<string>("sig-1")
 
-  const [farBonus, setFarBonus] = useState([0.0])
-  const [exitPrice, setExitPrice] = useState([938])
+  const [purchasePrice, setPurchasePrice] = useState([938])
+  const [sellingPrice, setSellingPrice] = useState([2500])
+  const [constructionCost, setConstructionCost] = useState([850])
+  const [additionalDevCost, setAdditionalDevCost] = useState([350])
+  const [requiredMargin, setRequiredMargin] = useState([20])
+  const [assumptionsVerified, setAssumptionsVerified] = useState(true)
 
   const filteredSignals = useMemo(() => {
     if (selectedFilter === "ALL") return signals
@@ -269,38 +276,53 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
     return signals.find((s) => s.id === selectedSignalId) || signals[0]
   }, [selectedSignalId])
 
-  // Non-circular sensitivity model anchored to Case 1 (15,000 sq ft lot, 132,000 sq ft built)
-  const lotAreaSqFt = 15000
-  const builtSqFt = 132000
-  const totalFar = 12.0 + farBonus[0]
-  const simulatedAllowedSqFt = Math.round(lotAreaSqFt * totalFar)
-  const simulatedTdrSqFt = Math.max(0, simulatedAllowedSqFt - builtSqFt)
-  const simulatedUnlockValue = simulatedTdrSqFt * exitPrice[0]
-  const baselineUnlockValue = 48000 * 937.5 // Case 1 canonical: $45.0M (48,000 sq ft * $938/BSF)
-  const devCostPerSqFt = 850
-  const totalDevCost = Math.max(1, simulatedTdrSqFt * devCostPerSqFt)
-  const estAnnualNoi = simulatedUnlockValue * 0.0475
-  const yieldOnCost = ((estAnnualNoi / totalDevCost) * 100).toFixed(1)
-  const equityMultiple = (simulatedUnlockValue / totalDevCost).toFixed(2)
+  // Deal Feasibility & Negotiation Simulator (Fixed 48,000 sq ft from Case 1)
+  const fixedAirRightsSqFt = 48000
+  const askPrice = purchasePrice[0]
+  const sellPrice = sellingPrice[0]
+  const buildCost = constructionCost[0]
+  const devCost = additionalDevCost[0]
+  const targetMarginPct = requiredMargin[0]
 
-  const isDefaultInputs = farBonus[0] === 0.0 && exitPrice[0] === 938
-  const onePagerMetrics = useMemo(() => {
-    return {
-      address: "200 Park Avenue, NY 10166",
-      bbl: "1-01280-0014",
-      zoning: "C5-3 (Zoning Max FAR 12.0)",
-      lotArea: "15,000 sq ft",
-      allowedSqFt: `${simulatedAllowedSqFt.toLocaleString()} sq ft`,
-      builtSqFt: "132,000 sq ft",
-      transferableSqFt: `${simulatedTdrSqFt.toLocaleString()} sq ft`,
-      impliedBsf: `$${exitPrice[0]} / BSF`,
-      decisionValue: `$${(simulatedUnlockValue / 1000000).toFixed(1)}M`,
-    }
-  }, [simulatedAllowedSqFt, simulatedTdrSqFt, exitPrice, simulatedUnlockValue])
+  const additionalRevenue = fixedAirRightsSqFt * sellPrice
+  const totalConstructionCosts = fixedAirRightsSqFt * buildCost
+  const totalAdditionalDevCosts = fixedAirRightsSqFt * devCost
+  const totalAcquisitionCost = fixedAirRightsSqFt * askPrice
+  const expectedProfit = additionalRevenue - totalConstructionCosts - totalAdditionalDevCosts - totalAcquisitionCost
+  const expectedMarginPct = additionalRevenue > 0 ? (expectedProfit / additionalRevenue) * 100 : 0
+  const maxPurchasePrice = sellPrice * (1 - targetMarginPct / 100) - buildCost - devCost
+  const negotiationGapDollars = (askPrice - maxPurchasePrice) * fixedAirRightsSqFt
+  const recommendedDiscountPct = askPrice > 0 ? ((askPrice - maxPurchasePrice) / askPrice) * 100 : 0
+
+  const hasMissingAssumptions = !assumptionsVerified || sellPrice <= 0 || buildCost <= 0 || askPrice <= 0
+  const recommendationStatus: "renegotiate" | "proceed" | "specialist" = hasMissingAssumptions
+    ? "specialist"
+    : expectedMarginPct >= targetMarginPct
+    ? "proceed"
+    : "renegotiate"
+
+  const isDefaultInputs =
+    askPrice === 938 &&
+    sellPrice === 2500 &&
+    buildCost === 850 &&
+    devCost === 350 &&
+    targetMarginPct === 20 &&
+    assumptionsVerified
 
   const handleResetSliders = () => {
-    setFarBonus([0.0])
-    setExitPrice([938])
+    setPurchasePrice([938])
+    setSellingPrice([2500])
+    setConstructionCost([850])
+    setAdditionalDevCost([350])
+    setRequiredMargin([20])
+    setAssumptionsVerified(true)
+  }
+
+  const fmtM = (dollars: number) => {
+    const m = dollars / 1_000_000
+    const absM = Math.abs(m)
+    const formatted = absM % 1 === 0 ? `${absM.toFixed(0)}M` : `${absM.toFixed(2)}M`
+    return m < 0 ? `-$${formatted}` : `$${formatted}`
   }
 
   // Compact Dashboard Mode
@@ -551,7 +573,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-2 cursor-pointer shrink-0"
                 >
                   <LineChart className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  RUN ALPHA SENSITIVITY SIMULATOR
+                  DEAL FEASIBILITY &amp; NEGOTIATION SIMULATOR
                 </Button>
               </div>
             </CardContent>
@@ -571,7 +593,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
         </div>
       </div>
 
-      {/* ================= ALPHA SIMULATOR & ONE-PAGER DIALOG ================= */}
+      {/* ================= DEAL FEASIBILITY & NEGOTIATION SIMULATOR DIALOG ================= */}
       <Dialog
         open={isSimulatorOpen}
         onOpenChange={(val) => {
@@ -579,19 +601,19 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
           if (!val) setShowThesis(false)
         }}
       >
-        <DialogContent className="sm:max-w-[760px] max-h-[90vh] overflow-y-auto bg-white border-slate-200 text-slate-900">
-          <DialogHeader className="border-b border-slate-200 pb-3">
-            <div className="flex items-center justify-between gap-2">
+        <DialogContent className="sm:max-w-[860px] max-h-[90vh] overflow-y-auto bg-white border-[#A7F3D0] text-slate-900">
+          <DialogHeader className="border-b border-[#A7F3D0] pb-3">
+            <div className="flex items-center justify-between gap-2 pr-6">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-lg bg-emerald-50 flex items-center justify-center border border-emerald-200">
-                  <Zap className="h-5 w-5 text-emerald-600" strokeWidth={1.75} />
+                <div className="h-9 w-9 rounded-lg bg-[#D1FAE5] flex items-center justify-center border border-[#A7F3D0]">
+                  <Zap className="h-5 w-5 text-[#065F46]" strokeWidth={1.75} />
                 </div>
                 <div>
                   <DialogTitle className="text-lg font-bold text-slate-900 tracking-tight">
-                    Cushman Alpha Sensitivity Simulator
+                    Deal Feasibility &amp; Negotiation Simulator
                   </DialogTitle>
-                  <DialogDescription className="text-slate-500 text-xs">
-                    Dynamic valuation &amp; advisory underwriting • Block 100, Long Island City (Total site value: $109M base)
+                  <DialogDescription className="text-[#065F46] text-xs">
+                    At what price does purchasing 48,000 sq ft of Case 1 air rights make financial sense for the developer?
                   </DialogDescription>
                 </div>
               </div>
@@ -600,7 +622,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   size="sm"
                   variant="outline"
                   onClick={handleResetSliders}
-                  className="border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold gap-1 cursor-pointer"
+                  className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] text-xs font-semibold gap-1 cursor-pointer shrink-0"
                 >
                   <RotateCcw className="h-3 w-3" strokeWidth={1.75} /> Reset Default
                 </Button>
@@ -608,82 +630,195 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
             </div>
           </DialogHeader>
 
-          <div className="mt-2 p-3 bg-emerald-50/60 border border-emerald-200 rounded-lg flex items-start gap-2.5">
-            <Info className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.75} />
-            <p className="text-xs text-slate-700 leading-relaxed">
-              What-if sensitivity anchored to Case 1 (200 Park Avenue, 15,000 sq ft lot, 132,000 sq ft built, Zoning Max FAR 12.0).
-            </p>
+          <div className="mt-2 p-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-start gap-2">
+              <Info className="h-4 w-4 text-[#059669] shrink-0 mt-0.5" strokeWidth={1.75} />
+              <p className="text-xs text-slate-800 leading-relaxed">
+                Fixed Case 1 transferable volume: <strong className="font-mono text-[#065F46]">48,000 sq ft</strong> (200 Park Avenue, BBL 1-01280-0014).
+              </p>
+            </div>
+            <label className="flex items-center gap-2 text-xs font-medium text-[#065F46] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={!assumptionsVerified}
+                onChange={(e) => setAssumptionsVerified(!e.target.checked)}
+                className="rounded border-[#A7F3D0] text-amber-600"
+              />
+              Simulate unverified financial assumptions
+            </label>
           </div>
 
           {!showThesis ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
-              <div className="space-y-5">
-                <div className="space-y-3 bg-[#ECFDF5] p-4 rounded-lg border border-[#A7F3D0]">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
-                      What-If Bonus Above 12.0 FAR
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 py-3">
+              {/* Left: 5 Adjustable Sliders */}
+              <div className="md:col-span-5 space-y-3">
+                <div className="space-y-2 bg-[#ECFDF5] p-3 rounded-lg border border-[#A7F3D0]">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-[11px] font-semibold text-[#065F46]">
+                      Air rights purchase price (/sq ft)
                     </label>
-                    <span className="text-sm font-mono font-bold text-slate-900">+{farBonus[0].toFixed(1)} FAR (Total {totalFar.toFixed(1)})</span>
+                    <span className="text-xs font-mono font-bold text-slate-900">${askPrice}</span>
                   </div>
-                  <Slider value={farBonus} onValueChange={setFarBonus} max={6.0} step={0.5} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-[#065F46] font-mono">
-                    <span>Zoning Max: 12.0 (+0.0)</span>
-                    <span>What-if: +6.0</span>
+                  <Slider value={purchasePrice} onValueChange={setPurchasePrice} min={200} max={1500} step={2} />
+                  <div className="flex justify-between text-[10px] text-[#065F46]/80 font-mono">
+                    <span>$200</span>
+                    <span>$1,500</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 bg-[#ECFDF5] p-4 rounded-lg border border-[#A7F3D0]">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-[#065F46] uppercase tracking-wider">
-                      Transfer Rate ($/BSF)
+                <div className="space-y-2 bg-[#ECFDF5] p-3 rounded-lg border border-[#A7F3D0]">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-[11px] font-semibold text-[#065F46]">
+                      Expected apartment selling price (/sq ft)
                     </label>
-                    <span className="text-sm font-mono font-bold text-slate-900">${exitPrice[0]}/BSF</span>
+                    <span className="text-xs font-mono font-bold text-slate-900">${sellPrice.toLocaleString()}</span>
                   </div>
-                  <Slider value={exitPrice} onValueChange={setExitPrice} min={250} max={1100} step={10} className="py-1" />
-                  <div className="flex justify-between text-[11px] text-[#065F46] font-mono">
-                    <span>$250/BSF</span>
-                    <span>$1,100/BSF</span>
+                  <Slider value={sellingPrice} onValueChange={setSellingPrice} min={1200} max={4500} step={50} />
+                  <div className="flex justify-between text-[10px] text-[#065F46]/80 font-mono">
+                    <span>$1,200</span>
+                    <span>$4,500</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-800">
-                    <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span className="text-[11px] font-semibold uppercase tracking-wider">
-                      Cushman Specialist Review Note
-                    </span>
+                <div className="space-y-2 bg-[#ECFDF5] p-3 rounded-lg border border-[#A7F3D0]">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-[11px] font-semibold text-[#065F46]">
+                      Construction cost (/sq ft)
+                    </label>
+                    <span className="text-xs font-mono font-bold text-slate-900">${buildCost}</span>
                   </div>
-                  <p className="text-xs text-slate-700 leading-snug">
-                    Baseline uses Case 1 (48,000 sq ft transferable × $938/BSF = $45.0M). Values above 12.0 FAR are what-if only.
-                  </p>
+                  <Slider value={constructionCost} onValueChange={setConstructionCost} min={400} max={1500} step={10} />
+                  <div className="flex justify-between text-[10px] text-[#065F46]/80 font-mono">
+                    <span>$400</span>
+                    <span>$1,500</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2 bg-[#ECFDF5] p-3 rounded-lg border border-[#A7F3D0]">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-[11px] font-semibold text-[#065F46]">
+                      Additional development costs (/sq ft)
+                    </label>
+                    <span className="text-xs font-mono font-bold text-slate-900">${devCost}</span>
+                  </div>
+                  <Slider value={additionalDevCost} onValueChange={setAdditionalDevCost} min={100} max={800} step={10} />
+                  <div className="flex justify-between text-[10px] text-[#065F46]/80 font-mono">
+                    <span>$100</span>
+                    <span>$800</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2 bg-[#ECFDF5] p-3 rounded-lg border border-[#A7F3D0]">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-[11px] font-semibold text-[#065F46]">
+                      Developer&apos;s required profit margin
+                    </label>
+                    <span className="text-xs font-mono font-bold text-slate-900">{targetMarginPct}%</span>
+                  </div>
+                  <Slider value={requiredMargin} onValueChange={setRequiredMargin} min={5} max={35} step={1} />
+                  <div className="flex justify-between text-[10px] text-[#065F46]/80 font-mono">
+                    <span>5%</span>
+                    <span>35%</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between bg-[#ECFDF5] p-5 rounded-lg border border-[#A7F3D0]">
-                <div>
-                  <span className="text-xs font-semibold text-[#065F46] uppercase tracking-wider block">
-                    Simulated Transfer Value ({simulatedTdrSqFt.toLocaleString()} sq ft)
-                  </span>
-                  <p className="text-3xl font-bold font-mono text-slate-900 tracking-tight mt-1">
-                    ${(simulatedUnlockValue / 1000000).toFixed(1)}M
-                  </p>
-                  <p className="text-xs text-emerald-700 font-semibold mt-0.5">
-                    Baseline Case 1: ${(baselineUnlockValue / 1000000).toFixed(1)}M (48,000 sq ft × $938/BSF)
-                  </p>
+              {/* Right: Recommendation + Negotiation Range + Financial Outputs */}
+              <div className="md:col-span-7 flex flex-col justify-between gap-3">
+                {/* Dynamic Recommendation */}
+                {recommendationStatus === "renegotiate" && (
+                  <div className="p-3.5 rounded-lg bg-red-50 border border-red-300 text-red-900 flex items-start gap-2.5">
+                    <AlertOctagon className="h-5 w-5 text-red-600 shrink-0 mt-0.5" strokeWidth={2} />
+                    <div className="text-xs leading-snug">
+                      <span className="font-bold uppercase tracking-wider block text-red-800">Renegotiate</span>
+                      Projected profit margin of <strong className="font-mono">{expectedMarginPct.toFixed(2)}%</strong> falls below the developer&apos;s required <strong className="font-mono">{targetMarginPct}%</strong> return on sales.
+                    </div>
+                  </div>
+                )}
+                {recommendationStatus === "proceed" && (
+                  <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-400 text-emerald-950 flex items-start gap-2.5">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" strokeWidth={2} />
+                    <div className="text-xs leading-snug">
+                      <span className="font-bold uppercase tracking-wider block text-emerald-800">Proceed</span>
+                      Purchase price meets the developer&apos;s required <strong className="font-mono">{targetMarginPct}%</strong> profit margin ({expectedMarginPct.toFixed(2)}% projected).
+                    </div>
+                  </div>
+                )}
+                {recommendationStatus === "specialist" && (
+                  <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-400 text-amber-950 flex items-start gap-2.5">
+                    <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" strokeWidth={2} />
+                    <div className="text-xs leading-snug">
+                      <span className="font-bold uppercase tracking-wider block text-amber-900">Specialist Review</span>
+                      Missing or unverified financial assumptions. Verify cost and revenue inputs before quoting a bid.
+                    </div>
+                  </div>
+                )}
+
+                {/* Negotiation Range */}
+                <div className="p-3.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#065F46]">
+                    Negotiation Range
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-xs">
+                    <div className="bg-white p-2 rounded border border-[#A7F3D0]">
+                      <span className="text-[10px] text-slate-500 block">Seller asking price</span>
+                      <span className="font-mono font-bold text-slate-900">${askPrice}/sq ft</span>
+                    </div>
+                    <div className="bg-white p-2 rounded border border-[#A7F3D0]">
+                      <span className="text-[10px] text-slate-500 block">Developer max bid</span>
+                      <span className="font-mono font-bold text-[#065F46]">${Math.round(maxPurchasePrice)}/sq ft</span>
+                    </div>
+                    <div className="bg-white p-2 rounded border border-[#A7F3D0]">
+                      <span className="text-[10px] text-slate-500 block">Negotiation gap</span>
+                      <span className={`font-mono font-bold ${negotiationGapDollars > 0 ? "text-red-600" : "text-emerald-700"}`}>
+                        {negotiationGapDollars > 0 ? fmtM(negotiationGapDollars) : "$0 (No gap)"}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="space-y-3 my-4 py-3 border-y border-[#A7F3D0] text-xs">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-700">Implied Yield on $850/sq ft Dev Cost</span>
-                    <span className="font-mono font-bold text-slate-900">{yieldOnCost}%</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-700">Value / Dev Cost Ratio</span>
-                    <span className="font-mono font-bold text-slate-900">{equityMultiple}x</span>
-                  </div>
-                  <p className="text-[11px] text-[#065F46] font-mono leading-snug pt-1">
-                    Formula: TDR = (15,000 × FAR) − 132,000 • Value = TDR × $/BSF • Yield = (Value × 4.75% Cap) ÷ (TDR × $850)
-                  </p>
+                {/* 8 Financial Feasibility Outputs */}
+                <div className="border border-[#A7F3D0] rounded-lg overflow-hidden bg-white">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <tbody>
+                      <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                        <th className="py-1.5 px-3 font-medium text-slate-700">Additional projected sales revenue</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-bold text-slate-900">{fmtM(additionalRevenue)}</td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60">
+                        <th className="py-1.5 px-3 font-medium text-slate-700">Construction costs</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-semibold text-slate-800">{fmtM(totalConstructionCosts)}</td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                        <th className="py-1.5 px-3 font-medium text-slate-700">Additional development costs</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-semibold text-slate-800">{fmtM(totalAdditionalDevCosts)}</td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60">
+                        <th className="py-1.5 px-3 font-medium text-slate-700">Air rights acquisition cost</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-semibold text-slate-800">{fmtM(totalAcquisitionCost)}</td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                        <th className="py-1.5 px-3 font-semibold text-[#065F46]">Expected developer profit</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-bold text-[#065F46]">{fmtM(expectedProfit)}</td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60">
+                        <th className="py-1.5 px-3 font-semibold text-[#065F46]">Expected profit margin</th>
+                        <td className={`py-1.5 px-3 text-right font-mono font-bold ${expectedMarginPct >= targetMarginPct ? "text-emerald-700" : "text-red-600"}`}>
+                          {expectedMarginPct.toFixed(2)}%
+                        </td>
+                      </tr>
+                      <tr className="border-b border-[#A7F3D0]/60 bg-[#F0FDF4]">
+                        <th className="py-1.5 px-3 font-semibold text-[#065F46]">Maximum purchase price to achieve {targetMarginPct}% margin</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-bold text-[#065F46]">${Math.round(maxPurchasePrice)}/sq ft</td>
+                      </tr>
+                      <tr className="bg-[#ECFDF5]">
+                        <th className="py-1.5 px-3 font-semibold text-[#065F46]">Recommended negotiation discount</th>
+                        <td className="py-1.5 px-3 text-right font-mono font-bold text-[#065F46]">
+                          {recommendedDiscountPct > 0 ? `${recommendedDiscountPct.toFixed(2)}%` : "0.00%"}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
                 <Button
@@ -691,7 +826,7 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                   className="w-full bg-[#059669] hover:bg-emerald-700 text-white font-semibold uppercase tracking-wider text-xs py-2.5 gap-2 cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4" strokeWidth={1.75} />
-                  Generate Alpha One-Pager
+                  Generate Deal Feasibility One-Pager
                 </Button>
               </div>
             </div>
@@ -701,58 +836,52 @@ export function IntelligenceFeed({ isFullPage = false, onSeeMore, onCardClick, m
                 <div className="border-b border-[#A7F3D0] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[#065F46] block">
-                      Cushman &amp; Wakefield • NYC Development-Site Practice
+                      Cushman &amp; Wakefield • Brokerage Mandate &amp; Feasibility Memo
                     </span>
                     <h3 className="text-base font-bold text-slate-900 tracking-tight mt-0.5">
-                      Alpha One-Pager: 200 Park Avenue (Case 1)
+                      Deal Feasibility One-Pager: 200 Park Avenue (48,000 sq ft)
                     </h3>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[10px] font-mono text-[#065F46] block">
-                      {isDefaultInputs ? "Canonical Baseline • BBL 1-01280-0014" : "Based on current what-if inputs"}
-                    </span>
-                    <span className="text-xs font-semibold text-emerald-700">
-                      {onePagerMetrics.zoning}
-                    </span>
-                  </div>
+                  <Badge className={
+                    recommendationStatus === "proceed"
+                      ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                      : recommendationStatus === "renegotiate"
+                      ? "bg-red-100 text-red-800 border-red-300"
+                      : "bg-amber-100 text-amber-900 border-amber-300"
+                  }>
+                    {recommendationStatus === "proceed" ? "PROCEED" : recommendationStatus === "renegotiate" ? "RENEGOTIATE" : "SPECIALIST REVIEW"}
+                  </Badge>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Lot Area</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.lotArea}</span>
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Projected Revenue</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{fmtM(additionalRevenue)}</span>
                   </div>
                   <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Allowed Sq Ft</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.allowedSqFt}</span>
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Total Dev + Build</span>
+                    <span className="text-base font-bold text-slate-900 font-mono">{fmtM(totalConstructionCosts + totalAdditionalDevCosts)}</span>
                   </div>
                   <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Built Sq Ft</span>
-                    <span className="text-base font-bold text-slate-900 font-mono">{onePagerMetrics.builtSqFt}</span>
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Developer Profit</span>
+                    <span className="text-base font-bold text-[#065F46] font-mono">{fmtM(expectedProfit)}</span>
                   </div>
                   <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Transferable</span>
-                    <span className="text-base font-bold text-emerald-700 font-mono">{onePagerMetrics.transferableSqFt}</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Implied Transfer Rate</span>
-                    <span className="text-lg font-bold text-slate-900 font-mono">{onePagerMetrics.impliedBsf}</span>
-                  </div>
-                  <div className="bg-white p-3 rounded border border-[#A7F3D0]">
-                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Subject Decision Value</span>
-                    <span className="text-lg font-bold text-emerald-700 font-mono">{onePagerMetrics.decisionValue}</span>
+                    <span className="text-[10px] font-semibold uppercase text-slate-500 block">Projected Margin</span>
+                    <span className={`text-base font-bold font-mono ${expectedMarginPct >= targetMarginPct ? "text-emerald-700" : "text-red-600"}`}>
+                      {expectedMarginPct.toFixed(2)}%
+                    </span>
                   </div>
                 </div>
 
                 <div className="p-3 bg-white rounded border border-[#A7F3D0] text-xs leading-relaxed text-slate-700">
                   <span className="font-semibold text-[#065F46] uppercase text-[10px] tracking-wider block mb-1">
-                    Reconciled Formula:
+                    Negotiation Guidance (48,000 sq ft Fixed Transferable Volume):
                   </span>
-                  {onePagerMetrics.transferableSqFt} transferable × {onePagerMetrics.impliedBsf} ={" "}
-                  <span className="font-mono font-bold text-emerald-700">{onePagerMetrics.decisionValue}</span> (200 Park Avenue, BBL 1-01280-0014, C5-3, Zoning Max FAR 12.0).
+                  At an asking price of <strong className="font-mono">${askPrice}/sq ft</strong> ({fmtM(totalAcquisitionCost)}), projected margin is{" "}
+                  <strong className="font-mono">{expectedMarginPct.toFixed(2)}%</strong> vs. the developer&apos;s <strong className="font-mono">{targetMarginPct}%</strong> target.
+                  Maximum affordable bid is <strong className="font-mono">${Math.round(maxPurchasePrice)}/sq ft</strong>, implying a negotiation gap of{" "}
+                  <strong className="font-mono">{negotiationGapDollars > 0 ? fmtM(negotiationGapDollars) : "$0"}</strong> ({recommendedDiscountPct > 0 ? `${recommendedDiscountPct.toFixed(2)}%` : "0.00%"} discount).
                 </div>
               </div>
 
