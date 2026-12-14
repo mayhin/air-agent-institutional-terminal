@@ -600,45 +600,22 @@ export function MapView({
             </span>
           </div>
 
-          {/* Selected Site Details */}
+          {/* Selected Site Summary Bar (compact, no duplication of map popup) */}
           {selectedPin && (
-            <div className="p-3.5 border-b border-[#A7F3D0] bg-[#ECFDF5] space-y-2.5 shrink-0 z-10">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold text-slate-900 leading-snug">{selectedPin.label}</h4>
-                <button
-                  type="button"
-                  onClick={() => toggleWatchlist(selectedPin)}
-                  className={cn(
-                    "flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold shrink-0 cursor-pointer",
-                    watchlist.includes(selectedPin.id)
-                      ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
-                  )}
-                >
-                  {watchlist.includes(selectedPin.id) ? (
-                    <>
-                      <Check className="h-3 w-3" /> Added to Watchlist
-                    </>
-                  ) : (
-                    <>
-                      <BookmarkPlus className="h-3 w-3" /> + Watchlist
-                    </>
-                  )}
-                </button>
+            <div className="px-3.5 py-2.5 border-b border-[#A7F3D0] bg-[#D1FAE5]/50 flex items-center justify-between gap-2 shrink-0">
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#065F46] truncate">{selectedPin.label}</div>
+                <div className="text-[11px] font-mono text-slate-700 truncate">
+                  {selectedPin.bbl} • {selectedPin.neighborhood}
+                </div>
               </div>
-              <ParcelDetailsTable pin={selectedPin} />
-              <table className="w-full text-left border-collapse text-xs">
-                <tbody>
-                  <tr className="border-b border-slate-200/80">
-                    <th className="py-1 text-[10px] uppercase text-slate-500 font-semibold">ZONING CONTEXT</th>
-                    <td className="py-1 text-right text-slate-800 font-medium">{selectedPin.rights}</td>
-                  </tr>
-                  <tr>
-                    <th className="py-1 text-[10px] uppercase text-slate-500 font-semibold">METRIC</th>
-                    <td className="py-1 text-right font-mono font-semibold text-emerald-700">{selectedPin.impact}</td>
-                  </tr>
-                </tbody>
-              </table>
+              <button
+                type="button"
+                onClick={() => setSelectedPin(null)}
+                className="text-[11px] font-semibold text-[#065F46] hover:text-slate-900 px-2 py-1 rounded border border-[#A7F3D0] bg-white shrink-0 cursor-pointer"
+              >
+                Clear
+              </button>
             </div>
           )}
 
